@@ -28,7 +28,7 @@ All pages are accessible on the menu on the right-hand side of this window.
 
 ## Safety Notice
 
-During this Hackathon, the O2 converters will be used under low voltage conditions that should not exceed 48VDC. When experimenting, remember of the Moto "Safety First".
+During these tutorials, the O2 converters will be used under low voltage conditions that should not exceed 48VDC. When experimenting, remember of the Moto "Safety First".
 
 OwnTech team is providing this documentation as is without warranty or insurance of any kind. Manipulate at your own risks and be careful. Please also remember that we can't be held responsible for any injuries or damage because of unintended use of the O2 device.
 
