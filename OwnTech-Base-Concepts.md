@@ -9,11 +9,16 @@ OwnTech is based on a stack divided into four parts as shown in the image below.
 * **Fast-Control Task** - This control task is executed with a very precise period. It is typically 10x slower than the switching frequency, in our case 20kHz or 50 micro-seconds. This control task implements correctors such as PIDs or other depending on the application.
 * **Hardware MCU Peripherals** - This is the fastest layer of all. It comprises the micro-controller and all of its peripherals, working in unison. It has a timer that triggers the fast-control task, a high-resolution timer that controls the power MOSFETs and an Analog-to-Digital Converter which is triggered by the HRTimer.   
 
+# The OwnTech Modules
+
+OwnTech has several modules that allows it to configure the power hardware, the MCU peripherals and the scheluding of the tasks listed above, among other things. The recurrent set of modules used in these tutorials are: 
+
+* **Data Conversion** - This module provides all the functions to gather data, convert it from raw to physical units
+* **Hardware Configuration** - This module  provides all the functions to setup the power hardware conversion function (Interleaved buck, interleaved boost, independent legs or Full bridge), to activate or stop the power conversion, to setup the MCU peripherals such as the ADC and so on.
+* **Scheduling** - This module sets up the three tasks listed above. 
+
 # The OwnTech Libraries
 
-OwnTech has a set of four libraries that will be used throughout this tutorial series:
+OwnTech provides a control library with an operational and tested voltage mode PID controller together with its parameters.
 
-* **OPALIB data conversion** - This library provides all the functions to gather data, convert it from raw to physical units and initialize the adc peripheral
-* **OPALIB power conversion** - This library provides all the functions to setup the power conversion function (buck, boost or independent), to activate or stop the power conversion and so on.
 * **OPALIB control pid** - This library implements the PID controller used by these tutorials 
-* **OPALIB peripherals** - This library sets up and provides interfaces with the peripherals of the MCU such as timers, encoder and more. 
