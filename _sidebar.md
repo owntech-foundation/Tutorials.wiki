@@ -13,7 +13,7 @@
 - [DC motor tutorials](DC-motor-tutorials)
   - [DC motor 1 - Current control](DC-motor-1-current-control)
   - [DC motor 2 - Speed control](DC-motor-2-speed-control)  
-- [Battery charge/discharge tutorials](battery-tutorials)
+- [Battery charge/discharge tutorials](Battery-tutorials)
   - [Battery 1 - Charge control](Battery-1-charge-control)
   - [Battery 2 - Discharge control](Battery-2-discharge-control)  
 - [Photovolaic tutorials](PV-tutorials)
