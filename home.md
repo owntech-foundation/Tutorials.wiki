@@ -17,14 +17,31 @@ All pages are accessible on the menu on the right-hand side of this window.
   * An OwnTech O2 power board 
   * A STLinkV3 programmer 
   * Some coding knowledge (Arduino level) to get up to speed quickly
-* For the buck converter tutorial 
+* For the buck converter tutorials 
   * A 40V 1A voltage source
-* For the motor control tutorial 
+* For the motor control tutorials 
   * A 24V DC motor equipped with an encoder
-* For the PV MPPT tutorial 
-  * A 48V VOC PV module
-* For the Battery tutorial 
+* For the Battery tutorials 
   * A 12V lead acid battery with a C higher than 1A
+* For the PV tutorials 
+  * A 48V VOC PV module
+* For the Micro-grid tutorials 
+  * Micro-grid 1
+    * One 48V VOC PV module
+    * One 12V lead acid battery with a C higher than 1A
+    * One power load
+  * Micro-grid 2
+    * Two 48V VOC PV modules
+    * Two 12V lead acid batteries with a C higher than 1A
+    * Two power loads
+  * Micro-grid 3
+    * Two 48V VOC PV modules
+    * Two 12V lead acid batteries with a C higher than 1A
+    * Two power loads
+    * One RJ-45 cable
+    * One CAN to USB dongle ([Example](https://www.peak-system.com/PCAN-USB-FD.365.0.html?&L=1))
+    * A computer running a python code for monitoring
+
 
 ## Safety Notice
 
