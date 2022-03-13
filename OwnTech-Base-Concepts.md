@@ -2,7 +2,7 @@
 
 OwnTech is based on a stack divided into four parts as shown in the image below. 
 
-![The four blocks](uploads/94e876faf3679791af44d90128c926f0/image.png)
+![The four blocks](uploads/c39d1d62fa76b11f94642d5f403d924d/image.png)
 
 * **Communication Task** - operating on the mili-second scale, the communication task sends out averaged data to the outside world and receives commands or new data which is handed down the stack. In this series of tutorials, we will use the Serial Interface to communicate with the power converter.
 * **Slow-Control Task** - Also called Application Task, this task implements slow algorithms, typically on the hundreds of micro-secods scale. This type of algorithm changes the reference value that is tracked by the lower layer of the stack.
