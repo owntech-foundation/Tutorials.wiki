@@ -198,7 +198,7 @@ void loop_control_task()
         }
 
         if(mode==CHARGEMODE) {
-            if(cc_mode) duty_cycle = opalib_control_interleaved_pid_calculation(voltage_reference, V1_low_value);
+            if(cc_mode) duty_cycle = opalib_control_interleaved_pid_calculation(current_reference, i1_low_value+i2_low_value));
             if(cv_mode) duty_cycle = opalib_control_interleaved_pid_calculation(voltage_reference, V1_low_value);
         }
 
