@@ -21,5 +21,5 @@
   - [PV 2 - PV emulator](PV-2-emulator)  
 - [Micro-grid tutorials](micro-grid-tutorials)
   - [Micro-grid 1 - Solar Home System](Micro-grid-1-SHS)
-  - [Micro-grid 2 - Decentralized Micro-grid](Micro-grid-2-decentralized)  
-  - [Micro-grid 3 - Peer-to-peer Micro-grid](Micro-grid-3-peer-to-peer)  
+  - [Micro-grid 2 - Droop control Grid](Micro-grid-2-droop-control)  
+  - [Micro-grid 3 - Peer-to-peer power flow control](Micro-grid-3-peer-to-peer)  
