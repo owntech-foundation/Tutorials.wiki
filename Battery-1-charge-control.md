@@ -199,7 +199,7 @@ void loop_control_task()
 
         if(mode==CHARGEMODE) {
             if(cc_mode) duty_cycle = opalib_control_interleaved_pid_calculation(voltage_reference, V1_low_value);
-if(cv_mode) duty_cycle = opalib_control_interleaved_pid_calculation(voltage_reference, V1_low_value);
+            if(cv_mode) duty_cycle = opalib_control_interleaved_pid_calculation(voltage_reference, V1_low_value);
         }
 
         //Sends the PWM to the switches
