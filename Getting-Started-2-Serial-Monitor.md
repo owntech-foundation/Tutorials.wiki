@@ -38,7 +38,7 @@ void setup_hardware(){
     console_init();
 }
 ```
-5. Setup the software
+5. Configure the software scheduling
 
 In `src/main.cpp`, in the function `setup_software()`, check that the communication and application tasks are initialized.
 
