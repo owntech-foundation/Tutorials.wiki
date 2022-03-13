@@ -227,7 +227,7 @@ Now we will connect OwnTech’s O2 to the power supply and to the PC.
 
 * Press `i` to switch to `IDLEMODE`: stop printing measuremnent and turns the LED1 OFF.
 * Press `p` to switch to `POWERMODE`: print measurements and turns the LED1 ON.
-* Press `b` to switch to `CHARGEMODE`: tracks the reference voltage.
+* Press `b` to switch to `CHARGEMODE`: maintains a constant current of 1A below 14V and keeps the voltage at 14V.
 * Press `u` to increase the `duty_cycle`.
 * Press `d` to decrease the `duty_cycle`.
 
