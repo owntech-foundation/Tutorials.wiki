@@ -258,8 +258,6 @@ Now we will connect OwnTech’s O2 to the power supply and to the PC.
 
 ![serialPlot Open connection](uploads/609fa1fa3557916a014e4d8ff48e3ef4/image.png)
 
-![overview_serialPlot](uploads/3a52b961660f4c26055d46a2fae7daba/image.png)
-
 13. In SerialPlot, in the Data Format tab, choose the setup shown below.
 
 ![Data Format setup](uploads/f73bfcdb29cdb6a281499052c9175507/image.png)
