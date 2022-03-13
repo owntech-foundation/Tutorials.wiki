@@ -7,4 +7,4 @@ In the Buck converter tutorial block, we show how to use the O2 as a buck conver
 * [Micro-grid 3 - Peer-to-peer power flow control](Micro-grid-3-peer-to-peer) - Using the same setup from the previous tutorial, you will add a CAN based communication that will allow the modules to coordinate their power flow and add intelligence to the micro-grid. 
 
 
-<ins>Prerequisite</ins> Buck tutorials
+<ins>Prerequisite</ins> Buck converter tutorials
