@@ -1,0 +1,207 @@
+# Objective 
+
+The goal of this tutorial is to install SerialPlot and monitor a dummy variable printed on the Serial that can be controlled.
+
+We will start from the Serial Monitor Tutorial.
+
+## Required hardware
+* O2 `v_1_1_2`
+* STLinkV3 
+* PC (windows or linux)
+
+## Required software
+* SerialPlot
+
+Install it by going to https://hackaday.io/project/5334-serialplot-realtime-plotting-software. You will arrive at the page below.
+
+![serialPlot page](uploads/f40cbf0c9bae1ef65f23da9ca4646d19/image.png)
+
+Scroll down to find the download link.
+
+![Download links](uploads/9d68018d7bdaf7f35f9254e07192be6c/image.png)
+
+Download and install the software according to your system. 
+In Windows, during installation, select "do not add to path". 
+In Linux, allow the appImage to be executed as a code. 
+
+![image](uploads/b72c8a47006eb23bebbe6ff0b7623e00/image.png)
+
+Launch SerialPlot. Here is how it looks like when open.
+
+![serialPlot window](uploads/605e108e40242abe8cbadf47e38fb46e/image.png)
+
+
+## Create the project
+
+1. We will create the project by copying the Buck 1 tutorial in a new branch, that will be called `serial_plot`. In the bottom menu, click on the New Terminal icon ![new_terminal_icon](uploads/87ca02988099c473e6b8aaccd7b9af8b/image.png). This will open a new terminal into which you can write the commands below to create a new git branch. 
+
+```c
+git status
+git branch serial_plot
+git checkout serial_plot
+```
+
+2. In the bottom menu, check that you are now in the `serial_plot` branch.
+
+![measurement_branch_view_1](uploads/af6fc04749eba97d5d0f6ea25e74e7a2/image.png)
+
+## Step-by-step implementation
+
+3. Define the variables
+
+You will define a dummy variable that will be updated via the Serial.
+
+In `src/main.cpp`, in the section `USER VARIABLE DECLARATIONS`, define the dummy variable `counter`. 
+
+```c
+//--------------USER VARIABLES DECLARATIONS----------------------
+
+static uint32_t counter = 0; //counter variable
+
+```
+
+4. Configure the hardware peripherals
+
+In `src/main.cpp`, in the `setup_hardware()`, do not modify anything.
+
+5. Configure the software scheduling
+
+In `src/main.cpp`, in the `setup_software()`, do not modify anything.
+
+6. Loop communication task
+
+In the communication task, you will create the possibility of counting up or down using your `counter` dummy variable.
+
+In `src/main.cpp`, in the function `loop_communication_task()`, add the following code to allow counting up or down via the Serial Interface.
+
+```c
+void loop_communication_task()
+{
+    while(1) {
+        received_serial_char = console_getchar();
+        switch (received_serial_char) {
+            case 'h':
+                //----------SERIAL INTERFACE MENU-----------------------
+	        printk(" _____________________________________\n");
+                printk("|     Communication task Tutorial     |\n");
+                printk("|     ------- MENU ---------          |\n");
+                printk("|     press i : idle mode             |\n");
+                printk("|     press s : serial mode           |\n");
+                printk("|     press u : counter UP            |\n");
+                printk("|     press d : counter DOWN          |\n");
+                printk("|_____________________________________|\n\n");
+                //------------------------------------------------------
+                break;
+            case 'i':
+                printk("idle mode\n");
+                mode = IDLEMODE;
+                break;
+            case 's':
+                printk("serial mode on!\n");
+                mode = SERIALMODE;
+                break;
+            case 'u':
+                printk("counter UP!\n");
+                counter++;
+                break;
+            case 'd':
+                printk("counter DOWN!\n");
+                counter--;
+                break;
+            default:
+                break;
+        }
+    }
+}
+```  
+
+6. Loop application task
+
+The application task will print the value in the `counter` dummy variable.
+
+In `src/main.cpp`, in the function `loop_application_task()`, add the following code. It will print the value of the `counter` dummy variable whenever the `SERIALMODE` is on. 
+
+```c
+void loop_application_task()
+{
+    while(1){
+
+        if(mode==IDLEMODE) {
+            opalib_peripherals_led_off();
+
+        }else if(mode==SERIALMODE) {
+            opalib_peripherals_led_on();
+            printk("%d\n", counter);
+        }
+        
+        k_msleep(100);
+    
+    }
+}
+```
+
+7. Loop control task
+
+In `src/main.cpp`, in the `loop_control_task()` function, do not modify anything. This control task will remain empty for this tutorial.
+
+8. Connect hardware
+
+* Connect the USB power supply cable. The LED2 of the O2 should be ON.
+* Connect the micro-JTAG connector of the O2 to the PC thanks to the STLinkV3.
+
+9. Build and Upload (![build_icon](uploads/8c9d5f546a08d18e6adbd74b14201e85/image.png)+ ![flash_icon](uploads/70f715c948a6c97571532026e5e4be5d/image.png)).
+
+10. In the bottom toolbar, click on the Serial Monitor icon ![serial_icon](uploads/69891c89ab7339ebfe09d1d94cfca49e/image.png), select it and press the `h` key. When pressing `s` you should see a series of zeros that appear on the Serial Monitor.
+
+![Menu_counter](uploads/69fd105d605d8a26eb0d79bcc040186b/image.png)
+
+### Expected outputs
+
+* Press `i` to switch to IDLEMODE: stop printing `counter` and turns the LED1 OFF.
+* Press the `s` to switch to SERIALMODE: prints `counter` and turns the LED1 ON.
+* Press the `u` to increase the `counter` dummy variable.
+* Press the `d` to decrease the `counter` dummy variable.
+
+
+### SerialPlot Visualization
+
+We will now visualize `counter` on SerialPlot, instead of the Serial Monitor. 
+
+11. First kill the Serial Monitor by clicking on the trash button on the right hand side of the window as shown in the image below.
+
+![Kill serial monitor](uploads/2f79a1745e08da5934e3784c3e35ccf9/image.png)
+
+12. Launch SerialPlot. In SerialPlot, in the Port tab, choose the STLinkV3 and set the baud to 115200. Click on the Open button. 
+
+:warning: The Port might have a different name depending on your operating system. 
+
+![serialPlot Open connection](uploads/fa5c386e7cb2826ace3624465b4cde64/image.png)
+
+13. In SerialPlot, in the Data Format tab, choose the setup shown below.
+
+![Data Format setup](uploads/9bc8e3918eb1587e9f24bd0b52477b55/image.png)
+
+14. In SerialPlot, in the Plot tab, choose the setup shown below.
+
+![plot_tab](uploads/c6d1e38d790c82ac6968d3c388d5c0c5/image.png)
+
+15. In SerialPlot, in the Commands tab, choose the setup shown below. 
+
+![command_123](uploads/33b59347c09991743e0e794cb14632cc/image.png)
+
+16. In SerialPlot click on the send button corresponding to the `l` command. The LED1 will turn ON and you should see the `counter` value on your SerialPlot window. You can increase and decrease the `counter`, using the `u` and `d` command. SerialPlot will automatically update the size of the window as you change the value of the variable.
+
+![Up and down](uploads/538c6232525276d9b9f103be1e7af9b7/image.png)
+
+
+17. In SerialPlot, click on the send button corresponding to the `i` command. The LED1 will turn OFF and stop the data display.  
+
+That’s it!
+
+**Contributors**
+- 2021.11.04: Romain Delpoux, Loic Queval, Adrien Prévost
+- 2021.11.07: Luiz Villa, Antoine Boche
+- 2022.01.24: Luiz Villa, Loic Queval
+- 2022.02.01: Luiz Villa
+- 2022.02.22: Luiz Villa
+- 2022.03.13: Luiz Villa
