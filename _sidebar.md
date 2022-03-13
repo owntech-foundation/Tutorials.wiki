@@ -12,8 +12,8 @@
   - [Buck 3 - Closed-loop voltage mode control](Buck-3-Closed-loop-voltage-mode)
 - [Battery charge/discharge tutorials](Battery-tutorials)
   - [Battery 1 - Charge control](Battery-1-charge-control)
-  - [Battery 2 - Discharge control](Battery-2-discharge-control)  
 <!---
+  - [Battery 2 - Discharge control](Battery-2-discharge-control)  
 - [DC motor tutorials](DC-motor-tutorials)
   - [DC motor 1 - Current control](DC-motor-1-current-control)
   - [DC motor 2 - Speed control](DC-motor-2-speed-control)  
