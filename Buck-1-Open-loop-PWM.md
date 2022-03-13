@@ -136,7 +136,7 @@ void loop_communication_task()
 
 This application task will print the value of the duty cycle.
 
-In `src/main.cpp`, in the function `loop_application_task()`, add the following code. The `SERIALMODE` only turns on the LED1. The `POWERMODE` turns the LED1 is ON and prints the values of `duty_cycle` on the Serial Monitor. The `IDLEMODE` stops the power flow, the transmission of data and turns the LED1 off. 
+In `src/main.cpp`, in the function `loop_application_task()`, add the following code. The `IDLEMODE` stops the power flow, the transmission of data and turns the LED1 off. The `SERIALMODE` only turns on the LED1. The `POWERMODE` turns the LED1 is ON and prints the values of `duty_cycle` on the Serial Monitor. 
 
 ```c
 void loop_application_task()
