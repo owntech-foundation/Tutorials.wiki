@@ -255,7 +255,7 @@ Now we will connect OwnTech’s O2 to the power supply and to the PC.
 
 ![command_123](uploads/59fb56b289974ca46cb3d0e799f5815b/image.png)
 
-16. When you send the `b` command the output should track the voltage reference that switches between 10 V and 15 V.
+16. When you send the `c` command the output should track a current for 1 A for voltages lower than 14V or maintain a fixed voltage of 14V.
 
 ![overview_serialPlot](uploads/3a52b961660f4c26055d46a2fae7daba/image.png)
 
