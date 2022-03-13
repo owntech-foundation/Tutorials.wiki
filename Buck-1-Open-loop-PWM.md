@@ -194,20 +194,21 @@ Now we will connect OwnTech’s O2 to the power supply and to the PC.
 * Connect the micro-JTAG connector of the O2 to the PC thanks to the STLinkV3. The leds PWR and COM of the STLinkV3 should be ON.
 * Switch ON the power supply. 
 
-![step6](uploads/8ce0ab913a2ad592b2a4747532705eaa/image.jpg)
+![step6](uploads/cfa9a7a3e66fb89d4b286c99d727933d/image.png)
 
-10. Build and Upload (![build_icon](uploads/4f896a4d07c9c8213c442c258933941f/image.png)+ ![flash_icon](uploads/aad53227197e6c1dfdcc6da9737c24c1/image.png)).
+10. Build and Upload (![build_icon](uploads/8c9d5f546a08d18e6adbd74b14201e85/image.png)+ ![flash_icon](uploads/70f715c948a6c97571532026e5e4be5d/image.png)).
 
-11. In the bottom menu, click on the Serial Monitor icon ![serial_icon](uploads/6abe7f6b12ee9ae8137e66b5cbb8e598/image.png). You should see the menu (if not, press any key). Remember to click on the `open` button in the SerialPlot application to liberate the serial interface. When pressing the `p` button, you should see on the terminal:
+11. In the bottom toolbar, click on the Serial Monitor icon ![serial_icon](uploads/69891c89ab7339ebfe09d1d94cfca49e/image.png), select it and press the `h` key.  Remember to click on the `open` button in the SerialPlot application to liberate the serial interface. When pressing the `p` button, you should see on the terminal:
 
-![pressing the p button](uploads/62a02aac45c1bcc140c727df2ecdfbbc/image.png)
+![pressing the p button](uploads/03b141f124e4fc72893fad095e8ba13c/image.png)
 
 ### Expected outputs
 
-* Press `i` to switch to IDLEMODE: stop printing `duty_cycle` and turns the LED1 OFF. 
-* Press the `p` to switch to COMMMODE: print `duty_cycle` and turns the LED1 ON.
-* Press the `u` to increase the `duty_cycle`.
-* Press the `d` to decrease the `duty_cycle`.
+* Press the `i` key to switch to IDLEMODE: disables the power flow, stops printing `duty_cycle` and turns the LED1 OFF. 
+* Press the `s` key to switch to SERIALMODE: disables the power flow, stops printing the `duty_cycle` and turns the LED1 ON. 
+* Press the `p` key to switch to POWERMODE: enables the power flow, print `duty_cycle` and turns the LED1 ON.
+* Press the `u` key to increase the `duty_cycle`.
+* Press the `d` key to decrease the `duty_cycle`.
 
 You can measure the output voltage thanks to an oscilloscope or a multimeter.
 
@@ -219,3 +220,4 @@ That’s it!
 - 2021.11.07: Luiz Villa, Antoine Boche
 - 2022.01.24: Luiz Villa, Loic Queval
 - 2022.02.01: Luiz Villa
+- 2022.03.13: Luiz Villa
