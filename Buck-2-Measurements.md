@@ -202,7 +202,7 @@ We will now plot all the variables and the `duty_cycle` on a graph, instead of p
 
 15. In SerialPlot, in the Plot tab, choose the setup shown below.
 
-![plot_tab](uploads/36fd0637f18835ab3b6fcdd31eb2a088/image.png)
+![plot_tab](uploads/b15d796ffdf0d78cbe86476c5acaa443/image.png)
 
 16. In SerialPlot, in the Commands tab, choose the setup shown below. 
 
