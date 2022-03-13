@@ -127,10 +127,10 @@ void loop_application_task()
     while(1){
 
         if(mode==IDLEMODE) {
-            opalib_peripherals_led_off();
+            hwConfig.setLedOff();
 
         }else if(mode==SERIALMODE) {
-            opalib_peripherals_led_on();
+            hwConfig.setLedOn();
             printk("%d\n", counter);
         }
         
