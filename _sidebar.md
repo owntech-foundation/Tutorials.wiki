@@ -17,6 +17,7 @@
 - [DC motor tutorials](DC-motor-tutorials)
   - [DC motor 1 - Current control](DC-motor-1-current-control)
   - [DC motor 2 - Speed control](DC-motor-2-speed-control)  
+--->
 - [Photovolaic tutorials](PV-tutorials)
   - [PV 1 - MPPT tracker](PV-1-MPPT)
   - [PV 2 - PV emulator](PV-2-emulator)  
@@ -24,4 +25,3 @@
   - [Micro-grid 1 - Solar Home System](Micro-grid-1-SHS)
   - [Micro-grid 2 - Droop control Grid](Micro-grid-2-droop-control)  
   - [Micro-grid 3 - Peer-to-peer power flow control](Micro-grid-3-peer-to-peer)  
---->
