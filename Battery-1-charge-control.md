@@ -153,7 +153,7 @@ void loop_application_task()
         printk("%f:", i1_low_value);
         printk("%f\n", i2_low_value);
 
-        }        
+                
         k_msleep(100);    
     }
 }
