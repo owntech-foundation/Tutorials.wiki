@@ -34,7 +34,7 @@ Now we will download the “blink led” code from Git to Visual Studio, and com
 
 3. In Visual Studio code, on the left side menu, click on PlatformIO icon ![platformio_icon](uploads/36e8f436ff07d405604188cfe2fef4d6/image.png)! Pro tip: if the alien icon does not show up spontaneously, wait for a few more seconds, then press F1 key and type platformio home.
 
-4. In Platform.io, select "Clone Git Project ". PlatformIO will automatically open a field in which you can type `https://gitlab.laas.fr/owntech/hackathon-lyon.git` and press enter. PlatformIO will ask you in which folder to clone the project. Choose the folder you have created previously. A pop up will appear asking if you trust the authors. You can trust us. :smile:  
+4. In Platform.io, select "Clone Git Project ". PlatformIO will automatically open a field in which you can type `https://gitlab.laas.fr/owntech/tutorials.git` and press enter. PlatformIO will ask you in which folder to clone the project. Choose the folder you have created previously. A pop up will appear asking if you trust the authors. You can trust us. :smile:  
 
 ![Blinky step4 - clone the git repository](uploads/0c45b57436ef6436232d8d7372bde24a/image.png)
 
