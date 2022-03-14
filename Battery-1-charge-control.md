@@ -54,7 +54,7 @@ In `src/main.cpp`, in the `setup_software()` function, do not modify anything.
 
 In the communication task you will change the commands to enable the battery charge. To do so you will create a new mode called `CHARGEMODE`.  
 
-Find the `enum serial_interface_menu_mode`. Add the following code to declare a new mode called BUCKMODE.
+Find the `enum serial_interface_menu_mode`. Add the following code to declare a new mode called CHARGEMODE.
 
 ```c
 enum serial_interface_menu_mode //LIST OF POSSIBLE MODES FOR THE OWNTECH CONVERTER
@@ -225,7 +225,7 @@ Now we will connect OwnTech’s O2 to the power supply and to the PC.
 
 ### Expected outputs
 
-* Press `i` to switch to `IDLEMODE`: stop printing measuremnent and turns the LED1 OFF.
+* Press `i` to switch to `IDLEMODE`: stop printing measurement and turns the LED1 OFF.
 * Press `p` to switch to `POWERMODE`: print measurements and turns the LED1 ON.
 * Press `b` to switch to `CHARGEMODE`: maintains a constant current of 1A below 14V and keeps the voltage at 14V.
 * Press `u` to increase the `duty_cycle`.
