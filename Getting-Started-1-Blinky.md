@@ -53,7 +53,7 @@ Now we will connect OwnTech’s O2 to the PC.
 * Connect the USB power supply cable as shown in the picture below. Pay special attention to the connection of USB power supply cable to avoid inversion. Ground = black cable and Positive = red cable. The LED2 of the O2 should be ON.
 * Connect the micro-JTAG connector of the O2 to the PC thanks to the STLinkV3. The leds PWR and COM of the STLinkV3 should be ON.
 
-![full_view_2](uploads/af159d27dcaf6b6fce47e30132fa8e0d/image.png)
+![connection_wires](uploads/dab12329cd330480d6184be05e033028/connection_wires.png)
 
 7. Build and Upload
 
