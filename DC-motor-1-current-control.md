@@ -281,6 +281,10 @@ Now we will connect OwnTech’s O2 to the power supply and to the PC.
 
 ![Encoder Connection](uploads/c44eeb7ac4925fffb57eeda8dc9d8cb2/image.png)
 
+For the encoder provided by the OwnTech team, here is the connection to be made: 
+
+![connector_view](uploads/784c57d56659caa6c4e582438c99e712/connector_view.png)
+
  8. In the bottom menu, click on the Build icon ![build_icon](uploads/1f12989f5f61603fa9d44bdbc601ee5e/build_icon.png). This will launch the compilation of the code. When the compilation is completed, you should see \[SUCCESS\] in the terminal.
  9. On the bottom menu, click on the Upload icon ![flash_icon](uploads/782df476eeba8798f7a5d7cba1b4b8ad/flash_icon.png). This will flash the compiled code on the microcontroller of the O2. When the process is completed, you should see \[SUCCESS\] in the terminal.
 10. On serialPlot, choose the STLinkV3 and set the baud to 115200. Click on Open button.
