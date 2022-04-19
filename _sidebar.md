@@ -18,6 +18,8 @@
 - [DC motor tutorials](DC-motor-tutorials)
   - [DC motor 1 - Current control](DC-motor-1-current-control)
   - [DC motor 2 - Speed control](DC-motor-2-speed-control)  
+- [AC tutorials](AC-tutorials)
+  - [AC 1 - Open-loop PWM control](AC-1-open-loop)
 
 
 <!---
