@@ -22,3 +22,7 @@ OwnTech has several modules that allows it to configure the power hardware, the 
 OwnTech provides a control library with an operational and tested voltage mode PID controller together with its parameters.
 
 * **OPALIB control pid** - This library implements the PID controller used by these tutorials 
+
+# OwnTech Stack details
+
+![image](uploads/10c4b93fd1f6f0c0b9f92330f159f81c/image.png)
