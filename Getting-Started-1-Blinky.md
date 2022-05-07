@@ -96,7 +96,7 @@ That’s it!
 
 </summary>
 
--:hot_pepper: How would you change the frequency of the blink?
+- :hot_pepper: How would you change the frequency of the blink?
 - :hot_pepper: :hot_pepper: How would you change the pattern of the blink?
 - :question: Have you any other interesting ideas for the blink?
 
