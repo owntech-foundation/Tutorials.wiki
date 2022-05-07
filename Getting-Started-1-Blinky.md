@@ -33,8 +33,13 @@ To use OwnTech's system, it is necessary to download:
 
 </details>
 
+<details>
+<summary>
+
 
 ## Create the project
+
+</summary>
 
 1. Visual Studio Code: Download Visual Studio Code, either from <https://code.visualstudio.com/> or from the repository manager of your OS. Install it.
 
@@ -79,6 +84,22 @@ Now we will connect OwnTech’s O2 to the PC.
 9. In the bottom toolbar, click on the Serial Monitor icon ![serial_icon](uploads/69891c89ab7339ebfe09d1d94cfca49e/image.png). The O2 is printing “Hello world!” in the terminal.
 
 That’s it!
+</details>
+
+
+<details>
+<summary>
+
+## To go a little further
+
+</summary>
+
+- How would you change the frequency of the blink?
+- How would you change the pattern of the blink?
+- Have you any other interesting ideas for the blink?
+
+</details>
+
 
 **Contributors**
 
