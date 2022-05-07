@@ -25,4 +25,14 @@ OwnTech provides a control library with an operational and tested voltage mode P
 
 # OwnTech Stack details
 
+The image below shows the detail of the OwnTech stack. It shows: 
+- Visual Studio Code: The outer shell code editor of choice of the OwnTech team
+- PlatformIO: It allows the user to flash the code onto the target
+- Pre-made examples: Examples that are available for understanding the code (to be deployed) 
+- User's POWER CODE: The power code that allows the user to control the power flow
+- OT POWER API Libraries: The libraries used by the user to deploy high level applications
+- Zephyr: The open-source RTOS used by the OwnTech team
+  - Low-Level API - The legs and data acquisition low-level API allows to control the power flow and the data acquisition managed by the hardware MCU
+  - Modules - All the different moduled deployed in Zephyr. The green ones are developed by the OwnTech team
+
 ![image](uploads/10c4b93fd1f6f0c0b9f92330f159f81c/image.png)
