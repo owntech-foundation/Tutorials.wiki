@@ -15,7 +15,13 @@ The goal of this tutorial is to learn how to compile a code and load it into the
 
 </details>
 
+<details>
+<summary>
+
 ## Required software
+
+</summary>
+
 
 To use OwnTech's system, it is necessary to download:
 
@@ -24,6 +30,9 @@ To use OwnTech's system, it is necessary to download:
 - Create an empty folder in which you will work throughout the tutorials :warning: Make sure that you have administrator privileges on the folder where you clone your repository.
 
 :warning: Make sure that you have git installed on your machine.
+
+</details>
+
 
 ## Create the project
 
