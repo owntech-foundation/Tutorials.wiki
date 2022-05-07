@@ -37,7 +37,7 @@ To use OwnTech's system, it is necessary to download:
 <summary>
 
 
-## Create the project
+## Getting started - Step-by-step to create the project
 
 </summary>
 
