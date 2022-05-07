@@ -5,7 +5,7 @@ The goal of this tutorial is to turn ON and OFF the LED of the O2, via the seria
 ## Required hardware
 * O2 `v_1_1_2`
 * STLinkV3 
-* PC (windows or linux)
+* PC 64bits (windows or linux)
 
 ## Create the project
 
