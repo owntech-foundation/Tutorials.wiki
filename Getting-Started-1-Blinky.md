@@ -26,8 +26,10 @@ The goal of this tutorial is to learn how to compile a code and load it into the
 To use OwnTech's system, it is necessary to download:
 
 - Visual Studio Code - The platform we will use to write code
-- PlatformIO - A Visual Studio Code plugin that is a toolbox for microcontrollers :warning: Make sure that you have more than 2GB on your hard drive so that PlatformIO can download all the required files without issues.
-- Create an empty folder in which you will work throughout the tutorials :warning: Make sure that you have administrator privileges on the folder where you clone your repository.
+- PlatformIO - A Visual Studio Code plugin that is a toolbox for microcontrollers 
+:warning: Make sure that you have more than 2GB on your hard drive so that PlatformIO can download all the required files without issues.
+- Create an empty folder in which you will work throughout the tutorials 
+:warning: Make sure that you have administrator privileges on the folder where you clone your repository.
 
 :warning: Make sure that you have git installed on your machine.
 
@@ -94,9 +96,9 @@ That’s it!
 
 </summary>
 
-- How would you change the frequency of the blink?
-- How would you change the pattern of the blink?
-- Have you any other interesting ideas for the blink?
+-:hot_pepper: How would you change the frequency of the blink?
+- :hot_pepper: :hot_pepper: How would you change the pattern of the blink?
+- :question: Have you any other interesting ideas for the blink?
 
 </details>
 
