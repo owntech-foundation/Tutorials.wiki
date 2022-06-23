@@ -156,6 +156,7 @@ void loop_communication_task()
                 break;
             case 'v':
                 printk("inverter mode on!");
+                mode = INVERTERMODE;
                 break;
             default:
                 break;
