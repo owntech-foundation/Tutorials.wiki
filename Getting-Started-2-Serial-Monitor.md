@@ -25,7 +25,7 @@ git checkout serial_monitor
 
 2. In the bottom menu, check that you are now in the `serial_monitor` branch.
 
-[switch_to_serial_monitor](uploads/7224fac44968c103dbac5781e9e1e684/switch_to_serial_monitor.png)
+![switch_to_serial_monitor](uploads/e676130efbf61ba83d86969cda7dc873/switch_to_serial_monitor.png)
 
 ## Step-by-step implementation
 
@@ -58,9 +58,9 @@ void setup_software()
 
 6. Loop communication task
 
-To define the communication task you will implement a communication loop function that will treat the characters it receives via the Serial Port. Each character will be associated with a different mode. These modes are then listed on a special list already available at `MAIN WIDE VARIABLE DECLARATION` section of the code.
+To define the communication task, we implement a communication loop function that will treat the characters it receives via the serial port. Each character will be associated with a different mode.
 
-First, let's list a new mode. We will call is SERIALMODE. We do this through the `enum serial_interface_menu_mode`. Add the following code to declare a new mode called SERIALMODE.
+In `src/main.cpp`, in the list `enum serial_interface_menu_mode`, declare a new mode called SERIALMODE.
 
 ```c
 enum serial_interface_menu_mode //LIST OF POSSIBLE MODES FOR THE OWNTECH CONVERTER
@@ -70,7 +70,7 @@ enum serial_interface_menu_mode //LIST OF POSSIBLE MODES FOR THE OWNTECH CONVERT
 };
 ```
 
-In `src/main.cpp`, in the function `loop_communication_task()`, add the following code. This code defines a serial communication menu and listens to the Serial port. Depending on the character it has received, it switches between IDLEMODE and SERIALMODE. The `h` character is a help that lists a menu to help the user.
+In `src/main.cpp`, in the function `loop_communication_task()`, add the following code. This code listens to the serial port and performs an action depending on the character it has received. The character `h` displays the help menu. The character `i` switches to IDLEMODE. The character `s` switches to SERIALMODE.
 
 ```c
 void loop_communication_task()
@@ -81,7 +81,6 @@ void loop_communication_task()
             case 'h':
                 //----------SERIAL INTERFACE MENU-----------------------
 	        printk(" _____________________________________\n");
-                printk("|     Communication task Tutorial     |\n");
                 printk("|     ------- MENU ---------          |\n");
                 printk("|     press i : idle mode             |\n");
                 printk("|     press s : serial mode           |\n");
@@ -93,7 +92,7 @@ void loop_communication_task()
                 mode = IDLEMODE;
                 break;
             case 's':
-                printk("serial mode on!\n");
+                printk("serial mode\n");
                 mode = SERIALMODE;
                 break;
             default:
@@ -105,9 +104,7 @@ void loop_communication_task()
 
 7. Loop application task
 
-You will create the application task that turns the LED1 ON or OFF depending on the mode.
-
-In `src/main.cpp`, in the function `loop_application_task()`, add the following code to define the application task. In this example, it will turn the LED on and off depending on the mode chosen by the user.
+Let's create an application task that turns the LED1 ON or OFF depending on the mode. In `src/main.cpp`, in the function `loop_application_task()`, add the following code.
 
 ```c
 void loop_application_task()
@@ -129,7 +126,7 @@ void loop_application_task()
 
 In `src/main.cpp`, in the `loop_control_task()` function, do not modify anything. This control task will remain empty for this tutorial.
 
-9. Connect hardware
+9. Connect hardware (see Blinky tutorial)
 
 * Connect the USB power supply cable. The LED2 of the O2 should be ON.
 * Connect the micro-JTAG connector of the O2 to the PC thanks to the STLinkV3.
