@@ -2,6 +2,17 @@
 
 The goal of this tutorial is to use the O2 as a buck converter in closed-loop. We will implement a PID controller that tracks the reference voltage. We will start from the Buck 2 tutorial.
 
+To better represent what will be done, the image below shows the control of one single leg. It is possible to see that the output low-side voltage measurement is used by the power converter to drive its PWM value. 
+
+![image](uploads/f22b234dedcfbbc78b439c513901585e/image.png)
+> Simplified representation of a power converter showing its power switches, filter and control loop. This control will be implemented in this tutorial.
+
+There is an important different between the previous image and the actual implementation. In the O2 converter, the legs are interleaved, meaning they are controlled in parallel. This is best represented by the image below, where both legs are driven by the control function. 
+
+![image](uploads/f2b9cf6d76f51cd8a44ac31d836ea3f0/image.png)
+> The O2 converter with its both legs being driven by the control function
+
+
 ## Required hardware
 * O2 `v_1_1_2`
 * STLinkV3 
