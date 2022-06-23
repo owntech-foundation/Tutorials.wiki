@@ -2,6 +2,7 @@
 
 - [Home](home)
 - [OwnTech Base Concepts](OwnTech-Base-Concepts)
+  - [OwnTech Hardware](OwnTech-Hardware-Description)
 - [Getting started tutorials](Getting-started-tutorials)
   - [Getting started 1 - Blinky](Getting-Started-1-Blinky)
   - [Getting started 2 - Serial Monitor](Getting-Started-2-Serial-Monitor)
