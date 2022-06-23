@@ -19,8 +19,15 @@ All pages are accessible on the menu on the right-hand side of this window.
   * Some coding knowledge (Arduino level) to get up to speed quickly
 * For the buck converter tutorials 
   * A 40V 1A voltage source
+  * A 100W load
 * For the motor control tutorials 
   * A 24V DC motor equipped with an encoder
+* For the AC control tutorials 
+  * A 40V 1A voltage source
+  * A 100W load
+
+
+<!---
 * For the Battery tutorials 
   * A 12V lead acid battery with a C higher than 1A
 * For the PV tutorials 
@@ -41,6 +48,7 @@ All pages are accessible on the menu on the right-hand side of this window.
     * One RJ-45 cable
     * One CAN to USB dongle ([Example](https://www.peak-system.com/PCAN-USB-FD.365.0.html?&L=1))
     * A computer running a python code for monitoring
+--->
 
 
 ## Safety Notice
