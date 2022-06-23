@@ -2,6 +2,11 @@
 
 The goal of this tutorial is to use the O2 as a buck converter in open-loop. We will control the duty cycle via the keyboard. 
 
+The power converter will be set with the Buck function. It's NGND switch will be on and its legs will be interleaved, as shown in the figure below.
+
+![image](uploads/b1f082fa7fca416c3712e8308a7f2639/image.png)
+> Converter on Buck mode
+
 ## Required hardware
 * O2 `v_1_1_2`
 * STLinkV3 
