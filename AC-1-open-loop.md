@@ -232,8 +232,8 @@ void loop_control_task()
         }
 
         if(mode==INVERTERMODE){
-            if(direction < 0 || duty_cycle < 0.1) direction = 1;
-            if(direction > 0 || duty_cycle > 0.9) direction = -1;
+            if(direction < 0 && duty_cycle < 0.1) direction = 1;
+            if(direction > 0 && duty_cycle > 0.9) direction = -1;
             duty_cycle = duty_cycle + direction*duty_cycle_step;
         }
        
