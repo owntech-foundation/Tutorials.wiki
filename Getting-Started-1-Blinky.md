@@ -1,6 +1,6 @@
 # Objective
 
-The goal of this tutorial is to learn how to compile a code and load it into the O2 power converter.
+The goal of this tutorial is to learn how to compile a code and load it into the O2.
 
 <details>
 <summary>
