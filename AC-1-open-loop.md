@@ -1,6 +1,12 @@
 # Objective
 
-The goal of this tutorial is to use the O2 as an inverter in open-loop. We will control the duty cycle via the keyboard. 
+The goal of this tutorial is to build the base open-loop block of an DC-AC conversion. In practice, you will deactivate the NGND and control the switches such that a bi-polar modulation can take place.The O² converter will be in open-loop.  
+
+![Inverter_connection](uploads/ff25cac4b525346ea5646fad9b7c09a3/image.png)
+This figure shows how the inverter is set from the O² board. It shows the NGND switch is off.
+
+![image](uploads/1bf40350b62cb93291f5599ab43f4e73/image.png)
+This figure shows the bi-polar modulation used in this example
 
 ## Required hardware
 * O2 `v_1_1_2`
@@ -14,7 +20,7 @@ The goal of this tutorial is to use the O2 as an inverter in open-loop. We will 
 
 ## Create the project
 
-1.  We will create the project by copying the SerialPlot Task tutorial in a new branch, that will be called buck_1. n the bottom menu, click on the New Terminal icon ![new_terminal_icon](uploads/87ca02988099c473e6b8aaccd7b9af8b/image.png). This will open a new terminal into which you can write the commands below to create a new git branch.
+1.  We will create the project by copying the Buck 1 Task tutorial in a new branch, that will be called inverter_1 in the bottom menu, click on the New Terminal icon ![new_terminal_icon](uploads/87ca02988099c473e6b8aaccd7b9af8b/image.png). This will open a new terminal into which you can write the commands below to create a new git branch.
 
 ```c
 git status
