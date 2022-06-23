@@ -5,7 +5,7 @@ The goal of this tutorial is to monitor a dummy variable via the serial port, us
 ## Required hardware
 * O2 `v_1_1_2`
 * STLinkV3 
-* PC (windows or linux)
+* PC 64-bits (windows or linux)
 
 ## Required software
 * Git
