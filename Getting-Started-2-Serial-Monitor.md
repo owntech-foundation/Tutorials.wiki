@@ -7,6 +7,9 @@ The goal of this tutorial is to turn ON and OFF the LED of the O2, via the seria
 * STLinkV3 
 * PC 64bits (windows or linux)
 
+## Required software
+* Visual Studio Code with PlatformIO (see Blinky tutorial)
+
 ## Create the project
 
 1. We will create the project by copying the Blinky tutorial in a new branch, that will be called `serial_monitor`. In the bottom menu, click on the New Terminal icon ![new_terminal_icon](uploads/87ca02988099c473e6b8aaccd7b9af8b/image.png)
