@@ -34,6 +34,5 @@ The OwnTech digital hardware leverages the powerful STM32G474RE, equipped with a
 
 A photo of the digital hardware together with its main features is shown below:
  
-![image](uploads/82692fbf01f17be71e2c40755b56f4f1/image.png)
-
+![image](uploads/975ea9fd2777d2bca232e428a813a05e/image.png)
 
