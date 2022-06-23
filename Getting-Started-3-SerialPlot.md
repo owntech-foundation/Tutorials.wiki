@@ -189,17 +189,17 @@ We will now visualize the value of `counter` using SerialPlot, instead of the Se
 
 16. In SerialPlot click on the Send button corresponding to the `s` command to switch to SERIALMODE and turn the LED1 ON. You should see the `counter` value on your SerialPlot window. You can increase and decrease the `counter`, by clicking on the Send button corresponding to the `u` and `d` commands. SerialPlot will automatically update the size of the window as you change the value of the variable.
 
-![Up and down](uploads/538c6232525276d9b9f103be1e7af9b7/image.png)
-
+![config_tuto_serialplot2](uploads/bd85e1edf967e27e9ed6f7053c7025e0/config_tuto_serialplot2.png)
 
 17. In SerialPlot, click on the send button corresponding to the `i` command. The LED1 will turn OFF and stop the data display.  
 
 That’s it!
 
 **Contributors**
-- 2021.11.04: Romain Delpoux, Loic Queval, Adrien Prévost
+- 2021.11.04: Romain Delpoux, Loïc Quéval, Adrien Prévost
 - 2021.11.07: Luiz Villa, Antoine Boche
-- 2022.01.24: Luiz Villa, Loic Queval
+- 2022.01.24: Luiz Villa, Loïc Quéval
 - 2022.02.01: Luiz Villa
 - 2022.02.22: Luiz Villa
 - 2022.03.13: Luiz Villa
+- 2022.06.23: Loïc Quéval
