@@ -6,7 +6,8 @@ This section briefly presents both and explains their capabilities.
 # Power Hardware
 The power hardware is based on a 5-switch dual synchronous buck converter. It schematics and photo are shown in the image below: 
 
-![image](uploads/de2ca1b0c01659ee2544b32756f0e230/image.png)
+![image](uploads/ba006c2d9bbef799371c990080029c8f/image.png)
+> The schematics to the left, the power hardware to the center and its specifications to the right
 
 
 This converter is capable of delivering different conversion functions, listed on the table below:
