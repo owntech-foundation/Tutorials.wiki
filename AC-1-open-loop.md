@@ -58,6 +58,8 @@ static float32_t i1_low_value; //store value of i1_low (app task)
 static float32_t i2_low_value; //store value of i2_low (app task)
 static float32_t ihigh_value; //store value of ihigh (app task)
 
+static float32_t data_value; //stores the value of the data converted by the ADC
+
 static int8_t direction=1; //stores the direction of the waveform
 
 ```
