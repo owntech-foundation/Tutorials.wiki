@@ -8,6 +8,7 @@ The goal of this tutorial is to turn ON and OFF the LED of the O2, via the seria
 * PC 64bits (windows or linux)
 
 ## Required software
+:warning: Make sure that you have git installed on your machine.
 * Visual Studio Code with PlatformIO (see Blinky tutorial)
 
 ## Create the project
