@@ -1,8 +1,6 @@
 # Objective 
 
-The goal of this tutorial is to install SerialPlot and monitor a dummy variable printed on the Serial that can be controlled.
-
-We will start from the Serial Monitor Tutorial.
+The goal of this tutorial is to monitor a dummy variable via the serial port, using SerialPlot. We will start from the Serial Monitor Tutorial.
 
 ## Required hardware
 * O2 `v_1_1_2`
@@ -10,9 +8,10 @@ We will start from the Serial Monitor Tutorial.
 * PC (windows or linux)
 
 ## Required software
-* SerialPlot
+* Git
+* Visual Studio Code with PlatformIO (see Blinky tutorial)
 
-Install it by going to https://hackaday.io/project/5334-serialplot-realtime-plotting-software. You will arrive at the page below.
+We will use SerialPlot to monitor variables. Install SerialPlot by going to https://hackaday.io/project/5334-serialplot-realtime-plotting-software. You will arrive at the page below.
 
 ![serialPlot page](uploads/f40cbf0c9bae1ef65f23da9ca4646d19/image.png)
 
@@ -21,7 +20,7 @@ Scroll down to find the download link.
 ![Download links](uploads/9d68018d7bdaf7f35f9254e07192be6c/image.png)
 
 Download and install the software according to your system. 
-In Windows, during installation, select "do not add to path". 
+In Windows, during installation, select "Do not add serialplot to the system PATH". 
 In Linux, allow the appImage to be executed as a code. 
 
 ![image](uploads/b72c8a47006eb23bebbe6ff0b7623e00/image.png)
@@ -33,7 +32,7 @@ Launch SerialPlot. Here is how it looks like when open.
 
 ## Create the project
 
-1. We will create the project by copying the Buck 1 tutorial in a new branch, that will be called `serial_plot`. In the bottom menu, click on the New Terminal icon ![new_terminal_icon](uploads/87ca02988099c473e6b8aaccd7b9af8b/image.png). This will open a new terminal into which you can write the commands below to create a new git branch. 
+1. We will create the project by copying the Serial Monitor tutorial in a new branch, that will be called `serial_plot`. In the bottom menu, click on the New Terminal icon ![new_terminal_icon](uploads/87ca02988099c473e6b8aaccd7b9af8b/image.png). This will open a new terminal into which you can write the following commands to create a new git branch. 
 
 ```c
 git status
@@ -49,7 +48,7 @@ git checkout serial_plot
 
 3. Define the variables
 
-You will define a dummy variable that will be updated via the Serial.
+We will define a dummy variable that will be updated via the Serial.
 
 In `src/main.cpp`, in the section `USER VARIABLE DECLARATIONS`, define the dummy variable `counter`. 
 
@@ -70,9 +69,9 @@ In `src/main.cpp`, in the `setup_software()`, do not modify anything.
 
 6. Loop communication task
 
-In the communication task, you will create the possibility of counting up or down using your `counter` dummy variable.
+In the communication task, you will create the possibility of increasing or decreasing the `counter` dummy variable via the Serial Interface.
 
-In `src/main.cpp`, in the function `loop_communication_task()`, add the following code to allow counting up or down via the Serial Interface.
+In `src/main.cpp`, in the function `loop_communication_task()`, add the following code.
 
 ```c
 void loop_communication_task()
@@ -83,7 +82,6 @@ void loop_communication_task()
             case 'h':
                 //----------SERIAL INTERFACE MENU-----------------------
 	        printk(" _____________________________________\n");
-                printk("|     Communication task Tutorial     |\n");
                 printk("|     ------- MENU ---------          |\n");
                 printk("|     press i : idle mode             |\n");
                 printk("|     press s : serial mode           |\n");
@@ -97,7 +95,7 @@ void loop_communication_task()
                 mode = IDLEMODE;
                 break;
             case 's':
-                printk("serial mode on!\n");
+                printk("serial mode\n");
                 mode = SERIALMODE;
                 break;
             case 'u':
@@ -117,9 +115,9 @@ void loop_communication_task()
 
 6. Loop application task
 
-The application task will print the value in the `counter` dummy variable.
+The application task will print the value in the `counter` dummy variable whenever the `SERIALMODE` is ON.
 
-In `src/main.cpp`, in the function `loop_application_task()`, add the following code. It will print the value of the `counter` dummy variable whenever the `SERIALMODE` is on. 
+In `src/main.cpp`, in the function `loop_application_task()`, add the following code.
 
 ```c
 void loop_application_task()
@@ -144,7 +142,7 @@ void loop_application_task()
 
 In `src/main.cpp`, in the `loop_control_task()` function, do not modify anything. This control task will remain empty for this tutorial.
 
-8. Connect hardware
+8. Connect hardware (see Blinky tutorial)
 
 * Connect the USB power supply cable. The LED2 of the O2 should be ON.
 * Connect the micro-JTAG connector of the O2 to the PC thanks to the STLinkV3.
@@ -153,17 +151,16 @@ In `src/main.cpp`, in the `loop_control_task()` function, do not modify anything
 
 9. Build and Upload (![build_icon](uploads/8c9d5f546a08d18e6adbd74b14201e85/image.png)+ ![flash_icon](uploads/70f715c948a6c97571532026e5e4be5d/image.png)).
 
-10. In the bottom toolbar, click on the Serial Monitor icon ![serial_icon](uploads/69891c89ab7339ebfe09d1d94cfca49e/image.png), select it and press the `h` key. When pressing `s` you should see a series of zeros that appear on the Serial Monitor.
+10. In the bottom toolbar, click on the Serial Monitor icon ![serial_icon](uploads/69891c89ab7339ebfe09d1d94cfca49e/image.png). Select it and press the `h` key. Press the `s` key: you should see a series of zeros that appear on the Serial Monitor.
 
 ![Menu_counter](uploads/69fd105d605d8a26eb0d79bcc040186b/image.png)
 
 ### Expected outputs
 
-* Press `i` to switch to IDLEMODE: stop printing `counter` and turns the LED1 OFF.
-* Press the `s` to switch to SERIALMODE: prints `counter` and turns the LED1 ON.
-* Press the `u` to increase the `counter` dummy variable.
-* Press the `d` to decrease the `counter` dummy variable.
-
+* Press the `i` key to switch to IDLEMODE: stop printing `counter` and turns the LED1 OFF.
+* Press the `s` key to switch to SERIALMODE: prints `counter` and turns the LED1 ON.
+* Press the `u` key to increase the `counter`.
+* Press the `d` key to decrease the `counter`.
 
 ### SerialPlot Visualization
 
