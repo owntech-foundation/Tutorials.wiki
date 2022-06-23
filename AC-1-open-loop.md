@@ -168,7 +168,7 @@ void loop_application_task()
             hwConfig.setLedOff();
         }else if(mode==POWERMODE) {
             hwConfig.setLedOn();
-        }else if(mode==POWERMODE) {
+        }else if(mode==INVERTERMODE) {
             hwConfig.setLedOn();
         }
 
@@ -215,7 +215,7 @@ void loop_control_task()
         if(!pwm_enable) {
             pwm_enable = true;
             if(mode==POWERMODE) hwConfig.setInterleavedOn();
-            if(mode==INVERTERMODE) hwConfig.setFullBridgeOn();
+            if(mode==INVERTERMODE) hwConfig.setFullBridgeBuckOn();
         }
 
         if(mode==INVERTERMODE){
@@ -225,7 +225,7 @@ void loop_control_task()
         }
        
         if(mode==POWERMODE) hwConfig.setInterleavedDutyCycle(duty_cycle);
-        if(mode==INVERTERMODE) hwConfig.setFullBridgeDutyCycle(duty_cycle);
+        if(mode==INVERTERMODE) hwConfig.setFullBridgeBuckDutyCycle(duty_cycle);
 
     }
 }
