@@ -20,8 +20,10 @@ The schematics of each function is given in the images below:
 ![image](uploads/cc6f46882d73f9665e07d117fcd98c78/image.png)
 > Boost Mode
 
+![image](uploads/46ee40b78e2fdaca4159ad148ce13444/image.png)
 > Single-Phase Inverter
 
+![image](uploads/b9b973814c5bd1d2ce8e73f7506c9b1a/image.png)
 > Three-Phase Inverter
 
 
