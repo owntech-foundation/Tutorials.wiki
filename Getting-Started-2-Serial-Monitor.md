@@ -132,18 +132,15 @@ In `src/main.cpp`, in the `loop_control_task()` function, do not modify anything
 * Connect the micro-JTAG connector of the O2 to the PC thanks to the STLinkV3.
 
 10. Build and Upload (![build_icon](uploads/8c9d5f546a08d18e6adbd74b14201e85/image.png)+ ![flash_icon](uploads/70f715c948a6c97571532026e5e4be5d/image.png)).
-11. In the bottom toolbar, click on the Serial Monitor icon ![serial_icon](uploads/69891c89ab7339ebfe09d1d94cfca49e/image.png), select it and press the `h` key. This is what the first menu should look like:
-
-![Serial Monitor](uploads/388de3eb76e3c87f48f639e83249b917/image.png)
-
-If you press `s` and `i` this is what the serial monitor should print:
-
-![Serial Monitor - on and off](uploads/c44d27acef482c0b06f0ff594aed8344/image.png)
+11. In the bottom toolbar, click on the Serial Monitor icon ![serial_icon](uploads/69891c89ab7339ebfe09d1d94cfca49e/image.png). Select it and press a key.
 
 ## Expected outputs
 
+* Press the `h` key to display the help menu.
 * Press the `s` key to switch to SERIALMODE and turn the LED1 ON.
 * Press the `i` key to switch to IDLEMODE and turn the LED1 OFF.
+
+![idle_serial_mode](uploads/59b9ebfebf07159b0495fa0b5f216a92/idle_serial_mode.png)
 
 That’s it!
 
