@@ -49,6 +49,17 @@ static float32_t duty_cycle = 0.5; //duty cycle (comm task)
 static float32_t duty_cycle_step = 0.01; //duty cycle step (comm task)
 static bool pwm_enable = false; //state of the PWM (ctrl task)
 static uint32_t control_task_period = 50;  // sets the period of the control in micro-seconds
+
+static float32_t V1_low_value; //store value of V1_low (app task)
+static float32_t V2_low_value; //store value of V2_low (app task)
+static float32_t Vhigh_value; //store value of Vhigh (app task)
+
+static float32_t i1_low_value; //store value of i1_low (app task)
+static float32_t i2_low_value; //store value of i2_low (app task)
+static float32_t ihigh_value; //store value of ihigh (app task)
+
+static int8_t direction=1; //stores the direction of the waveform
+
 ```
 
 4. Configure the hardware peripherals
@@ -58,7 +69,8 @@ In `src/main.cpp`, in the `setup_hardware()` function, paste the code below. It 
 ```c
 void setup_hardware(){
     hwConfig.setBoardVersion(v_1_1_2);
-    hwConfig.initFullBridgeBuckMode();
+    bool bipolar_mode = true; // declares a variable to set the modulation
+    hwConfig.initFullBridgeBuckMode(bipolar_mode);  //sets the inverter as bipolar mode
     hwConfig.setNgndOff();
     hwConfig.configureAdcDefaultAllMeasurements();
     console_init();
@@ -143,7 +155,7 @@ void loop_communication_task()
                 duty_cycle = duty_cycle - duty_cycle_step;
                 break;
             case 'v':
-                printk("inverter mode on!);
+                printk("inverter mode on!");
                 break;
             default:
                 break;
@@ -209,7 +221,7 @@ void loop_control_task()
 
     if(mode==IDLEMODE) {
         pwm_enable = false;
-        hwConfig.setFullBridgeOff();
+        hwConfig.setFullBridgeBuckOff();
     }else if(mode==POWERMODE || mode==INVERTERMODE) {
 
         if(!pwm_enable) {
@@ -258,6 +270,15 @@ Now we will connect OwnTech’s O2 to the power supply and to the PC.
 * Press the `v` key to switch to INVERTERMODE: enables the triangular wave form
 
 You can measure the output voltage thanks to an oscilloscope or a multimeter.
+
+### To go a little further
+
+- How would you change the frequency of the triangular waveform?
+- How would you create a sinusoidal waveform?
+- How can you create a square waveform?
+- How can you set the offset and the gain?
+- How can you close the loop and drive the single phase AC?
+
 
 That’s it!
 
