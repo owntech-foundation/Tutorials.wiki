@@ -1,7 +1,6 @@
 ### Tutorial Documentation Menu
 
 - [Home](home)
-
 - [OwnTech Base Concepts](OwnTech-Base-Concepts)
 - [Getting started tutorials](Getting-started-tutorials)
   - [Getting started 1 - Blinky](Getting-Started-1-Blinky)
