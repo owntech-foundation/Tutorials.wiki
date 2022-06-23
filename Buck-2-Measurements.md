@@ -2,6 +2,10 @@
 
 The goal of this tutorial is to activate the measurements on the O2 board, acquire them and display them.
 
+The measurements are shown in the schematic of the buck converter below: 
+![image](uploads/5118fb49c67e38818cc15057499918d7/image.png)
+> Converter on Buck mode: in red are the currents and the black arrows are the voltages
+
 We will measure the low-side voltage 1 and 2, the low-side currents 1 and 2, the high-side voltage and the high-side current. All will be observed using the SerialPlot application.
 
 We will start from the Buck 1 tutorial.
