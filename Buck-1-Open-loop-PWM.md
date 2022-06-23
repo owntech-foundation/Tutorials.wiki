@@ -85,7 +85,7 @@ enum serial_interface_menu_mode //LIST OF POSSIBLE MODES FOR THE OWNTECH CONVERT
 };
 ```
 
-In `src/main.cpp`, in the function `loop_communication_task()`, paste the following code. This code listens to the Serial port. Depending on the character it has received, it switches between IDLEMODE, SERIAL and POWERMODE. In POWERMODE, it implements a step change of the duty cycle.
+In `src/main.cpp`, in the function `loop_communication_task()`, paste the following code. This code listens to the serial port. Depending on the character it has received, it switches between IDLEMODE, SERIAL and POWERMODE. In POWERMODE, the PWM is enabled thus activating the power conversion.
 
 ```c
 void loop_communication_task()
@@ -203,9 +203,9 @@ Now we will connect OwnTech’s O2 to the power supply and to the PC.
 
 ### Expected outputs
 
-* Press the `i` key to switch to IDLEMODE: disables the power flow, stops printing `duty_cycle` and turns the LED1 OFF.
-* Press the `s` key to switch to SERIALMODE: disables the power flow, stops printing the `duty_cycle` and turns the LED1 ON.
-* Press the `p` key to switch to POWERMODE: enables the power flow, prints `duty_cycle` and turns the LED1 ON.
+* Press the `i` key to switch to IDLEMODE: disables the power conversion, stops printing `duty_cycle` and turns the LED1 OFF.
+* Press the `s` key to switch to SERIALMODE: disables the power conversion, stops printing the `duty_cycle` and turns the LED1 ON.
+* Press the `p` key to switch to POWERMODE: enables the power conversion, prints `duty_cycle` and turns the LED1 ON.
 * Press the `u` key to increase the `duty_cycle`.
 * Press the `d` key to decrease the `duty_cycle`.
 
