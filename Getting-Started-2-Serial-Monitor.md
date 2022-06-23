@@ -132,7 +132,7 @@ In `src/main.cpp`, in the `loop_control_task()` function, do not modify anything
 * Connect the micro-JTAG connector of the O2 to the PC thanks to the STLinkV3.
 
 10. Build and Upload (![build_icon](uploads/8c9d5f546a08d18e6adbd74b14201e85/image.png)+ ![flash_icon](uploads/70f715c948a6c97571532026e5e4be5d/image.png)).
-11. In the bottom toolbar, click on the Serial Monitor icon ![serial_icon](uploads/69891c89ab7339ebfe09d1d94cfca49e/image.png). Select it and press a key.
+11. In the bottom toolbar, click on the Serial Monitor icon ![serial_icon](uploads/69891c89ab7339ebfe09d1d94cfca49e/image.png). Select it and press any key.
 
 ## Expected outputs
 
@@ -146,9 +146,10 @@ That’s it!
 
 **Contributors**
 
-- 2021.11.04: Romain Delpoux, Loic Queval, Adrien Prévost
+- 2021.11.04: Romain Delpoux, Loïc Quéval, Adrien Prévost
 - 2021.11.07: Luiz Villa, Antoine Boche
-- 2022.01.24: Luiz Villa, Adrien Prevost, Loic Queval
+- 2022.01.24: Luiz Villa, Adrien Prevost, Loïc Quéval
 - 2022.02.01: Luiz Villa, Clement Foucher
 - 2022.02.22: Luiz Villa
 - 2022.03.13: Luiz Villa
+- 2022.06.23: Loïc Quéval
