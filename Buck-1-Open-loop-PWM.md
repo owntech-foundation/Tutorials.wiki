@@ -14,7 +14,7 @@ The goal of this tutorial is to use the O2 as a buck converter in open-loop. We 
 
 * Git
 * Visual Studio Code with PlatformIO (see Blinky tutorial)
-* SerialPlot
+* SerialPlot (see SerialPlot tutorial)
 
 ## Create the project
 
