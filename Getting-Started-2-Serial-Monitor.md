@@ -25,7 +25,7 @@ git checkout serial_monitor
 
 2. In the bottom menu, check that you are now in the `serial_monitor` branch.
 
-![serial_monitor_view_1](uploads/97b4a03f6c9a88372f867845d2889bcb/image.png)
+[switch_to_serial_monitor](uploads/7224fac44968c103dbac5781e9e1e684/switch_to_serial_monitor.png)
 
 ## Step-by-step implementation
 
