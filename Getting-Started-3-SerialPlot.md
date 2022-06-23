@@ -27,8 +27,7 @@ In Linux, allow the appImage to be executed as a code.
 
 Launch SerialPlot. Here is how it looks like when open.
 
-![serialPlot window](uploads/605e108e40242abe8cbadf47e38fb46e/image.png)
-
+![serialplot_at_open](uploads/89b8f940354b1d4b78fe3b42d4098526/serialplot_at_open.png)
 
 ## Create the project
 
@@ -164,7 +163,7 @@ In `src/main.cpp`, in the `loop_control_task()` function, do not modify anything
 
 ### SerialPlot Visualization
 
-We will now visualize `counter` on SerialPlot, instead of the Serial Monitor. 
+We will now visualize the value of `counter` using SerialPlot, instead of the Serial Monitor. 
 
 11. First kill the Serial Monitor by clicking on the trash button on the right hand side of the window as shown in the image below.
 
@@ -176,19 +175,19 @@ We will now visualize `counter` on SerialPlot, instead of the Serial Monitor.
 
 ![serialPlot Open connection](uploads/fa5c386e7cb2826ace3624465b4cde64/image.png)
 
-13. In SerialPlot, in the Data Format tab, choose the setup shown below.
+13. In SerialPlot, in the Data Format tab, use the following configuration.
 
 ![Data Format setup](uploads/9bc8e3918eb1587e9f24bd0b52477b55/image.png)
 
-14. In SerialPlot, in the Plot tab, choose the setup shown below.
+14. In SerialPlot, in the Plot tab, use the following configuration.
 
 ![plot_tab](uploads/c6d1e38d790c82ac6968d3c388d5c0c5/image.png)
 
-15. In SerialPlot, in the Commands tab, choose the setup shown below. 
+15. In SerialPlot, in the Commands tab, use the following configuration. 
 
-![command_123](uploads/33b59347c09991743e0e794cb14632cc/image.png)
+![config_tuto_serialplot1](uploads/5250fb33f50fab6c8487dfe839e77d6c/config_tuto_serialplot1.png)
 
-16. In SerialPlot click on the send button corresponding to the `l` command. The LED1 will turn ON and you should see the `counter` value on your SerialPlot window. You can increase and decrease the `counter`, using the `u` and `d` command. SerialPlot will automatically update the size of the window as you change the value of the variable.
+16. In SerialPlot click on the Send button corresponding to the `s` command to switch to SERIALMODE and turn the LED1 ON. You should see the `counter` value on your SerialPlot window. You can increase and decrease the `counter`, by clicking on the Send button corresponding to the `u` and `d` commands. SerialPlot will automatically update the size of the window as you change the value of the variable.
 
 ![Up and down](uploads/538c6232525276d9b9f103be1e7af9b7/image.png)
 
