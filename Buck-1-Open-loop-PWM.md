@@ -7,6 +7,12 @@ The power converter will be set with the Buck function. It's NGND switch will be
 ![image](uploads/b1f082fa7fca416c3712e8308a7f2639/image.png)
 > Converter on Buck mode
 
+A typical application case is to use a power supply and a power resistor to test this function, a shown below. 
+
+![image](uploads/476059206a4b4f502fc45030e1373426/image.png)
+> Buck converter connections
+
+
 ## Required hardware
 * O2 `v_1_1_2`
 * STLinkV3 
