@@ -31,9 +31,9 @@ The goal of this tutorial is to learn how to compile a code and load it into the
 
 ## Setup the work environment
 
-To use OwnTech's system, we will use:
-
 </summary>
+
+To use OwnTech's system, we will use:
 
 * Visual Studio Code - The platform we will use to write code
 * PlatformIO - A Visual Studio Code plugin that is a toolbox for microcontrollers :warning: Make sure that you have more than 2GB on your hard drive so that PlatformIO can download all the required files without issues.
@@ -103,8 +103,9 @@ That’s it!
 **Contributors**
 
 - Owntech team in 2021
-- 2021.11.04: Loic Quéval, Romain Delpoux, Adrien Prévost
+- 2021.11.04: Loïc Quéval, Romain Delpoux, Adrien Prévost
 - 2021.11.07: Luiz Villa, Antoine Boche
-- 2022.01.24: Luiz Villa, Adrien Prevost, Loic Queval
+- 2022.01.24: Luiz Villa, Adrien Prevost, Loïc Quéval
 - 2022.03.13: Luiz Villa
 - 2022.05.06: Luiz Villa
+- 2022.06.23: Loïc Quéval
