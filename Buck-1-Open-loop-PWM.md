@@ -222,3 +222,4 @@ That’s it!
 - 2022.01.24: Luiz Villa, Loïc Quéval
 - 2022.02.01: Luiz Villa
 - 2022.03.13: Luiz Villa
+- 2022.06.23: Loïc Quéval
