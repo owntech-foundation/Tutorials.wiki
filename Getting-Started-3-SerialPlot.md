@@ -152,14 +152,14 @@ In `src/main.cpp`, in the `loop_control_task()` function, do not modify anything
 
 10. In the bottom toolbar, click on the Serial Monitor icon ![serial_icon](uploads/69891c89ab7339ebfe09d1d94cfca49e/image.png). Select it and press the `h` key. Press the `s` key: you should see a series of zeros that appear on the Serial Monitor.
 
-![Menu_counter](uploads/69fd105d605d8a26eb0d79bcc040186b/image.png)
-
 ### Expected outputs
 
 * Press the `i` key to switch to IDLEMODE: stop printing `counter` and turns the LED1 OFF.
 * Press the `s` key to switch to SERIALMODE: prints `counter` and turns the LED1 ON.
 * Press the `u` key to increase the `counter`.
 * Press the `d` key to decrease the `counter`.
+
+![ud_counter_mode](uploads/29c078507060d34fefadace018307265/ud_counter_mode.png)
 
 ### SerialPlot Visualization
 
@@ -187,11 +187,11 @@ We will now visualize the value of `counter` using SerialPlot, instead of the Se
 
 ![config_tuto_serialplot1](uploads/5250fb33f50fab6c8487dfe839e77d6c/config_tuto_serialplot1.png)
 
-16. In SerialPlot click on the Send button corresponding to the `s` command to switch to SERIALMODE and turn the LED1 ON. You should see the `counter` value on your SerialPlot window. You can increase and decrease the `counter`, by clicking on the Send button corresponding to the `u` and `d` commands. SerialPlot will automatically update the size of the window as you change the value of the variable.
+16. In SerialPlot click on the Send button corresponding to the `s` command to switch to SERIALMODE and turn the LED1 ON. You should see the value of `counter` on your SerialPlot window. You can increase and decrease the `counter`, by clicking on the Send button corresponding to the `u` and `d` commands. SerialPlot will automatically update the size of the window as you change the value of the variable.
 
 ![config_tuto_serialplot2](uploads/bd85e1edf967e27e9ed6f7053c7025e0/config_tuto_serialplot2.png)
 
-17. In SerialPlot, click on the send button corresponding to the `i` command. The LED1 will turn OFF and stop the data display.  
+17. In SerialPlot, click on the Send button corresponding to the `i` command to switch to IDLEMODE and turn the LED1 OFF. SerialPlot stops displaying the value of `counter`.
 
 That’s it!
 
