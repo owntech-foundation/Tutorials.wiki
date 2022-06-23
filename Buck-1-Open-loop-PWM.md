@@ -4,7 +4,7 @@ The goal of this tutorial is to use the O2 as a buck converter in open-loop. We 
 
 The power converter will be set with the Buck function. It's NGND switch will be on and its legs will be interleaved, as shown in the figure below.
 
-![image](uploads/6095653a737c280a8672227f46308d05/image.png)
+![image](uploads/d921b4daef8076f8f4a8d411ceb9c94f/image.png)
 > Converter on Buck mode
 
 A typical application case is to use a power supply and a power resistor to test this function, a shown below. 
