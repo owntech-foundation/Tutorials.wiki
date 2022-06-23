@@ -208,10 +208,10 @@ Now we will connect OwnTech’s O2 to the power supply and to the PC.
 * Connect the micro-JTAG connector of the O2 to the PC thanks to the STLinkV3.
 * Switch ON the power supply. Choose a voltage between 0 and 48 V.
 
-![step6](uploads/cfa9a7a3e66fb89d4b286c99d727933d/image.png)
+![image](uploads/476059206a4b4f502fc45030e1373426/image.png)
 
 10. Build and Upload (![build_icon](uploads/8c9d5f546a08d18e6adbd74b14201e85/image.png)+ ![flash_icon](uploads/70f715c948a6c97571532026e5e4be5d/image.png)).
-11. In the bottom toolbar, click on the Serial Monitor icon ![serial_icon](uploads/69891c89ab7339ebfe09d1d94cfca49e/image.png). Select it and press the `h` key. Remember to click on the `open` button in SerialPlot to liberate the serial interface. Press the `p` key, you should the current value of `duty cycle` on the Serial Monitor.
+11. In the bottom toolbar, click on the Serial Monitor icon ![serial_icon](uploads/69891c89ab7339ebfe09d1d94cfca49e/image.png). Select it and press the `h` key. Press the `p` key, you should the current value of `duty cycle` on the Serial Monitor. Remember to click on the `open` button in SerialPlot to liberate the serial interface.
 
 ![pressing the p button](uploads/03b141f124e4fc72893fad095e8ba13c/image.png)
 
@@ -219,7 +219,7 @@ Now we will connect OwnTech’s O2 to the power supply and to the PC.
 
 * Press the `i` key to switch to IDLEMODE: disables the power flow, stops printing `duty_cycle` and turns the LED1 OFF.
 * Press the `s` key to switch to SERIALMODE: disables the power flow, stops printing the `duty_cycle` and turns the LED1 ON.
-* Press the `p` key to switch to POWERMODE: enables the power flow, print `duty_cycle` and turns the LED1 ON.
+* Press the `p` key to switch to POWERMODE: enables the power flow, prints `duty_cycle` and turns the LED1 ON.
 * Press the `u` key to increase the `duty_cycle`.
 * Press the `d` key to decrease the `duty_cycle`.
 
@@ -229,8 +229,8 @@ That’s it!
 
 **Contributors**
 
-- 2021.11.04: Romain Delpoux, Loic Queval, Adrien Prévost
+- 2021.11.04: Romain Delpoux, Loïc Quéval, Adrien Prévost
 - 2021.11.07: Luiz Villa, Antoine Boche
-- 2022.01.24: Luiz Villa, Loic Queval
+- 2022.01.24: Luiz Villa, Loïc Quéval
 - 2022.02.01: Luiz Villa
 - 2022.03.13: Luiz Villa
