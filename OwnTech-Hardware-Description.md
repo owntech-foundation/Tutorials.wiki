@@ -27,3 +27,11 @@ The schematics of each function is given in the images below:
 
 
 # Digital Hardware 
+
+The OwnTech digital hardware leverages the powerful STM32G474RE, equipped with a High-Resolution Timer and a wealth of interconnectivity bewteen its peripherals. 
+
+A photo of the digital hardware together with its main features is shown below:
+ 
+![image](uploads/82692fbf01f17be71e2c40755b56f4f1/image.png)
+
+
