@@ -108,14 +108,13 @@ void loop_communication_task()
             case 'h':
                 //----------SERIAL INTERFACE MENU-----------------------
 	        printk(" ________________________________________\n");
-                printk("|     Communication task Tutorial        |\n");
                 printk("|     ------- MENU ---------             |\n");
                 printk("|     press i : idle mode                |\n");
                 printk("|     press s : serial mode              |\n");
-                printk("|     press p : power mode on            |\n");
-                printk("|     press u : duty cycle up by 0.05    |\n");
-                printk("|     press d : duty cycle down by 0.05  |\n");
-                printk("|     press b : closed-loop buck mode on |\n");
+                printk("|     press p : power mode               |\n");
+                printk("|     press u : duty cycle UP            |\n");
+                printk("|     press d : duty cycle DOWN          |\n");
+                printk("|     press b : closed-loop buck mode    |\n");
                 printk("|________________________________________|\n\n");
                 //------------------------------------------------------
                 break;
@@ -124,24 +123,24 @@ void loop_communication_task()
                 mode = IDLEMODE;
                 break;
             case 's':
-                printk("serial mode on!\n");
+                printk("serial mode\n");
                 mode = SERIALMODE;
                 break;
             case 'p':
-                printk("power mode on!\n");
+                printk("power mode\n");
                 mode = POWERMODE;
                 pwm_enable = true;
                 break;
             case 'u':
-                printk("Duty Cycle UP: %f\n", duty_cycle);
+                printk("duty cycle UP: %f\n", duty_cycle);
                 duty_cycle = duty_cycle + duty_cycle_step;
                 break;
             case 'd':
-                printk("Duty Cycle DOWN: %f\n", duty_cycle);
+                printk("duty cycle DOWN: %f\n", duty_cycle);
                 duty_cycle = duty_cycle - duty_cycle_step;
                 break;
             case 'b':
-                printk("closed-loop buck mode on!\n");
+                printk("closed-loop buck mode\n");
                 mode = BUCKMODE;
                 break;
             default:
