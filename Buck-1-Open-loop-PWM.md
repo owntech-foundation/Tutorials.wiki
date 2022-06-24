@@ -209,7 +209,7 @@ Now we will connect OwnTech’s O2 to the power supply and to the PC.
 * Press the `u` key to increase the `duty_cycle`.
 * Press the `d` key to decrease the `duty_cycle`.
 
-![ud_counter_mode2](uploads/84ccba776617c3a420d6faa42a266ef3/ud_counter_mode2.png)
+![buck1_serial](uploads/33ffb73f677f60ae9cbc8b6ae5e4e56e/buck1_serial.png)
 
 You can measure the output voltage thanks to an oscilloscope or a multimeter.
 
