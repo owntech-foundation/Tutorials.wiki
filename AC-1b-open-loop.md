@@ -12,7 +12,7 @@ The goal of this tutorial is to use the O2 as a 1-phase DC/AC converter in open-
 * O2 `v_1_1_2`
 * STLinkV3
 * PC 64-bits (windows or linux)
-* Power supply (40 V, 2 A)
+* DC power supply (48 V, 2 A)
 * Oscilloscope or multimeter
 
 ## Required software
@@ -264,9 +264,9 @@ Now we will connect OwnTech’s O2 to the power supply and to the PC.
 
 * :warning: Make sure that the jumper JP4 is open.
 * Connect the USB power supply cable. The LED2 of the O2 should be ON.
-* Connect the pins Vhigh and GND of the O2 to the power supply (set its current limitation at 1 A).
+* Connect the pins Vhigh and GND of the O2 to the DC power supply (set its current limitation at 1 A).
 * Connect the micro-JTAG connector of the O2 to the PC thanks to the STLinkV3.
-* Switch ON the power supply. Choose a voltage between 0 and 48 V.
+* Switch ON the DC power supply. Choose a voltage between 0 and 48 V.
 
 ![dcac1_test](uploads/1d0605fb9f2c2e0d66d0eea80c06222a/dcac1_test.png)
 
@@ -278,8 +278,6 @@ Now we will connect OwnTech’s O2 to the power supply and to the PC.
 * Press the `i` key to switch to IDLEMODE: disables the power conversion, stops printing `duty_cycle` and turns the LED1 OFF.
 * Press the `s` key to switch to SERIALMODE: disables the power conversion, stops printing the `duty_cycle` and turns the LED1 ON.
 * Press the `p` key to switch to POWERMODE: enables the power conversion, prints `duty_cycle` and turns the LED1 ON.
-* Press the `u` key to increase the `duty_cycle`.
-* Press the `d` key to decrease the `duty_cycle`
 
 You can measure the sinusoidal output voltage thanks to an oscilloscope. Its mean value is Vdc/2.
 
