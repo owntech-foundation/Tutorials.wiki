@@ -168,6 +168,8 @@ void loop_application_task()
 
         if(mode==IDLEMODE) {
             hwConfig.setLedOff();
+        }else if(mode==SERIALMODE) {
+            hwConfig.setLedOn();
         }else if(mode==POWERMODE) {
             hwConfig.setLedOn();
         }
