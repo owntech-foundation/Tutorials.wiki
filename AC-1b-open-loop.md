@@ -120,8 +120,7 @@ enum serial_interface_menu_mode //LIST OF POSSIBLE MODES FOR THE OWNTECH CONVERT
 };
 ```
 
-In `src/main.cpp`, in the function `loop_communication_task()`, paste the code below. This code listens to the serial port. Depending on the character it has received, it switches between IDLEMODE, POWERMODE and INVERTERMODE. In POWERMODE, the PWM is enabled thus activating the power conversion.
-
+In `src/main.cpp`, in the function `loop_communication_task()`, paste the code below. This code listens to the serial port. Depending on the character it has received, it switches between IDLEMODE, SERIALMODE and POWERMODE. In POWERMODE, the PWM is enabled thus activating the power conversion.
 
 ```c
 void loop_communication_task()
