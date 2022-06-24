@@ -268,13 +268,12 @@ Now we will connect OwnTech’s O2 to the power supply and to the PC.
 * Connect the micro-JTAG connector of the O2 to the PC thanks to the STLinkV3.
 * Switch ON the power supply. Choose a voltage between 0 and 48 V.
 
-![image](uploads/476059206a4b4f502fc45030e1373426/image.png)
+![dcac1_test](uploads/1d0605fb9f2c2e0d66d0eea80c06222a/dcac1_test.png)
 
 10. Build and Upload (![build_icon](uploads/8c9d5f546a08d18e6adbd74b14201e85/image.png)+ ![flash_icon](uploads/70f715c948a6c97571532026e5e4be5d/image.png)).
 11. In the bottom toolbar, click on the Serial Monitor icon ![serial_icon](uploads/69891c89ab7339ebfe09d1d94cfca49e/image.png). Select it and press the `h` key. Remember to click on the `open` button in the SerialPlot application to liberate the serial interface. 
 
 ### Expected outputs
-
 
 * Press the `i` key to switch to IDLEMODE: disables the power conversion, stops printing `duty_cycle` and turns the LED1 OFF.
 * Press the `s` key to switch to SERIALMODE: disables the power conversion, stops printing the `duty_cycle` and turns the LED1 ON.
