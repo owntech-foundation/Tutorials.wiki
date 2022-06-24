@@ -34,6 +34,16 @@ git checkout dcac_1
 
 ## Step-by-step implementation
 
+Load some libraries to handle the gpios.
+
+```c
+//------------ZEPHYR DRIVERS----------------------
+#include "zephyr.h"
+#include "console/console.h"
+#include <drivers/gpio.h>
+#include <device.h>
+```
+
 3. Define the variables
 
 In `src/main.cpp`, in the section `USER VARIABLE DECLARATIONS`, add the variables below. The initial duty cycle is 0.5. The duty cycle steps are set to 0.05. A boolean indicates the state of the PWM (ON or OFF). A variable will also define the period of the control task.
