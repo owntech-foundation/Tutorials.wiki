@@ -170,9 +170,7 @@ void loop_application_task()
     while(1){
         if(mode==IDLEMODE) {
             hwConfig.setLedOff();
-        }else if(mode==SERIALMODE) {
-            hwConfig.setLedOn();
-        }else if(mode==POWERMODE) {
+        }else if(mode==SERIALMODE || mode==POWERMODE) {
             hwConfig.setLedOn();
             printk("%f:", duty_cycle);
             printk("%f:", Vhigh_value);
@@ -181,7 +179,7 @@ void loop_application_task()
             printk("%f:", ihigh_value);
             printk("%f:", i1_low_value);
             printk("%f\n", i2_low_value);
-        }        
+        }
         k_msleep(100);    
     }
 }
@@ -276,7 +274,7 @@ Now we will connect OwnTech’s O2 to the power supply and to the PC.
 ### Expected outputs
 
 * Press the `i` key to switch to IDLEMODE: disables the power conversion, stops printing `duty_cycle` and turns the LED1 OFF.
-* Press the `s` key to switch to SERIALMODE: disables the power conversion, stops printing the `duty_cycle` and turns the LED1 ON.
+* Press the `s` key to switch to SERIALMODE: disables the power conversion, prints the `duty_cycle` and turns the LED1 ON.
 * Press the `p` key to switch to POWERMODE: enables the power conversion, prints `duty_cycle` and turns the LED1 ON.
 
 You can measure the sinusoidal output voltage thanks to an oscilloscope. Its mean value is Vdc/2.
