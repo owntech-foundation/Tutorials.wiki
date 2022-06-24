@@ -143,11 +143,11 @@ void loop_communication_task()
                 pwm_enable = true;
                 break;
             case 'u':
-                printk("Duty Cycle UP: %f\n", duty_cycle);
+                printk("duty cycle UP: %f\n", duty_cycle);
                 duty_cycle = duty_cycle + duty_cycle_step;
                 break;
             case 'd':
-                printk("Duty Cycle DOWN: %f\n", duty_cycle);
+                printk("duty cycle DOWN: %f\n", duty_cycle);
                 duty_cycle = duty_cycle - duty_cycle_step;
                 break;
             default:
@@ -159,9 +159,7 @@ void loop_communication_task()
 
 7. Loop application task
 
-This application task will print the value of the duty cycle.
-
-In `src/main.cpp`, in the function `loop_application_task()`, add the following code. The `IDLEMODE` stops the power flow, the transmission of data and turns the LED1 off. The `SERIALMODE` only turns on the LED1. The `POWERMODE` turns the LED1 is ON and prints the values of `duty_cycle` on the Serial Monitor. The `INVERTERMODE` turns on the inverter mode with a fixed frequency.
+In `src/main.cpp`, in the function `loop_application_task()`, add the following code. The `IDLEMODE` stops the power flow, the transmission of data and turns the LED1 off. The `SERIALMODE` only turns on the LED1. The `POWERMODE` turns the LED1 ON and prints the values of `duty_cycle` on the serial monitor, and turns on the inverter mode with a fixed frequency.
 
 ```c
 void loop_application_task()
@@ -172,8 +170,6 @@ void loop_application_task()
             hwConfig.setLedOff();
         }else if(mode==POWERMODE) {
             hwConfig.setLedOn();
-        }else if(mode==INVERTERMODE) {
-            hwConfig.setLedOn();
         }
 
         printk("%f:", V1_low_value);
@@ -182,22 +178,29 @@ void loop_application_task()
         printk("%f:", i2_low_value);
         printk("%f\n", duty_cycle);
 
-
-        k_msleep(100);    
+        k_msleep(1);    
     }
-
 }
 ```
 
 8. Loop control task
 
-The control task will have the purpose of turning the power conversion on or off and sending the duty cycle to the power converter.
+The control task turns the power conversion on or off and sends the duty cycle to the power converter.
 
 In `src/main.cpp`, in the function `loop_control_task()`, add the following code. It states that if either the `IDLEMODE` or `SERIALMODE` are on, the power conversion stops. If `POWERMODE` is on, then the power conversion resumes and the duty cycle is sent to the drivers and to the power hardware. If `INVERTERMODE` is on, the power converter will output a triangular wave form with a fixed frequency.
 
 ```c
 void loop_control_task()
 {
+    old_state = pin_state;
+    pin_state = gpio_pin_get_dt(&sync1_pin_spec);
+
+    if (pin_state && !old_state){ //detect rising edge
+        cpt_step = 0; //reset counter
+        hwConfig.setLedToggle();
+    }       
+    
+
     data_value = dataAcquisition.getV1Low();
     if(data_value != -10000) V1_low_value = data_value;
 
@@ -211,25 +214,34 @@ void loop_control_task()
     if(data_value != -10000) i2_low_value = data_value;
 
 
-    if(mode==IDLEMODE) {
+    if(mode==IDLEMODE || mode==SERIALMODE)
+    {
         pwm_enable = false;
-        hwConfig.setFullBridgeBuckOff();
-    }else if(mode==POWERMODE || mode==INVERTERMODE) {
+        hwConfig.setInterleavedOff();
+    }
+    else if(mode==POWERMODE)
+    {
 
         if(!pwm_enable) {
             pwm_enable = true;
-            if(mode==POWERMODE) hwConfig.setInterleavedOn();
-            if(mode==INVERTERMODE) hwConfig.setFullBridgeBuckOn();
+            hwConfig.setInterleavedOn();
         }
 
-        if(mode==INVERTERMODE){
-            if(direction < 0 && duty_cycle < 0.1) direction = 1;
-            if(direction > 0 && duty_cycle > 0.9) direction = -1;
-            duty_cycle = duty_cycle + direction*duty_cycle_step;
-        }
+        //get the duty cycle
+            if (cpt_step<period && cpt_step>=0){
+                duty_cycle=0.3*sin_angle[(cpt_step+phase_shift)%period]+0.5;
+                cpt_step ++;
+            }
+
+            if (cpt_step==period/2) gpio_pin_set_dt(&sync_pin_spec,1);
+
+            if (cpt_step>=1000){
+                cpt_step=0;
+                gpio_pin_set_dt(&sync_pin_spec,0);
+            }
        
-        if(mode==POWERMODE) hwConfig.setInterleavedDutyCycle(duty_cycle);
-        if(mode==INVERTERMODE) hwConfig.setFullBridgeBuckDutyCycle(duty_cycle);
+        //Sends the PWM to the switches
+        hwConfig.setInterleavedDutyCycle(duty_cycle);
 
     }
 }
@@ -241,9 +253,9 @@ Now we will connect OwnTech’s O2 to the power supply and to the PC.
 
 * :warning: Make sure that the jumper JP4 is open.
 * Connect the USB power supply cable. The LED2 of the O2 should be ON.
-* Connect the pins Vhigh and GND of the O2 to the 40 V power supply (set its current limitation at 1 A).
-* Connect the micro-JTAG connector of the O2 to the PC thanks to the STLinkV3. The leds PWR and COM of the STLinkV3 should be ON.
-* Switch ON the power supply.
+* Connect the pins Vhigh and GND of the O2 to the power supply (set its current limitation at 1 A).
+* Connect the micro-JTAG connector of the O2 to the PC thanks to the STLinkV3.
+* Switch ON the power supply. Choose a voltage between 0 and 48 V.
 
 ![Overview_converter_connection](uploads/d23ea2fbe41c46931ca6f58512782568/image.png)
 
