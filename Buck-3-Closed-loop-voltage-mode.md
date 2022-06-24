@@ -12,15 +12,19 @@ There is an important different between the previous image and the actual implem
 ![image](uploads/f2b9cf6d76f51cd8a44ac31d836ea3f0/image.png)
 > The O2 converter with its both legs being driven by the control function
 
-
 ## Required hardware
+
 * O2 `v_1_1_2`
-* STLinkV3 
-* PC (windows or linux)
-* power supply (40 V, 2 A)
+* STLinkV3
+* PC 64-bits (windows or linux)
+* Power supply (40 V, 2 A)
+* Oscilloscope or multimeter
 
 ## Required software
-* SerialPlot
+
+* Git
+* Visual Studio Code with PlatformIO (see Blinky tutorial)
+* SerialPlot (see SerialPlot tutorial)
 
 ## Create the project
 
