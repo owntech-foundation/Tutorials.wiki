@@ -10,14 +10,20 @@ We will measure the low-side voltage 1 and 2, the low-side currents 1 and 2, the
 
 We will start from the Buck 1 tutorial.
 
+
 ## Required hardware
+
 * O2 `v_1_1_2`
-* STLinkV3 
-* PC (windows or linux)
-* power supply (40 V, 2 A)
+* STLinkV3
+* PC 64-bits (windows or linux)
+* Power supply (40 V, 2 A)
+* Oscilloscope or multimeter
 
 ## Required software
-* SerialPlot
+
+* Git
+* Visual Studio Code with PlatformIO (see Blinky tutorial)
+* SerialPlot (see SerialPlot tutorial)
 
 ## Create the project
 
