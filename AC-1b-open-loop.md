@@ -257,35 +257,29 @@ Now we will connect OwnTech’s O2 to the power supply and to the PC.
 * Connect the micro-JTAG connector of the O2 to the PC thanks to the STLinkV3.
 * Switch ON the power supply. Choose a voltage between 0 and 48 V.
 
-![Overview_converter_connection](uploads/d23ea2fbe41c46931ca6f58512782568/image.png)
-
-> This image shows the connection of the power converter. Notice that the Neutral is not used and that the red and black wires are connected to the +V1Low and +V2Low.
+![image](uploads/476059206a4b4f502fc45030e1373426/image.png)
 
 10. Build and Upload (![build_icon](uploads/8c9d5f546a08d18e6adbd74b14201e85/image.png)+ ![flash_icon](uploads/70f715c948a6c97571532026e5e4be5d/image.png)).
-11. In the bottom toolbar, click on the Serial Monitor icon ![serial_icon](uploads/69891c89ab7339ebfe09d1d94cfca49e/image.png), select it and press the `h` key. Remember to click on the `open` button in the SerialPlot application to liberate the serial interface. 
+11. In the bottom toolbar, click on the Serial Monitor icon ![serial_icon](uploads/69891c89ab7339ebfe09d1d94cfca49e/image.png). Select it and press the `h` key. Remember to click on the `open` button in the SerialPlot application to liberate the serial interface. 
 
 ### Expected outputs
 
-* Press the `i` key to switch to IDLEMODE: disables the power flow, stops printing `duty_cycle` and turns the LED1 OFF.
-* Press the `s` key to switch to SERIALMODE: disables the power flow, stops printing the `duty_cycle` and turns the LED1 ON.
-* Press the `p` key to switch to POWERMODE: enables the power flow, print `duty_cycle` and turns the LED1 ON.
-* Press the `u` key to increase the `duty_cycle`.
-* Press the `d` key to decrease the `duty_cycle`.
-* Press the `v` key to switch to INVERTERMODE: enables the triangular wave form
 
-You can measure the output voltage thanks to an oscilloscope or a multimeter.
+* Press the `i` key to switch to IDLEMODE: disables the power conversion, stops printing `duty_cycle` and turns the LED1 OFF.
+* Press the `s` key to switch to SERIALMODE: disables the power conversion, stops printing the `duty_cycle` and turns the LED1 ON.
+* Press the `p` key to switch to POWERMODE: enables the power conversion, prints `duty_cycle` and turns the LED1 ON.
+* Press the `u` key to increase the `duty_cycle`.
+* Press the `d` key to decrease the `duty_cycle`
+
+You can measure the sinusoidal output voltage thanks to an oscilloscope. Its mean value is Vdc/2.
 
 ### To go a little further
 
-- How would you change the frequency of the triangular waveform?
-- How would you create a sinusoidal waveform?
-- How can you create a square waveform?
-- How can you set the offset and the gain?
+- How would you obtain a mean value of 0?
 - How can you close the loop and drive the single phase AC?
-
 
 That’s it!
 
 **Contributors**
 
-- 2022.06.24: 
+- 2022.06.24: Luiz Villa, Romain Delpoux, Loïc Quéval
