@@ -46,15 +46,12 @@ static uint32_t control_task_period = 50; //[us] period of the control tas
 
 static float32_t V1_low_value; //store value of V1_low (app task)
 static float32_t V2_low_value; //store value of V2_low (app task)
-static float32_t Vhigh_value; //store value of Vhigh (app task)
 
 static float32_t i1_low_value; //store value of i1_low (app task)
 static float32_t i2_low_value; //store value of i2_low (app task)
-static float32_t ihigh_value; //store value of ihigh (app task)
 
 static float32_t data_value; //stores the value of the data converted by the ADC
 
-static int8_t direction=1; //stores the direction of the waveform
 static int cpt_step=0;
 static bool pin_state = 0;
 static bool old_state = 0;
