@@ -54,7 +54,6 @@ In `src/main.cpp`, in the section `USER VARIABLE DECLARATIONS`, add the variable
 //--------------USER VARIABLES DECLARATIONS----------------------
 
 static float32_t duty_cycle = 0.5; //[-] duty cycle (comm task)
-static float32_t duty_cycle_step = 0.01; //[-] duty cycle step (comm task)
 static bool pwm_enable = false; //[bool] state of the PWM (ctrl task)
 static uint32_t control_task_period = 50; //[us] period of the control tas
 
