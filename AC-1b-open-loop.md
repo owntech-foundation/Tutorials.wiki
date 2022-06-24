@@ -136,8 +136,6 @@ void loop_communication_task()
                 printk("|     press i : idle mode                |\n");
                 printk("|     press s : serial mode              |\n");
                 printk("|     press p : power mode               |\n");
-                printk("|     press u : duty cycle UP            |\n");
-                printk("|     press d : duty cycle DOWN          |\n");
                 printk("|________________________________________|\n\n");
                 //------------------------------------------------------
                 break;
@@ -153,14 +151,6 @@ void loop_communication_task()
                 printk("power mode\n");
                 mode = POWERMODE;
                 pwm_enable = true;
-                break;
-            case 'u':
-                printk("duty cycle UP: %f\n", duty_cycle);
-                duty_cycle = duty_cycle + duty_cycle_step;
-                break;
-            case 'd':
-                printk("duty cycle DOWN: %f\n", duty_cycle);
-                duty_cycle = duty_cycle - duty_cycle_step;
                 break;
             default:
                 break;
