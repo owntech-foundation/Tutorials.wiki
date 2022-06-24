@@ -16,7 +16,7 @@
   - [DC motor 2 - Speed control](DC-motor-2-speed-control)  
 - [AC tutorials](AC-tutorials)
   - [AC 1 - Open-loop PWM control](AC-1-open-loop)
-
+  - [AC 1b - Open-loop PWM control](AC-1b-open-loop)
 
 <!---
 - [Battery charge/discharge tutorials](Battery-tutorials)
