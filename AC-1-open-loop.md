@@ -1,5 +1,7 @@
 # Objective
 
+NOTE: THIS IS AN OLD VERSION (for backup). For this tutorial group, we want to use directly half bridge topology for the DC/AC converter. See tutorial DC/AC 1b.
+
 The goal of this tutorial is to build the base open-loop block of an DC-AC conversion. In practice, you will deactivate the NGND and control the switches such that a bi-polar modulation can take place.The O² converter will be in open-loop.
 
 ![Inverter_connection](uploads/ff25cac4b525346ea5646fad9b7c09a3/image.png)
