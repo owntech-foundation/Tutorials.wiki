@@ -1,22 +1,18 @@
 # Objective 
 
-The goal of this tutorial is to activate the measurements on the O2 board, acquire them and display them.
-
-The measurements are shown in the schematic of the buck converter below: 
-![image](uploads/5118fb49c67e38818cc15057499918d7/image.png)
-> Converter on Buck mode: in red are the currents and the black arrows are the voltages
+The goal of this tutorial is to activate the measurements on the O2 board, acquire them and display them. We will start from the Buck 1 tutorial.
 
 We will measure the low-side voltage 1 and 2, the low-side currents 1 and 2, the high-side voltage and the high-side current. All will be observed using the SerialPlot application.
 
-We will start from the Buck 1 tutorial.
-
+![image](uploads/5118fb49c67e38818cc15057499918d7/image.png)
+> Converter on Buck mode: in red are the currents and the black arrows are the voltages
 
 ## Required hardware
 
 * O2 `v_1_1_2`
 * STLinkV3
 * PC 64-bits (windows or linux)
-* Power supply (40 V, 2 A)
+* DC power supply (40 V, 2 A)
 * Oscilloscope or multimeter
 
 ## Required software
@@ -27,7 +23,7 @@ We will start from the Buck 1 tutorial.
 
 ## Create the project
 
-1. We will create the project by copying the Buck 1 tutorial in a new branch, that will be called measurements. In the bottom menu, click on the New Terminal icon ![new_terminal_icon](uploads/87ca02988099c473e6b8aaccd7b9af8b/image.png). This will open a new terminal into which you can write the commands below to create a new git branch. 
+1. We will create the project by copying the Buck 1 tutorial in a new branch, that will be called measurements. In the bottom menu, click on the New Terminal icon ![new_terminal_icon](uploads/87ca02988099c473e6b8aaccd7b9af8b/image.png). This will open a new terminal into which you can write the following commands to create a new git branch. 
 
 ```c
 git status
@@ -61,7 +57,7 @@ static float32_t meas_data; //temp storage meas value (ctrl task)
 
 4. Configure the hardware peripherals
 
-In `src/main.cpp`, in the `setup_hardware()` function, paste the code below. It sets the version of the board, initializes all the mesurements in default mode and initializes the buck interleaved mode. The O² converter has a total of six measurements, which are here activated on their default setup where all voltages are on ADC1, all currents on ADC2 and all measurements triggered a the beginning of the period of the HRTim A.
+In `src/main.cpp`, in the `setup_hardware()` function, paste the code below. It sets the version of the board, initializes all the mesurements in default mode and initializes the buck interleaved mode. The O2 converter has a total of six measurements, which are here activated on their default setup where all voltages are on ADC1, all currents on ADC2 and all measurements triggered at the beginning of the period of the HRTim A.
 
 ```c
 void setup_hardware(){
@@ -72,11 +68,9 @@ void setup_hardware(){
 }
 ```
 
-
 5. Configure the software scheduling
 
-
-In `src/main.cpp`, in the function `setup_software()`, initialize all the scheduling functions and the data acquisition. The measurements will now be made available through a series of function calls.    
+In `src/main.cpp`, in the function `setup_software()`, paste the code below. It starts the control task, the communication task and the application task. Due to its time criticity, the control task has a precise period and not a priority as the others.
 
 ```c
 void setup_software()
@@ -93,7 +87,7 @@ In `src/main.cpp`, in the function `loop_communication_task()`, do not modify an
 
 7. Define the application task
 
-In `src/main.cpp`, in the function `loop_application_task()`, add the following code. The `IDLEMODE` stops the power flow, the transmission of data and turns the LED1 off. The `SERIALMODE` only turns on the LED1. The `POWERMODE` turns the LED1 is ON and prints the values the values of all the variables and the `duty_cycle` on the Serial interface. 
+In `src/main.cpp`, in the function `loop_application_task()`, paste the following code. The `IDLEMODE` stops the power flow, the transmission of data and turns the LED1 off. The `SERIALMODE` only turns on the LED1. The `POWERMODE` turns the LED1 is ON and prints the values of all the variables and the `duty_cycle` on the Serial Interface. 
 
 ```c
 void loop_application_task()
@@ -153,7 +147,6 @@ void loop_control_task()
 
     }else if(mode==POWERMODE) {
 
-
         if(!pwm_enable) {
             pwm_enable = true;
             hwConfig.setInterleavedOn();
@@ -171,26 +164,26 @@ Now we will connect OwnTech’s O2 to the power supply and to the PC.
 
 * :warning: Make sure that the jumper JP4 is open.
 * Connect the USB power supply cable. The LED2 of the O2 should be ON.
-* Connect the pins Vhigh and GND of the O2 to the 40 V power supply (set the current limitation at 1 A).
-* Connect the micro-JTAG connector of the O2 to the PC thanks to the STLinkV3. The leds PWR and COM of the STLinkV3 should be ON.
-* Switch ON the power supply.
+* Connect the pins Vhigh and GND of the O2 to the DC power supply (set the current limitation at 1 A).
+* Connect the micro-JTAG connector of the O2 to the PC thanks to the STLinkV3.
+* Switch ON the DC power supply. Choose a voltage between 0 and 48 V.
 
 ![step6](uploads/a5437e6ee969702afc2b4cb4f225e1bc/image.png)
 
 10. Build and Upload (![build_icon](uploads/8c9d5f546a08d18e6adbd74b14201e85/image.png)+ ![flash_icon](uploads/70f715c948a6c97571532026e5e4be5d/image.png)).
 
-11. In the bottom toolbar, click on the Serial Monitor icon ![serial_icon](uploads/69891c89ab7339ebfe09d1d94cfca49e/image.png), select it and press the `h` key. When you press the `p` button, you should see some data show on the terminal:
+11. In the bottom toolbar, click on the Serial Monitor icon ![serial_icon](uploads/69891c89ab7339ebfe09d1d94cfca49e/image.png). Select it and press the `h` key. Press the `p` button, you should see some data show on the terminal:
 
 ![data_upload](uploads/207f0514fdbab1be747f0d6d6e8c28d0/image.png)
 
 ### Expected outputs
 
-* Press `i` to switch to IDLEMODE: stop printing the data and turns the LED1 OFF.
-* Press the `p` to switch to POWERMODE: enables printing all the data, turns the LED1 ON.
+* Press `i` to switch to IDLEMODE: stops printing the data and turns the LED1 OFF.
+* Press the `p` to switch to POWERMODE: prints all the data, turns the LED1 ON.
 * Press the `u` to increase the `duty_cycle`.
 * Press the `d` to decrease the `duty_cycle`.
 
-You can measure the output voltage thanks to an oscilloscope or a multimeter. 
+You can measure the DC output voltage thanks to an oscilloscope or a multimeter. 
 
 ### SerialPlot Visualization
 
@@ -227,9 +220,10 @@ We will now plot all the variables and the `duty_cycle` on a graph, instead of p
 That’s it!
 
 **Contributors**
-- 2021.11.04: Romain Delpoux, Loic Queval, Adrien Prévost
+- 2021.11.04: Romain Delpoux, Loïc Quéval, Adrien Prévost
 - 2021.11.07: Luiz Villa, Antoine Boche
-- 2022.01.24: Luiz Villa, Loic Queval
+- 2022.01.24: Luiz Villa, Loïc Quéval
 - 2022.02.01: Luiz Villa
 - 2022.02.22: Luiz Villa
 - 2022.03.13: Luiz Villa
+- 2022.06.24: Loïc Quéval
