@@ -34,7 +34,7 @@ git checkout buck_1
 
 3. Define the variables
 
-In `src/main.cpp`, in the section `USER VARIABLE DECLARATIONS`, add the variables below. We start the duty cycle at 0.5. The duty cycle steps are set to 0.05. A boolean will indicate the state of the PWM (ON or OFF). A variable will also define the period of the control task.
+In `src/main.cpp`, in the section `USER VARIABLE DECLARATIONS`, add the variables below. The initial duty cycle is 0.5. The duty cycle steps are set to 0.05. A boolean indicates the state of the PWM (ON or OFF). A variable will also define the period of the control task.
 
 ```c
 //--------------USER VARIABLES DECLARATIONS----------------------
