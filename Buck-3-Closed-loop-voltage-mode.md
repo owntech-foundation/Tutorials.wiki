@@ -17,7 +17,7 @@ There is an important different between the previous image and the actual implem
 * O2 `v_1_1_2`
 * STLinkV3
 * PC 64-bits (windows or linux)
-* Power supply (40 V, 2 A)
+* DC power supply (48 V, 2 A)
 * Oscilloscope or multimeter
 
 ## Required software
