@@ -85,9 +85,9 @@ In `src/main.cpp`, in the `setup_hardware()` function, paste the code below. It 
 void setup_hardware()
 {
     hwConfig.setBoardVersion(v_1_1_2);
+    hwConfig.configureAdcDefaultAllMeasurements();
     hwConfig.initInterleavedBuckMode();  //sets the inverter as bipolar mode
     hwConfig.setLeg2PhaseShift(0); //sets the second leg at the same phase shift as the first
-    hwConfig.configureAdcDefaultAllMeasurements();
     console_init();
 }
 ```
