@@ -96,7 +96,7 @@ In `src/main.cpp`, in the function `loop_communication_task()`, do not modify an
 In `src/main.cpp`, in the function `loop_application_task()`, add the following code. The `IDLEMODE` stops the power flow, the transmission of data and turns the LED1 off. The `SERIALMODE` only turns on the LED1. The `POWERMODE` turns the LED1 is ON and prints the values the values of all the variables and the `duty_cycle` on the Serial interface. 
 
 ```c
-void loop_application_task(void *arg1, void *arg2, void *arg3)
+void loop_application_task()
 {
     while(1){
         if(mode==IDLEMODE) {
