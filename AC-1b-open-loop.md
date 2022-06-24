@@ -246,7 +246,7 @@ void loop_control_task()
 
             if (cpt_step==period/2) gpio_pin_set_dt(&sync_pin_spec,1);
 
-            if (cpt_step>=1000){
+            if (cpt_step>=period){
                 cpt_step=0;
                 gpio_pin_set_dt(&sync_pin_spec,0);
             }
