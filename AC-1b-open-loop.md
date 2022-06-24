@@ -1,6 +1,8 @@
 # Objective
 
-* TODOLIST: This version if the full code for 3-phase DC/AC Converter. Need to be split into 2 tutoriels. First 1-phase AC/DC converter then 3-phase.
+## TODOLIST
+* This code has not been tested. Test it !
+* This version if the full code for 3-phase DC/AC Converter. Need to be split into 2 tutoriels. First 1-phase AC/DC converter then 3-phase.
 
 The goal of this tutorial is to use the O2 as a 1-phase DC/AC converter in open-loop. We will start from the Buck 1 tutorial.
 
