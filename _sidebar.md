@@ -19,9 +19,9 @@
   - [DC/AC 1b - Open-loop PWM control](AC-1b-open-loop)
 - [Photovolaic tutorials](PV-tutorials)
   - [PV 1 - MPPT tracker](PV-1-MPPT)
-  - [PV 2 - PV emulator](PV-2-emulator) 
 
 <!---
+  - [PV 2 - PV emulator](PV-2-emulator) 
 - [Battery charge/discharge tutorials](Battery-tutorials)
   - [Battery 1 - Charge control](Battery-1-charge-control)
 
