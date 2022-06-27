@@ -11,6 +11,7 @@ The goal of this tutorial is to learn how to compile a code and load it into the
 ## Required software
 
 * Git :warning: Make sure that you have Git installed on your machine.
+  * For Windows: Check this website [GitForWindows](https://gitforwindows.org/)
 
 ## Setup the work environment
 
