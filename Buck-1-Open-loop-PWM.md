@@ -1,6 +1,11 @@
 # Objective
 
-The goal of this tutorial is to use the O2 as a buck converter in open-loop. We will control the duty cycle via the keyboard. We will start from the Serial Plot tutorial.
+The goal of this tutorial is to use the O2 as a buck converter in open-loop. We will control the duty cycle via the keyboard. 
+
+![image](uploads/5118fb49c67e38818cc15057499918d7/image.png)
+> Converter on Buck mode: in red are the currents and the black arrows are the voltages
+
+We will start from the Serial Plot tutorial.
 
 ## Required hardware
 
