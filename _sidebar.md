@@ -11,14 +11,14 @@
   - [Buck 1 - Open-loop PWM control](Buck-1-Open-loop-PWM)
   - [Buck 2 - Activating measurements](Buck-2-Measurements)
   - [Buck 3 - Closed-loop voltage mode control](Buck-3-Closed-loop-voltage-mode)
+- [Photovolaic tutorials](PV-tutorials)
+  - [PV 1 - MPPT tracker](PV-1-MPPT)
 - [DC motor tutorials](DC-motor-tutorials)
   - [DC motor 1 - Current control](DC-motor-1-current-control)
   - [DC motor 2 - Speed control](DC-motor-2-speed-control)  
 - [DC/AC tutorials](AC-tutorials)
   - [DC/AC 1 - Open-loop PWM control](AC-1-open-loop)
   - [DC/AC 1b - Open-loop PWM control](AC-1b-open-loop)
-- [Photovolaic tutorials](PV-tutorials)
-  - [PV 1 - MPPT tracker](PV-1-MPPT)
 
 <!---
   - [PV 2 - PV emulator](PV-2-emulator) 
