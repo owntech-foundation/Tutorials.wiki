@@ -7,6 +7,7 @@ The goal of this tutorial is to use the SPIN to generate a PWM signal and tweak 
 The PWM signal is at the core of the control of power electronics systems. Generating and modulating the PWM is highly dependent on the application, which may require specific tweaks to the signal's properties. 
 
 At its very basic, a PWM signal is composed of a TON, TOFF and period [[1]](https://microchipdeveloper.com/pwr3101:pwm-edge-center-aligned-modes). 
+
 ![image](uploads/ce437c94e70d873ac5c3de470c32cc5f/image.png)  
 
 Generally speaking, the TON and TOFF are created from a threshold that is compared to a counter. Once the threshold value is reached, the PWM is brought to zero. 
@@ -245,6 +246,11 @@ Now we will connect the SPIN board to the PC.
 You can measure the dead time and the phase shift with the oscilloscope by connecting to the XXX and XXX pins as shown in the image below.
 
 That’s it!
+
+### To go a little further
+
+- How would you implement a code to change the deadtime from the keyboard, as with the duty cycle?
+- How would you implement a code to change the phase shift from the keyboard, as with the duty cycle? 
 
 ### References
 
