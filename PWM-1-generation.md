@@ -15,31 +15,29 @@ In the figure below, the PWM is generated using a left-aligned counter. It is al
 
 ![image](uploads/03b5660a8d6c9a90cf1812f20c686a29/image.png)
 
-The deadtime can be of multiple formats, as shown in the image below [[1]](https://microchipdeveloper.com/pwr3101:pwm-edge-center-aligned-modes). 
+The deadtime can be of multiple formats, as shown in the image below [[1]](https://microchipdeveloper.com/pwr3101:pwm-edge-center-aligned-modes). The lenght of the deadtime in either the rising or falling edges depends on the application.   
 
 ![image](uploads/0450433db7e60e47a9f8b361fb29cd7e/image.png)
-
 
 The PWM can also be generated using a center-aligned counter, as shown in the figure below [[1]](https://microchipdeveloper.com/pwr3101:pwm-edge-center-aligned-modes).
 
 ![image](uploads/7aa98870a9db102eefa8715e0574bd2c/image.png)
 
-
+Signals can also be phase shifted. The image below shows three signals, where the first and second have different duty cycles while the third also has a phase shift. All signals are center-aligned.
  
+![image](uploads/9fbe3ccb79e68de32ea4a4e4da7ca31f/image.png) 
 
+In this tutorial, you will generate different types of PWM signals and play around with their characteristics.
 
-![image](uploads/5118fb49c67e38818cc15057499918d7/image.png)
-> Converter on Buck mode: in red are the currents and the black arrows are the voltages
 
 We will start from the Serial Plot tutorial.
 
 ## Required hardware
 
-* O2 `v_1_1_2`
+* SPIN `v_0_9`
 * STLinkV3
 * PC 64-bits (windows or linux)
-* DC power supply (48 V, 2 A)
-* Oscilloscope or multimeter
+* Oscilloscope 
 
 ## Required software
 
@@ -49,15 +47,17 @@ We will start from the Serial Plot tutorial.
 
 ## Create the project
 
-1. We will create the project by copying the Serial Plot tutorial in a new branch, that will be called buck_1. In the bottom menu, click on the New Terminal icon ![new_terminal_icon](uploads/87ca02988099c473e6b8aaccd7b9af8b/image.png). This will open a new terminal into which you can write the following commands to create a new git branch.
+1. We will create the project by copying the Serial Plot tutorial in a new branch, that will be called pwm_1. In the bottom menu, click on the New Terminal icon ![new_terminal_icon](uploads/87ca02988099c473e6b8aaccd7b9af8b/image.png). This will open a new terminal into which you can write the following commands to create a new git branch.
 
 ```c
 git status
-git branch buck_1
-git checkout buck_1
+git add --all
+git commit -m "Current work on the serial plot branch"
+git branch pwm_1
+git checkout pwm_1
 ```
 
-2. In the bottom menu, check that you are now in the `buck_1` branch.
+2. In the bottom menu, check that you are now in the `pwm_1` branch.
 
 ![buck_1_branch_view](uploads/ddf9b08774df7e6dfeda7e842986a0d0/image.png)
 
@@ -72,18 +72,23 @@ In `src/main.cpp`, in the section `USER VARIABLE DECLARATIONS`, add the variable
 
 static float32_t duty_cycle = 0.5; //[-] duty cycle (comm task)
 static float32_t duty_cycle_step = 0.05; //[-] duty cycle step (comm task)
+
 static bool pwm_enable = false; //[bool] state of the PWM (ctrl task)
 static uint32_t control_task_period = 50; //[us] period of the control task
 ```
 
 4. Configure the hardware peripherals
 
-In `src/main.cpp`, in the `setup_hardware()` function, paste the code below. It initializes the buck mode. The O2 converter has two legs which can be operated independently or interleaved. In this example, the legs will be interleaved, which means both will share the total current flowing through the power converter. Both legs are set to work on buck mode. This is done with the function `hwConfig.initInterleavedBuckMode()`.
+In `src/main.cpp`, in the `setup_hardware()` function, paste the code below. It initializes the pwm for TIMA and TIMB. Their pinout will be shown below. Both timers will be in the buck convention, where the upper pwm is the reference duty cycle. This is done by calling the `hwConfig.initIndependentMode(true, true);`.
 
 ```c
 void setup_hardware(){
-    hwConfig.setBoardVersion(v_1_1_2); 
-    hwConfig.initInterleavedBuckMode();  
+    hwConfig.setBoardVersion(SPIN);
+    hwConfig.initIndependentMode(buck, buck);
+    hwConfig.setLeg1DeadTime(50, 25); // sets the dead time of leg 1 as 50 and 25 ns respectively
+    hwConfig.setLeg2DeadTime(25, 50); // sets the dead time of leg 2 as 50 and 25 ns respectively
+    hwConfig.setLeg2PhaseShift(15); // sets the phase shift of leg 2 in relation to leg 1 in degrees
+  
     console_init();
 }
 ```
@@ -217,13 +222,10 @@ void loop_control_task()
 
 9. Connect hardware
 
-Now we will connect OwnTech’s O2 to the power supply and to the PC.
+Now we will connect the SPIN board to the PC.
 
-* :warning: Make sure that the jumper JP4 is open.
-* Connect the USB power supply cable. The LED2 of the O2 should be ON.
-* Connect the pins Vhigh and GND of the O2 to the DC power supply (set its current limitation at 1 A).
+* Connect the USB power supply cable. The LED1 of the SPIN should be ON.
 * Connect the micro-JTAG connector of the O2 to the PC thanks to the STLinkV3.
-* Switch ON the DC power supply. Choose a voltage between 0 and 48 V.
 
 ![image](uploads/476059206a4b4f502fc45030e1373426/image.png)
 
@@ -240,7 +242,7 @@ Now we will connect OwnTech’s O2 to the power supply and to the PC.
 
 ![buck1_serial](uploads/42024f30d471e69ea3d1d5879193b6a5/buck1_serial.png)
 
-You can measure the DC output voltage thanks to an oscilloscope or a multimeter.
+You can measure the dead time and the phase shift with the oscilloscope by connecting to the XXX and XXX pins as shown in the image below.
 
 That’s it!
 
@@ -256,3 +258,4 @@ That’s it!
 - 2022.02.01: Luiz Villa
 - 2022.03.13: Luiz Villa
 - 2022.06.23: Loïc Quéval
+- 2022.07.19: Luiz Villa
