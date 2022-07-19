@@ -3,7 +3,7 @@
 The goal of this tutorial is to monitor a dummy variable via the serial port, using SerialPlot. We will start from the Serial Monitor Tutorial.
 
 ## Required hardware
-* O2 `v_1_1_2`
+* SPIN `v_0_9`
 * STLinkV3 
 * PC 64-bits (windows or linux)
 
