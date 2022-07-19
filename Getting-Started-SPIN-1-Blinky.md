@@ -4,7 +4,7 @@ The goal of this tutorial is to learn how to compile a code and load it into the
 
 ## Required hardware
 
-* O2 `v_1_1_2`
+* SPIN `v_0_9`
 * STLinkV3
 * PC 64-bits (windows or linux)
 
