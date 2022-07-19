@@ -3,12 +3,12 @@
 - [Home](home)
 - [OwnTech Base Concepts](OwnTech-Base-Concepts)
   - [OwnTech Hardware](OwnTech-Hardware-Description)
+
+### O2 Board Tutorials
 - [Getting started tutorials](Getting-started-tutorials)
   - [Getting started 1 - Blinky](Getting-Started-1-Blinky)
   - [Getting started 2 - Serial Monitor](Getting-Started-2-Serial-Monitor)
   - [Getting started 3 - SerialPlot](Getting-Started-3-SerialPlot)
-
-### O2 Board Tutorials
 - [Buck converter tutorials](Buck-converter-tutorials)
   - [Buck 1 - Open-loop PWM control](Buck-1-Open-loop-PWM)
   - [Buck 2 - Activating measurements](Buck-2-Measurements)
@@ -23,8 +23,12 @@
   - [DC/AC 1b - Open-loop PWM control](AC-1b-open-loop)
 
 ### SPIN Board Tutorials
-  -  
-
+- [Getting started SPIN](Getting-started-tutorials)
+  - [Getting started SPIN 1 - Blinky](Getting-Started-SPIN-1-Blinky)
+  - [Getting started SPIN 2 - Serial Monitor](Getting-Started-SPIN-2-Serial-Monitor)
+  - [Getting started SPIN 3 - SerialPlot](Getting-Started-SPIN-3-SerialPlot)
+- [PWM generation](pwm-generation-tutorials)
+  - [PWM 1 - Generation and feature control](PWM-1-generation)
 
 <!---
   - [PV 2 - PV emulator](PV-2-emulator) 
