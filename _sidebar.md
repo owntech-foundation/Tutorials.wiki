@@ -7,7 +7,8 @@
   - [Getting started 1 - Blinky](Getting-Started-1-Blinky)
   - [Getting started 2 - Serial Monitor](Getting-Started-2-Serial-Monitor)
   - [Getting started 3 - SerialPlot](Getting-Started-3-SerialPlot)
-- SPIN Board Tutorials
+
+# O2 Board Tutorials
   - [Buck converter tutorials](Buck-converter-tutorials)
     - [Buck 1 - Open-loop PWM control](Buck-1-Open-loop-PWM)
     - [Buck 2 - Activating measurements](Buck-2-Measurements)
