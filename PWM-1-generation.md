@@ -80,7 +80,7 @@ static uint32_t control_task_period = 50; //[us] period of the control task
 
 4. Configure the hardware peripherals
 
-In `src/main.cpp`, in the `setup_hardware()` function, paste the code below. It initializes the pwm for TIMA and TIMB. Their pinout will be shown below. Both timers will be in the buck convention, where the upper pwm is the reference duty cycle. This is done by calling the `hwConfig.initIndependentMode(true, true);`.
+In `src/main.cpp`, in the `setup_hardware()` function, paste the code below. It initializes the pwm for TIMA and TIMB. Their pinout will be shown below. Both timers will be in the buck convention, where the upper pwm is the reference duty cycle. This is done by calling the `hwConfig.initIndependentMode(buck, buck);`.
 
 ```c
 void setup_hardware(){
