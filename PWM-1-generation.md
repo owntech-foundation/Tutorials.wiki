@@ -206,17 +206,20 @@ void loop_control_task()
     if(mode==IDLEMODE || mode==SERIALMODE) 
     {
         pwm_enable = false;
-        hwConfig.setInterleavedOff();
+        hwConfig.setLeg1Off();
+        hwConfig.setLeg2Off();
     }
     else if(mode==POWERMODE) 
     {
         if(!pwm_enable) {
             pwm_enable = true;
-            hwConfig.setInterleavedOn();
+            hwConfig.setLeg1On();
+            hwConfig.setLeg2On();
         }
 
         //Sends the PWM to the switches
-	hwConfig.setInterleavedDutyCycle(duty_cycle);
+	hwConfig.setLeg1DutyCycle(duty_cycle);
+        hwConfig.setLeg2DutyCycle(duty_cycle);
     }
 }
 ```
@@ -244,6 +247,11 @@ Now we will connect the SPIN board to the PC.
 ![buck1_serial](uploads/42024f30d471e69ea3d1d5879193b6a5/buck1_serial.png)
 
 You can measure the dead time and the phase shift with the oscilloscope by connecting to the XXX and XXX pins as shown in the image below.
+
+
+
+
+# Results from the oscilloscope 
 
 That’s it!
 
