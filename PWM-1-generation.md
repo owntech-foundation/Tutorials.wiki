@@ -80,7 +80,7 @@ static uint32_t control_task_period = 50; //[us] period of the control task
 
 4. Configure the hardware peripherals
 
-In `src/main.cpp`, in the `setup_hardware()` function, paste the code below. It initializes the pwm for TIMA and TIMB. Their pinout will be shown below. Both timers will be in the buck convention, where the upper pwm is the reference duty cycle. This is done by calling the `hwConfig.initIndependentMode(buck, buck);`.
+In `src/main.cpp`, in the `setup_hardware()` function, paste the code below. It initializes the pwm for TIMA and TIMC. Their pinout will be shown below. Both timers will be in the buck convention, where the upper pwm is the reference duty cycle. This is done by calling the `hwConfig.initIndependentMode(buck, buck);`.
 
 ```c
 void setup_hardware(){
@@ -88,7 +88,7 @@ void setup_hardware(){
     hwConfig.initIndependentMode(buck, buck);
     hwConfig.setLeg1DeadTime(50, 25); // sets the dead time of leg 1 as 50 and 25 ns respectively
     hwConfig.setLeg2DeadTime(25, 50); // sets the dead time of leg 2 as 50 and 25 ns respectively
-    hwConfig.setLeg2PhaseShift(15); // sets the phase shift of leg 2 in relation to leg 1 in degrees
+    hwConfig.setLeg2PhaseShift(90); // sets the phase shift of leg 2 in relation to leg 1 in degrees
   
     console_init();
 }
@@ -231,7 +231,7 @@ Now we will connect the SPIN board to the PC.
 * Connect the USB power supply cable. The LED1 of the SPIN should be ON.
 * Connect the micro-JTAG connector of the O2 to the PC thanks to the STLinkV3.
 
-![image](uploads/476059206a4b4f502fc45030e1373426/image.png)
+![set_up](uploads/02d71737538d80950c63ea5c4d85a7cd/set_up.jpg)
 
 10. Build and Upload (![build_icon](uploads/8c9d5f546a08d18e6adbd74b14201e85/image.png)+ ![flash_icon](uploads/70f715c948a6c97571532026e5e4be5d/image.png)).
 11. In the bottom toolbar, click on the Serial Monitor icon ![serial_icon](uploads/69891c89ab7339ebfe09d1d94cfca49e/image.png). Select it and press the `h` key. Press the `p` key, you should see the current value of `duty cycle` on the Serial Monitor. Remember to click on the `open` button in SerialPlot to liberate the serial interface.
@@ -246,12 +246,38 @@ Now we will connect the SPIN board to the PC.
 
 ![buck1_serial](uploads/42024f30d471e69ea3d1d5879193b6a5/buck1_serial.png)
 
-You can measure the dead time and the phase shift with the oscilloscope by connecting to the XXX and XXX pins as shown in the image below.
+We will observe the results through the oscilloscope, for the output 1 and 2 from channel A and C. Connect to PA8 and PA11 to watch the outputs 1 and  2 from channel A, and to PB12 and PB13 for the outputs 1 and 2 from the channel C. 
+
+![board](uploads/d613d816e70bcb31be2cecf56b371e1f/board.jpg)
 
 
+### Results from the oscilloscope 
 
+First, let's observe all the PWM signal. 
 
-# Results from the oscilloscope 
+![PWM_output](uploads/cded7c639cf853f125f893117d603cec/PWM_output.jpg)
+
+We can measure the dead-time for the channel A and C. 
+
+- Dead-time in channel A
+
+Check the dead-time in the rising and falling edge is 50ns and 25ns. 
+
+![Chanel_1_DT_1](uploads/50741445d6fa8632e70afb11967a5940/Chanel_1_DT_1.jpg)
+
+![Channel_1_DT_2](uploads/c95baf460f11e63181458373b3a000f8/Channel_1_DT_2.jpg)
+
+-  Dead-time in Channel C
+
+You can also check if the dead-time in the rising and falling edge is 25ns and 50ns
+
+![Channel_2_DT_2](uploads/49a8693568790bd40f78b116d5b52fa8/Channel_2_DT_2.jpg)
+
+![Channel_2_DT1](uploads/e94cbcf2f425ecf5b8f3324d5e5d1590/Channel_2_DT1.jpg)
+
+Finally, let's see if the phase shift between the channel A and C is 90° :   
+
+![phase_shift](uploads/d6530619ce95f23efad51567e03ed6e4/phase_shift.jpg)
 
 That’s it!
 
