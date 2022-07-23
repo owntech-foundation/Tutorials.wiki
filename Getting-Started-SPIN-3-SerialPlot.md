@@ -159,7 +159,7 @@ In `src/main.cpp`, in the `loop_control_task()` function, do not modify anything
 * Press the `u` key to increase the `counter`.
 * Press the `d` key to decrease the `counter`.
 
-![ud_counter_mode](uploads/29c078507060d34fefadace018307265/ud_counter_mode.png)
+![Counter mode via serial Monitor](uploads/4ae9af26310b15c9130d8deaa11e56c9/image.png)
 
 ### SerialPlot Visualization
 
