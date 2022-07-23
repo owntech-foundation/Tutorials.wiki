@@ -84,7 +84,7 @@ In `src/main.cpp`, in the `setup_hardware()` function, paste the code below. It 
 
 ```c
 void setup_hardware(){
-    hwConfig.setBoardVersion(SPIN);
+    hwConfig.setBoardVersion(SPIN_v_0_9);
     hwConfig.initIndependentMode(buck, buck);
     hwConfig.setLeg1DeadTime(50, 25); // sets the dead time of leg 1 as 50 and 25 ns respectively
     hwConfig.setLeg2DeadTime(25, 50); // sets the dead time of leg 2 as 50 and 25 ns respectively
