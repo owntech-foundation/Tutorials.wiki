@@ -248,7 +248,13 @@ Now we will connect the SPIN board to the PC.
 
 We will observe the results through the oscilloscope, for the output 1 and 2 from channel A and C. Connect to PA8 and PA11 to watch the outputs 1 and  2 from channel A, and to PB12 and PB13 for the outputs 1 and 2 from the channel C. 
 
-![board](uploads/d613d816e70bcb31be2cecf56b371e1f/board.jpg)
+The image below shows an overview of the used pins.
+
+![Pinout of the board](uploads/16efc70d9e20188ccd028d73646ffed3/image.png)
+
+The image below shows the board connections.
+
+![board](uploads/30c9f140927c56282059ff42822df342/image.png)
 
 
 ### Results from the oscilloscope 
