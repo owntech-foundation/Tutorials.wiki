@@ -35,9 +35,13 @@ Launch SerialPlot. Here is how it looks like when open.
 
 ```c
 git status
+git add --all
+git commit -m "Current work on the serial monitor branch"
 git branch serial_plot
 git checkout serial_plot
 ```
+
+This will save your work (or commit it) into the previous branch and create a new one. Since you are no longer working on your main branch, you are free to add and remove content to your new branches. 
 
 2. In the bottom menu, check that you are now in the `serial_plot` branch.
 
