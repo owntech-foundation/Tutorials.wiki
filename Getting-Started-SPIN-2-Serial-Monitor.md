@@ -23,6 +23,8 @@ git branch serial_monitor
 git checkout serial_monitor
 ```
 
+This will create a new branch in which all of your work will be written. The main branch from which you started will remain as it was when you cloned it. It is important that this branch remain untouched as you might use it in the future to get new upgrades from the OwnTech team.
+
 2. In the bottom menu, check that you are now in the `serial_monitor` branch.
 
 ![switch_to_serial_monitor](uploads/e676130efbf61ba83d86969cda7dc873/switch_to_serial_monitor.png)
