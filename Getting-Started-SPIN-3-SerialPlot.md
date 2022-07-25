@@ -150,7 +150,7 @@ In `src/main.cpp`, in the `loop_control_task()` function, do not modify anything
 * Connect the USB power supply cable. The LED2 of the SPIN should be ON.
 * Connect the micro-JTAG connector of the SPIN to the PC thanks to the STLinkV3.
 
-![Hardware connection](uploads/5f490e43e3b3317831e02d64dbb84fed/image.png)
+![Hardware connection](uploads/2134c9efefe37c017e134ed08bc468f4/image.png)
 
 9. Build and Upload (![build_icon](uploads/8c9d5f546a08d18e6adbd74b14201e85/image.png)+ ![flash_icon](uploads/70f715c948a6c97571532026e5e4be5d/image.png)).
 
