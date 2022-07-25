@@ -130,8 +130,10 @@ In `src/main.cpp`, in the `loop_control_task()` function, do not modify anything
 
 9. Connect hardware (see Blinky tutorial)
 
-* Connect the USB cable. The LED2 of the SPIN should be ON.
-* Connect the micro-JTAG connector of the SPIN to the PC via the STLinkV3.
+* Connect the USB power supply cable. The LED2 of the SPIN should be ON.
+* Connect the micro-JTAG connector of the SPIN to the PC thanks to the STLinkV3.
+
+![Hardware connection](uploads/2134c9efefe37c017e134ed08bc468f4/image.png)
 
 10. Build and Upload (![build_icon](uploads/8c9d5f546a08d18e6adbd74b14201e85/image.png)+ ![flash_icon](uploads/70f715c948a6c97571532026e5e4be5d/image.png)).
 11. In the bottom toolbar, click on the Serial Monitor icon ![serial_icon](uploads/69891c89ab7339ebfe09d1d94cfca49e/image.png). Select it and press the `h` key.
