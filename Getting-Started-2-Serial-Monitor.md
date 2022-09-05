@@ -39,7 +39,7 @@ In `src/main.cpp`, in the function `setup_hardware()`, check that we load the ve
 
 ```c
 void setup_hardware(){
-    hwConfig.setBoardVersion(v_1_1_2);
+    hwConfig.setBoardVersion(O2_v_1_1_2);
     console_init();
 }
 ```
