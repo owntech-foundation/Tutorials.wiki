@@ -61,7 +61,7 @@ In `src/main.cpp`, in the `setup_hardware()` function, paste the code below. It 
 
 ```c
 void setup_hardware(){
-    hwConfig.setBoardVersion(v_1_1_2); 
+    hwConfig.setBoardVersion(O2_v_1_1_2); 
     hwConfig.configureAdcDefaultAllMeasurements();
     hwConfig.initInterleavedBuckMode();  
     console_init();
