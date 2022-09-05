@@ -2,7 +2,7 @@
 
 In the Buck converter tutorial block, we show how to use the O2 as a buck converter from open-loop to closed-loop voltage mode control.
 
-The O2 will be configured in buck configuration. It's NGND switch will be ON and its legs will be interleaved, as shown below.
+The O2 will be configured in buck configuration. Its NGND switch will be ON and its legs will be interleaved, as shown below.
 
 ![image](uploads/d921b4daef8076f8f4a8d411ceb9c94f/image.png)
 
