@@ -35,6 +35,8 @@ Launch SerialPlot. Here is how it looks like when open.
 
 ```c
 git status
+git add --all
+git commit -m "work done on the serial"
 git branch serial_plot
 git checkout serial_plot
 ```
