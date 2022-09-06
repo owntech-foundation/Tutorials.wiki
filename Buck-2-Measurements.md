@@ -27,6 +27,8 @@ We will measure the low-side voltage 1 and 2, the low-side currents 1 and 2, the
 
 ```c
 git status
+git add --all
+git commit -m "work done on the buck_1"
 git branch buck_2
 git checkout buck_2
 ```
