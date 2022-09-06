@@ -17,6 +17,8 @@ The goal of this tutorial is to use the O2 to track the maximum power point of p
 
 ```c
 git status
+git add --all
+git commit -m "work done on the previous branch (you can replace this message)"
 git branch PV_1
 git checkout PV_1
 ```
