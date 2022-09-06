@@ -27,6 +27,8 @@ We will start from the Serial Plot tutorial.
 
 ```c
 git status
+git add --all
+git commit -m "work done on the serial plot"
 git branch buck_1
 git checkout buck_1
 ```
