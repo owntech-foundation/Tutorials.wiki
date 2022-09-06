@@ -19,6 +19,8 @@ The goal of this tutorial is to turn ON and OFF the LED of the O2, via the seria
 
 ```c
 git status
+git add --all
+git commit -m "work done on the blinky"
 git branch serial_monitor
 git checkout serial_monitor
 ```
