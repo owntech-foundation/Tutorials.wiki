@@ -27,11 +27,13 @@ The goal of this tutorial is to use the O2 as a 1-phase DC/AC converter in open-
 
 ```c
 git status
-git branch dcac_1
-git checkout dcac_1
+git add --all
+git commit -m "work done on the inverter_1"
+git branch inverter_2
+git checkout inverter_2
 ```
 
-2. In the bottom menu, check that you are now in the `dcac_1` branch.
+2. In the bottom menu, check that you are now in the `inverter_2` branch.
 
 ![dcac_1_main](uploads/dcc945be315b77ac624cdd9e9429b06c/dcac_1_main.png)
 
