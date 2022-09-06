@@ -24,11 +24,11 @@ For this tutorial we will build on your knowledge of the previous tutorials whil
 git status
 git add --all
 git commit -m "work done on the previous branch (you can replace this message)"
-git branch encoder
-git checkout encoder
+git branch dc_motor_1
+git checkout dc_motor_1
 ```
 
-2. On the bottom menu, check that you are now in the encoder branch.
+2. On the bottom menu, check that you are now in the `dc_motor_1` branch.
 
 !\[step1\]![image](uploads/0327ba8a1a400e8782e499e406e2b971/image.png)
 
