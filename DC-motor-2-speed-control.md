@@ -23,9 +23,9 @@ For this tutorial we will build on your knowledge of the previous tutorials whil
 ```c
 git status
 git add --all
-git commit -m "work done on the encoder_1"
-git branch encoder
-git checkout encoder
+git commit -m "work done on the dc_motor_1"
+git branch dc_motor_2
+git checkout dc_motor_2
 ```
 
 2. On the bottom menu, check that you are now in the encoder branch.
