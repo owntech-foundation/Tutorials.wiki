@@ -32,6 +32,8 @@ There is an important different between the previous image and the actual implem
 
 ```c
 git status
+git add --all
+git commit -m "work done on the buck_2"
 git branch buck_3
 git checkout buck_3
 ```
