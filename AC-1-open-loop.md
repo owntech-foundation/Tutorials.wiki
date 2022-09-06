@@ -30,6 +30,8 @@ The goal of this tutorial is to build the base open-loop block of an DC-AC conve
 
 ```c
 git status
+git add --all
+git commit -m "work done on the previous branch (you can change this message)"
 git branch inverter_1
 git checkout inverter_1
 ```
