@@ -48,9 +48,9 @@ Now we will download the “Blinky” code from Git to Visual Studio, and compil
 Now we will connect OwnTech’s SPIN Board to the PC.
 
 8. Connect the USB power supply cable as shown in the picture below. The LED2 of the SPIN should be ON.
-9. Connect the micro-JTAG connector of the O2 to the PC thanks to the STLinkV3. The leds PWR and COM of the STLinkV3 should be ON.
+9. Connect the micro-JTAG connector of the SPIN to the PC thanks to the STLinkV3. The leds PWR and COM of the STLinkV3 should be ON.
 
-![connection_wires](uploads/dab12329cd330480d6184be05e033028/connection_wires.png)
+![Connection of the SPIN](uploads/f8a76861e46a7477fd5e7c1050a1dc9b/image.png)
 
 ## Build and Upload
 
