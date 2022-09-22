@@ -18,7 +18,7 @@ For this tutorial we will build on your knowledge of the previous tutorials whil
 
 ## Create the project
 
-1. We will create the project by copying the communication project in a new branch, that will be called buck. In the terminal,
+1. We will create the project by copying the communication project in a new branch, that will be called `dc_motor_1`. In the terminal,
 
 ```c
 git status
