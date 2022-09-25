@@ -170,7 +170,7 @@ The control task will turn on/off the power conversion and send the duty cycle t
 
 In `src/main.cpp`, in the function `loop_control_task()`, paste the following code. It states that if either the `IDLEMODE` or `SERIALMODE` are on, the power conversion stops. If `POWERMODE` is on, then the power conversion resumes and the duty cycle is sent to the drivers and to the power hardware.
 
-```clike
+```c
 void loop_control_task()
 {
     if(mode==IDLEMODE || mode==SERIALMODE) 
