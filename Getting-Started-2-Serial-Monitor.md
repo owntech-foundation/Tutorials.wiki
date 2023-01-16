@@ -53,8 +53,10 @@ In `src/main.cpp`, in the function `setup_software()`, check that the communicat
 ```c
 void setup_software()
 {
-    scheduling.startCommunicationTask(loop_communication_task,COMMUNICATION_THREAD_PRIORITY);
-    scheduling.startApplicationTask(loop_application_task,APPLICATION_THREAD_PRIORITY);
+    application_task_number = scheduling.defineAsynchronousTask(loop_application_task);
+    communication_task_number = scheduling.defineAsynchronousTask(loop_communication_task);
+    scheduling.startAsynchronousTask(application_task_number);
+    scheduling.startAsynchronousTask(communication_task_number);
 }
 ```
 
