@@ -71,9 +71,14 @@ In `src/main.cpp`, in the function `setup_software()`, paste the code below. It 
 ```c
 void setup_software()
 {
-    scheduling.startControlTask(loop_control_task, control_task_period);
-    scheduling.startCommunicationTask(loop_communication_task,COMMUNICATION_THREAD_PRIORITY);
-    scheduling.startApplicationTask(loop_application_task,APPLICATION_THREAD_PRIORITY);
+    application_task_number =  scheduling.defineAsynchronousTask(loop_application_task);
+    communication_task_number = scheduling.defineAsynchronousTask(loop_communication_task);
+    scheduling.defineUninterruptibleSynchronousTask(&loop_control_task, control_task_period);
+
+    scheduling.startAsynchronousTask(application_task_number);
+    scheduling.startAsynchronousTask(communication_task_number);
+    scheduling.startUninterruptibleSynchronousTask();
+
 }
 ```
 
@@ -159,7 +164,7 @@ void loop_application_task()
             hwConfig.setLedOn();
             printk("%f \n", duty_cycle);
         }        
-        k_msleep(100);    
+        scheduling.suspendCurrentTaskMs(100);    
     }
 }
 ```
