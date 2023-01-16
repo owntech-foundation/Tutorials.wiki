@@ -78,9 +78,14 @@ In `src/main.cpp`, in the function `setup_software()`, paste the code below. It 
 void setup_software()
 {
     dataAcquisition.start();
-    scheduling.startControlTask(loop_control_task, control_task_period);
-    scheduling.startCommunicationTask(loop_communication_task,COMMUNICATION_THREAD_PRIORITY);
-    scheduling.startApplicationTask(loop_application_task,APPLICATION_THREAD_PRIORITY);
+    application_task_number =  scheduling.defineAsynchronousTask(loop_application_task);
+    communication_task_number = scheduling.defineAsynchronousTask(loop_communication_task);
+    scheduling.defineUninterruptibleSynchronousTask(&loop_control_task, control_task_period);
+
+    scheduling.startAsynchronousTask(application_task_number);
+    scheduling.startAsynchronousTask(communication_task_number);
+    scheduling.startUninterruptibleSynchronousTask();
+
 }
 ```
 6. Define the communication task
@@ -109,7 +114,7 @@ void loop_application_task()
             printk("%f:", i1_low_value);
             printk("%f\n", i2_low_value);
         }        
-        k_msleep(100);    
+        scheduling.suspendCurrentTaskMs(100);     
     }
 }
 ```
