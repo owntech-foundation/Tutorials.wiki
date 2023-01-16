@@ -39,9 +39,10 @@ Now we will download the “Blinky” code from Git to Visual Studio, and compil
 
 ![Blinky step4 - clone the git repository](uploads/0c45b57436ef6436232d8d7372bde24a/image.png)
 
-6. Make sure you are on the main branch of the Git project. You should see the following file tree.
+6. Make sure you are on the `empty_canvas` branch of the Git project. You should see the following file tree.
 
-![Blinky step 5 - File tree and main branch](uploads/42a3d3ff07966040cbc717cab6c49a68/image.png)
+![Blinky step 5 - File tree and empty_canvas branch](uploads/5e19869f0c10679c246455d55f785739/image.png)
+
 
 ## Setup the hardware
 
@@ -77,3 +78,4 @@ That’s it!
 - 2022.03.13: Luiz Villa
 - 2022.05.06: Luiz Villa
 - 2022.06.23: Loïc Quéval
+- 2022.01.16: Mathilde Longuet and Luiz Villa
