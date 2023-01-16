@@ -75,9 +75,13 @@ void setup_software()
     opalib_control_init_interleaved_pid(kp, ki, kd, control_task_period);
 
     dataAcquisition.start();
-    scheduling.startControlTask(loop_control_task, control_task_period);
-    scheduling.startCommunicationTask(loop_communication_task,COMMUNICATION_THREAD_PRIORITY);
-    scheduling.startApplicationTask(loop_application_task,APPLICATION_THREAD_PRIORITY);
+    application_task_number =  scheduling.defineAsynchronousTask(loop_application_task);
+    communication_task_number = scheduling.defineAsynchronousTask(loop_communication_task);
+    scheduling.defineUninterruptibleSynchronousTask(&loop_control_task, control_task_period);
+
+    scheduling.startAsynchronousTask(application_task_number);
+    scheduling.startAsynchronousTask(communication_task_number);
+    scheduling.startUninterruptibleSynchronousTask();
 }
 ```
 
@@ -187,7 +191,7 @@ void loop_application_task()
         printk("%f\n", i2_low_value);
 
         }        
-        k_msleep(100);    
+        scheduling.suspendCurrentTaskMs(100);    
     }
 }
 ```
@@ -301,3 +305,4 @@ That’s it!
 - 2022.02.01: Luiz Villa
 - 2022.02.22: Luiz Villa
 - 2022.03.13: Luiz Villa
+- 2023.01.16: Luiz Villa
