@@ -133,7 +133,7 @@ void loop_application_task()
             printk("%d\n", counter);
         }
         
-        k_msleep(100);
+        scheduling.suspendCurrentTaskMs(100); 
     
     }
 }
@@ -205,3 +205,4 @@ That’s it!
 - 2022.02.22: Luiz Villa
 - 2022.03.13: Luiz Villa
 - 2022.06.23: Loïc Quéval, Romain Delpoux
+- 2022.01.16: Luiz Villa
