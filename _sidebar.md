@@ -14,8 +14,7 @@
   - [Buck 3 - Closed-loop voltage mode control](Buck-3-Closed-loop-voltage-mode)
 <!---
 - [Photovolaic tutorials](PV-tutorials)
-  - [PV 1 - MPPT tracker](PV-1-MPPT)
---->
+  - [PV 1 - MPPT tracker](PV-1-MPPT) --->
 - [DC motor tutorials](DC-motor-tutorials)
   - [DC motor 1 - Current control](DC-motor-1-current-control)
   - [DC motor 2 - Speed control](DC-motor-2-speed-control)  
