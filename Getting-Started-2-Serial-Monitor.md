@@ -121,7 +121,7 @@ void loop_application_task()
         }else if(mode==SERIALMODE) {
             hwConfig.setLedOn();
         }        
-        k_msleep(100);    
+        scheduling.suspendCurrentTaskMs(100); 
     }
 }
 ```
