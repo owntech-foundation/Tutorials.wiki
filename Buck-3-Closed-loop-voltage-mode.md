@@ -44,7 +44,20 @@ git checkout buck_3
 
 ## Step-by-step implementation
 
-3. Define the variables
+3. Configure the libraries and Define the variables
+
+In `src/main.cpp`, in the section `OWNTECH DRIVERS`, include the following library. It will activate the code for PID control which will be used for the voltage mode.
+
+```c
+//-------------OWNTECH DRIVERS-------------------
+#include "opalib_control_pid.h"
+
+```
+
+Go to the `owntech.ini` file under the `main.cpp` file and decomment line 18. As shown in the image below. It will automatically download the pid library that will be used in this tutorial.
+
+![The owntech.ini file](uploads/45b259ef5359deb4d1e5af4b2fd96eb3/image.png)
+
 
 In `src/main.cpp`, in the section `USER VARIABLE DECLARATIONS`, add the voltage reference, a counter for the step applying a step on the reference and the PID parameteres. Keep all the previous variables.
 
