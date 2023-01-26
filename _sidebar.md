@@ -32,9 +32,8 @@
   - [Getting started SPIN 3 - SerialPlot](Getting-Started-SPIN-3-SerialPlot)
 - [PWM generation](pwm-generation-tutorials)
   - [PWM 1 - Generation and feature control](PWM-1-generation)
-
+  - [PWM 2 - PV emulator](PV-2-emulator) 
 <!---
-  - [PV 2 - PV emulator](PV-2-emulator) 
 - [Battery charge/discharge tutorials](Battery-tutorials)
   - [Battery 1 - Charge control](Battery-1-charge-control)
 
