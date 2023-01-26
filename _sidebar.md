@@ -12,11 +12,8 @@
   - [Buck 1 - Open-loop PWM control](Buck-1-Open-loop-PWM)
   - [Buck 2 - Activating measurements](Buck-2-Measurements)
   - [Buck 3 - Closed-loop voltage mode control](Buck-3-Closed-loop-voltage-mode)
-
-<!--- 
 - [Photovolaic tutorials](PV-tutorials)
   - [PV 1 - MPPT tracker](PV-1-MPPT) 
---->
 
 - [DC motor tutorials](DC-motor-tutorials)
   - [DC motor 1 - Current control](DC-motor-1-current-control)
@@ -32,8 +29,8 @@
   - [Getting started SPIN 3 - SerialPlot](Getting-Started-SPIN-3-SerialPlot)
 - [PWM generation](pwm-generation-tutorials)
   - [PWM 1 - Generation and feature control](PWM-1-generation)
-  - [PWM 2 - PV emulator](PV-2-emulator) 
 <!---
+  - [PWM 2 - PV emulator](PV-2-emulator) 
 - [Battery charge/discharge tutorials](Battery-tutorials)
   - [Battery 1 - Charge control](Battery-1-charge-control)
 
