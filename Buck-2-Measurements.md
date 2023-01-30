@@ -106,14 +106,14 @@ void loop_application_task()
             hwConfig.setLedOn();
         }else if(mode==POWERMODE) {
             hwConfig.setLedOn();
-            printk("%f:", duty_cycle);
-            printk("%f:", Vhigh_value);
-            printk("%f:", V1_low_value);
-            printk("%f:", V2_low_value);
-            printk("%f:", ihigh_value);
-            printk("%f:", i1_low_value);
-            printk("%f\n", i2_low_value);
         }        
+        printk("%f:", duty_cycle);
+        printk("%f:", Vhigh_value);
+        printk("%f:", V1_low_value);
+        printk("%f:", V2_low_value);
+        printk("%f:", ihigh_value);
+        printk("%f:", i1_low_value);
+        printk("%f\n", i2_low_value);
         scheduling.suspendCurrentTaskMs(100);     
     }
 }
