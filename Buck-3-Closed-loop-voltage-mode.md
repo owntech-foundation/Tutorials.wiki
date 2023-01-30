@@ -186,8 +186,7 @@ void loop_application_task()
             hwConfig.setLedOn();
         }else if(mode==BUCKMODE) {
             hwConfig.setLedOn();
-            if(cpt_step==10)
-                voltage_reference = 15;
+            if(cpt_step==10) voltage_reference = 15;
             if(cpt_step==20) {
                 voltage_reference = 10;
                 cpt_step=0;
@@ -202,8 +201,7 @@ void loop_application_task()
         printk("%f:", ihigh_value);
         printk("%f:", i1_low_value);
         printk("%f\n", i2_low_value);
-
-        }        
+        
         scheduling.suspendCurrentTaskMs(100);    
     }
 }
