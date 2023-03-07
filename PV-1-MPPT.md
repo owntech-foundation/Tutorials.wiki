@@ -138,8 +138,18 @@ void loop_application_task()
             hwConfig.setLedOn();
         }else if(mode==MPPTMODE) {
             hwConfig.setLedOn();
-            
-            //MPPT code goes here
+            power_now = V1_low_value * (i1_low_value+i2_low_value);
+
+            if (power_now>power_before){
+                 MPPT_step_sign = MPPT_step_sign;
+            }
+            else
+            {
+                 MPPT_step_sign = -MPPT_step_sign;
+            }
+            voltage_reference = voltage_reference + MPPT_step_sign*MPPT_step;
+            power_before = power_now;
+            printk("%f:", power_before);
         }
 
         printk("%f:", duty_cycle);
@@ -148,10 +158,12 @@ void loop_application_task()
         printk("%f:", V2_low_value);
         printk("%f:", ihigh_value);
         printk("%f:", i1_low_value);
-        printk("%f\n", i2_low_value);
+        printk("%f:", i2_low_value);
+        printk("%f:", voltage_reference);
+        printk("%f\n", power_now);
 
         }        
-        k_msleep(100);    
+        scheduling.suspendCurrentTaskMs(100);     
     }
 }
 ```
@@ -194,6 +206,7 @@ void loop_control_task()
             hwConfig.setInterleavedOn();
         }
 
+        if(mode==BUCKMODE) duty_cycle = opalib_control_interleaved_pid_calculation(voltage_reference, V1_low_value);
         if(mode==MPPPTMODE) opalib_control_interleaved_pid_calculation(voltage_reference, V1_low_value);
         
 
@@ -260,3 +273,4 @@ That’s it!
 
 **Contributors**
 - 2022.03.13: Luiz Villa
+- 2023.03.07: Luiz Villa and Noemi Nicolleti
