@@ -237,7 +237,7 @@ void loop_control_task()
          pwm_enable = false;
          hwConfig.setInterleavedOff();
 
-    }else if(mode==POWERMODE || mode==BUCKMODE)) {
+    }else if(mode==POWERMODE || mode==BUCKMODE) {
 
 
         if(!pwm_enable) {
