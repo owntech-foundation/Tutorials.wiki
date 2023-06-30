@@ -33,7 +33,7 @@ It means that the top speed of the motor will depend on the battery voltage we c
 
 At 18V, we need a kV of around **350** in order to reach 6300RPM at full speed.
 
-On the mechanical side, you have to make sure that the shaft is compatible with the pulley you piked.
+On the mechanical side, you have to make sure that the shaft is compatible with the pulley you picked.
 
 Last thing, it is way better if the motor has a sensor with it in order to ease the startup of the skateboard. Otherwise at very low speed, the skateboard acceleration won't be smooth. 
 
