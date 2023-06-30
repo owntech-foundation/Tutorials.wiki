@@ -1,7 +1,7 @@
-Welcome in this tutorial on how to make an open source electric skateboard ! We'll go through it step by step, from understanding the general structure of the skateboard, down to how to control the motor to have a smooth ride ! 
+Welcome in this tutorial on how to make an open source electric skateboard ! We'll go through it step by step, from understanding the general structure of the skateboard, down to how to control the motor to have a smooth ride !
 
 \
-Let's get started ! 
+Let's get started !
 
 # Intro and general description on how it works
 
@@ -33,8 +33,11 @@ graph TD;
 
 The deck is the main platform of the skateboard. It is typically made of sturdy materials like wood or carbon fiber. The deck provides the rider with a stable surface to stand on while also offering flexibility for absorbing shocks and vibrations
 
+>>>
 We won't provide detailed instructions on to make your deck and trucks in this tutorial, but you can definitely check out this project : \
-https://sk8cad.com/ - Open source software to design your own Deck. 
+https://sk8cad.com/ - Open source software to design your own Deck.
+
+>>>
 
 ## 2. Trucks
 
@@ -44,7 +47,10 @@ Trucks are metal components that connect the wheels to the deck. They consist of
 
 The wheels of an electric skateboard are responsible for providing traction and a smooth ride. They are usually made of durable polyurethane and come in various sizes and hardness levels. Larger wheels offer more stability and can roll over rough surfaces, while smaller wheels provide better acceleration and maneuverability.
 
-In this tutorial we recommand you starting with a longboard with big wheels that are perfectly suitable for making a e-skateboard !
+>>>
+In this tutorial we recommend you starting with a long-board with big wheels that are perfectly suitable for making a e-skateboard !
+
+>>>
 
 ## 4. Electric Motor
 
