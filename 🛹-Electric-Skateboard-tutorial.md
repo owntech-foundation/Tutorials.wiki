@@ -33,8 +33,7 @@ graph TD;
 The deck is the main platform of the skateboard. It is typically made of sturdy materials like wood or carbon fiber. The deck provides the rider with a stable surface to stand on while also offering flexibility for absorbing shocks and vibrations
 
 >>>
-We won't provide detailed instructions on to make your deck and trucks in this tutorial, but you can definitely check out this project : \
-https://sk8cad.com/ - Open source software to design your own Deck.
+We won't provide detailed instructions on to make your deck and trucks in this tutorial, but you can definitely check out this project : https://sk8cad.com/ - Open source software to design your own Deck.
 
 >>>
 
