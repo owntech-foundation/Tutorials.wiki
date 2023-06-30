@@ -1,6 +1,11 @@
 # Intro
 An electric skateboard consists of several subsystems that work together to provide a smooth and enjoyable riding experience. Let's explore each subsystem and understand how it functions:
 
+```plantuml
+Bob -> Alice : hello
+Alice -> Bob : hi
+```
+
 ## 1. Deck
 
 The deck is the main platform of the skateboard. It is typically made of sturdy materials like wood or carbon fiber. The deck provides the rider with a stable surface to stand on while also offering flexibility for absorbing shocks and vibrations.
