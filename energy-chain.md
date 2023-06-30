@@ -3,9 +3,13 @@ graph LR;
   style ESC fill:#ED7D31, stroke:#000000;
   style Motor fill:#A5A5A5, stroke:#000000;
   style Battery fill:#4472C4, stroke:#000000;
+  style Pulley fill: #00694C, stroke:#000000;
+  style Wheel fill: #4E4A7C, stroke:#000000;
 
   Battery --> |Provides power|ESC
   ESC --> |Control Speed|Motor["Electric Motor"]
+  Motor --> |Drives|Pulley
+  Pulley --> |Drives|Wheel
 ```
 
 ## Select a motor
