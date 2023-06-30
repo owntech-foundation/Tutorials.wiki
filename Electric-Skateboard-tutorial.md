@@ -1,10 +1,10 @@
 # Intro
 An electric skateboard consists of several subsystems that work together to provide a smooth and enjoyable riding experience. Let's explore each subsystem and understand how it functions:
 
-```plantuml
+plantuml
 Bob -> Alice : hello
 Alice -> Bob : hi
-```
+
 
 ## 1. Deck
 
