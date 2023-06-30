@@ -39,7 +39,7 @@
 
 - [PWM 1 - Generation and feature control](PWM-1-generation)
 
-## [🛹 Electric Skateboard tutorial](🛹 Electric Skateboard tutorial)
+## [Electric Skateboard tutorial](Electric Skateboard tutorial)
 - [Select energy chain components](energy-chain)
 - [Configure a TWIST with a DC motor](DC-motor)
 - [Configure a OwnVerter with a BLDC motor](BLDC-motor)
