@@ -55,5 +55,3 @@ The remote control is the interface through which the rider communicates with th
 ## 8. Braking System
 
 Electric skateboards employ various braking systems to slow down or bring the skateboard to a stop. Some models utilize regenerative braking, where the motor acts as a generator, converting the kinetic energy of the moving skateboard into electrical energy to charge the battery. Other skateboards may feature mechanical brakes, such as friction brakes or disc brakes, which directly apply pressure to the wheels to slow them down.
-
-Remember, each electric skateboard model may have unique variations or additional subsystems, but these are the fundamental components that make up most electric skateboards.
