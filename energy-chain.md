@@ -1,3 +1,6 @@
+In this page we give you the general consideration in order to understand how to select the right parts for you skateboard. 
+If you are only interested in the making process, go directly to the Bill of Material.
+
 ```mermaid
 graph LR;  
   style ESC fill:#ED7D31, stroke:#000000;
@@ -37,8 +40,6 @@ It means that the top speed of the motor will depend on the battery voltage we c
 
 At 18V, we need a kV of around **350** in order to reach 6300RPM at full speed.
 
-On the mechanical side, you have to make sure that the shaft is compatible with the pulley you picked.
-
 Last thing, it is way better if the motor has a sensor with it in order to ease the startup of the skateboard. Otherwise at very low speed, the skateboard acceleration won't be smooth. 
 
 > The presence of a position sensor in a BLDC motor can enhance the startup performance of an electric skateboard. Position sensors, such as Hall effect sensors or encoders, provide feedback about the rotor's position within the motor. This information is crucial during startup as it enables the motor controller to determine the rotor's initial position and apply the appropriate commutation sequence.
@@ -48,4 +49,7 @@ Last thing, it is way better if the motor has a sensor with it in order to ease 
 The second option, less common is to use a regular brushed DC motor. 
 Any motor able to run at 6000RPM, with a peak power rating above 100W will do.
 
-Make sure that the shaft it compatible with the pulley.
+## Select Belt and pulleys
+
+You now have to find two pulleys with a diameter ratio of 4. 
+One of the criteria is that the small pulley must fit on the motor shaft. 
