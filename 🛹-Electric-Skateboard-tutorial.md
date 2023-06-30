@@ -2,6 +2,14 @@ Welcome in this tutorial on how to make an open source electric skateboard 🛹!
 
 :arrow_forward:️ Let's get started !
 
+# Bill of Materials 
+- A longboard that you want to convert is a e-skateboard !
+- A 18V battery from a cordless drill
+- A 350kV BLDC motor or a powerfull brushed DC motor
+- A belt and two pulleys
+- A OwnVerter board or alternatively a Twist board. 
+- 
+
 # Intro and general description on how it works
 
 An electric skateboard consists of several subsystems that work together to provide a smooth and enjoyable riding experience. Let's explore each subsystem and understand how it functions:
