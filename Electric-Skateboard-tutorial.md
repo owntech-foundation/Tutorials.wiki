@@ -1,5 +1,6 @@
 # Intro
 
+Welcome in this tutorial on how to make an open source electric skateboard !\
 An electric skateboard consists of several subsystems that work together to provide a smooth and enjoyable riding experience. Let's explore each subsystem and understand how it functions:
 
 ```mermaid
@@ -26,7 +27,7 @@ graph TD;
 
 ## 1. Deck
 
-The deck is the main platform of the skateboard. It is typically made of sturdy materials like wood or carbon fiber. The deck provides the rider with a stable surface to stand on while also offering flexibility for absorbing shocks and vibrations.
+The deck is the main platform of the skateboard. It is typically made of sturdy materials like wood or carbon fiber. The deck provides the rider with a stable surface to stand on while also offering flexibility for absorbing shocks and vibrations
 
 ## 2. Trucks
 
@@ -38,7 +39,9 @@ The wheels of an electric skateboard are responsible for providing traction and 
 
 ## 4. Electric Motor
 
-The electric motor is the heart of the electric skateboard. It is typically mounted on the rear truck and is connected to the wheel via a drive belt or a direct-drive system. The motor converts electrical energy from the battery into mechanical power, which propels the skateboard forward. By controlling the motor's speed and torque, the rider can accelerate or decelerate.
+The electric motor is the heart of the electric skateboard. It is typically mounted on the rear truck and is connected to the wheel via a drive belt or a direct-drive system. The motor converts electrical energy from the battery into mechanical power, which propels the skateboard forward. By controlling the motor's speed and torque, the rider can accelerate or decelerate.\
+\
+There are different kind of electric motors. Most popular electric motors for skateboard are Brushless DC motors (BLDC). However regular DC motors with brushes can also be used. 
 
 ## 5. Battery
 
@@ -46,7 +49,7 @@ The battery is the power source of the electric skateboard. It provides electric
 
 ## 6. Electronic Speed Controller (ESC)
 
-The electronic speed controller, or ESC, acts as the intermediary between the rider's inputs and the motor. It receives signals from the rider via a handheld remote or a wireless connection and translates them into commands for the motor. The ESC controls the speed, acceleration, and braking of the skateboard, ensuring a responsive and safe riding experience.
+The electronic speed controller, or ESC, acts as the intermediary between the rider's inputs and the motor. It receives signals from the rider via a handheld remote or a wireless connection and translates them into commands for the motor. The ESC controls the speed, acceleration, and braking of the skateboard, ensuring a responsive riding experience.
 
 ## 7. Remote Control
 
@@ -54,4 +57,6 @@ The remote control is the interface through which the rider communicates with th
 
 ## 8. Braking System
 
-Electric skateboards employ various braking systems to slow down or bring the skateboard to a stop. Some models utilize regenerative braking, where the motor acts as a generator, converting the kinetic energy of the moving skateboard into electrical energy to charge the battery. Other skateboards may feature mechanical brakes, such as friction brakes or disc brakes, which directly apply pressure to the wheels to slow them down.
+In this example electric skateboards utilize the motor as its braking system. When the user wants to decelerate, the motor acts as a generator and charge the battery. This provide an electric brake for the skateboard. 
+
+This part will be further discussed in following chapters.
