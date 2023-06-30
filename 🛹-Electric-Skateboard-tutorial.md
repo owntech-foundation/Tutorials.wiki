@@ -7,7 +7,7 @@ Welcome in this tutorial on how to make an open source electric skateboard 🛹!
 An electric skateboard consists of several subsystems that work together to provide a smooth and enjoyable riding experience. Let's explore each subsystem and understand how it functions:
 
 ```mermaid
-graph TD;
+graph LR;
   style User fill:#FACD0E, stroke:#000000;
   style Remote fill:#ED7D31, stroke:#000000;
   style ESC fill:#ED7D31, stroke:#000000;
