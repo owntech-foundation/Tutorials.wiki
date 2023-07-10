@@ -76,29 +76,27 @@ In `src/main.cpp`, in the function `loop_communication_task()`, add the followin
 ```c
 void loop_communication_task()
 {
-    while(1) {
-        received_serial_char = console_getchar();
-        switch (received_serial_char) {
-            case 'h':
-                //----------SERIAL INTERFACE MENU-----------------------
-	        printk(" _____________________________________\n");
-                printk("|     ------- MENU ---------          |\n");
-                printk("|     press i : idle mode             |\n");
-                printk("|     press s : serial mode           |\n");
-                printk("|_____________________________________|\n\n");
-                //------------------------------------------------------
-                break;
-            case 'i':
-                printk("idle mode\n");
-                mode = IDLEMODE;
-                break;
-            case 's':
-                printk("serial mode\n");
-                mode = SERIALMODE;
-                break;
-            default:
-                break;
-        }
+    received_serial_char = console_getchar();
+    switch (received_serial_char) {
+        case 'h':
+            //----------SERIAL INTERFACE MENU-----------------------
+            printk(" _____________________________________\n");
+            printk("|     ------- MENU ---------          |\n");
+            printk("|     press i : idle mode             |\n");
+            printk("|     press s : serial mode           |\n");
+            printk("|_____________________________________|\n\n");
+            //------------------------------------------------------
+            break;
+        case 'i':
+            printk("idle mode\n");
+            mode = IDLEMODE;
+            break;
+        case 's':
+            printk("serial mode\n");
+            mode = SERIALMODE;
+            break;
+        default:
+            break;
     }
 }
 ```
@@ -110,16 +108,13 @@ Let's create an application task that turns the LED1 ON or OFF depending on the 
 ```c
 void loop_application_task()
 {
-    while(1){
+    if(mode==IDLEMODE) {
+        hwConfig.setLedOff();
 
-        if(mode==IDLEMODE) {
-            hwConfig.setLedOff();
-
-        }else if(mode==SERIALMODE) {
-            hwConfig.setLedOn();
-        }        
-        scheduling.suspendCurrentTaskMs(100); 
-    }
+    }else if(mode==SERIALMODE) {
+        hwConfig.setLedOn();
+    }        
+    scheduling.suspendCurrentTaskMs(100); 
 }
 ```
 
