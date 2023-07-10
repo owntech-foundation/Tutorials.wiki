@@ -44,7 +44,7 @@ Launch OwnPlot. Here is how it looks like when open.
 
 ![ownplot_new_branch](uploads/e04794b41718ef87355d1e82186b040c/ownplot_new_branch.png)
 
-5. In the bottom menu, check that you are now in the `serial_plot` branch.
+5. In the bottom menu, check that you are now in the `ownplot` branch.
 
 ![ownplot_new_branch_bottom](uploads/b98d278b52d25f7aca4d90428c8970a7/ownplot_new_branch_bottom.png)
 
