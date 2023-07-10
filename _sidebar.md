@@ -5,11 +5,11 @@
 
 ## [Twist Board Tutorials](Twist-tutorials)
 
-### [Twist Getting started]
+#### Twist Getting started
 - [Getting started with Twist 1 - Blinky](Twist-tutorials-SPIN-1-Blinky)
 - [Getting started with Twist 2 - Serial Monitor](Twist-tutorials-SPIN-2-Serial-Monitor)
 - [Getting started with Twist 3 - OwnPlot](Twist-tutorials-SPIN-3-OwnPlot)
-### [Twist on Buck Converter Mode]
+#### Twist on Buck Converter Mode
 - [Twist on Buck Mode 1 - Open-loop PWM control](Twist-Buck-1-Open-loop-PWM)
 - [Twist on Buck Mode 2 - Activating measurements](Twist-Buck-2-Measurements)
 - [Twist on Buck Mode 3 - Closed-loop voltage mode control](Twist-Buck-3-Closed-loop-voltage-mode)
