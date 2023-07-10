@@ -119,7 +119,7 @@ void loop_application_task()
 }
 ```
 
-8. Define the control task
+11. Define the control task
 
 In `src/main.cpp`, in the function `loop_control_task()`, add the following code. We want to retrieve all measurements by calling the `dataAcquisition.getLatest(XXXX);` where XXXX is replaced by the name of the variable of interest. There are six possible names : 
 * V_HIGH - For the high-side voltage
@@ -182,8 +182,8 @@ Now we will connect your TWIST board to the power supply and to the PC via the S
 * Switch ON the DC power supply. Choose a voltage between 0 and 48 V.
 
 ![Twist_setup_buck_mode](uploads/20697cabbddfc02fe3b19fa3facb40da/Twist_setup_buck_mode.png)
-10. Build and Upload (![build_icon](uploads/8c9d5f546a08d18e6adbd74b14201e85/image.png)+ ![flash_icon](uploads/70f715c948a6c97571532026e5e4be5d/image.png)).
-11. In the bottom toolbar, click on the Serial Monitor icon ![serial_icon](uploads/69891c89ab7339ebfe09d1d94cfca49e/image.png). Select it and press the `h` key. Press the `p` button, you should see some data show on the terminal:
+13. Build and Upload (![build_icon](uploads/8c9d5f546a08d18e6adbd74b14201e85/image.png)+ ![flash_icon](uploads/70f715c948a6c97571532026e5e4be5d/image.png)).
+14. In the bottom toolbar, click on the Serial Monitor icon ![serial_icon](uploads/69891c89ab7339ebfe09d1d94cfca49e/image.png). Select it and press the `h` key. Press the `p` button, you should see some data show on the terminal:
 
 ![data_upload](uploads/207f0514fdbab1be747f0d6d6e8c28d0/image.png)
 
@@ -196,36 +196,37 @@ Now we will connect your TWIST board to the power supply and to the PC via the S
 
 You can measure the DC output voltage thanks to an oscilloscope or a multimeter.
 
-### SerialPlot Visualization
+### OwnPlot Visualization
 
 We will now plot all the variables and the `duty_cycle` on a graph, instead of printing it in the Serial Monitor.
 
-12. First kill the Serial Monitor by clicking on the trash button on the right hand side of the window as shown in the image below.
+15. First kill the Serial Monitor by clicking on the trash button on the right hand side of the window as shown in the image below.
 
 ![Kill serial monitor](uploads/d4293247395fbb4b2d6a7d5fcc5148d0/image.png)
 
-13. Launch SerialPlot. In SerialPlot, in the Port tab, choose the STLinkV3 and set the baud to 115200. Click on the Open button.
+16. Launch OwnPlot. In Port tab, choose the STLinkV3. Click on the `Closed` button to open the port. 
 
-:warning: The Port might have a different name depending on your operating system.
+:warning: The Port might have a different name depending on your operating system. 
 
-![serialPlot Open connection](uploads/609fa1fa3557916a014e4d8ff48e3ef4/image.png)
+![open_port_running](uploads/d296318c5701bb4e4ce5b44e49c15361/open_port_running.png)
 
-14. In SerialPlot, in the Data Format tab, choose the setup shown below.
+17. In OwnPlot, Settings tab, set the `# of channels` to 7.
 
-![Data Format setup](uploads/f73bfcdb29cdb6a281499052c9175507/image.png)
+![ownplot_settings_buck-2](uploads/bebbd786f181671aad6fe4ef4bb0405c/ownplot_settings_buck-2.png)
 
-15. In SerialPlot, in the Plot tab, choose the setup shown below.
+14. In OwnPlot, in the Chart tab, change the same of the datasets as shown below: 
 
-![plot_tab](uploads/b15d796ffdf0d78cbe86476c5acaa443/image.png)
+![ownplot_chart_buck-2](uploads/3fcaa436f3f946d83ef280a7d8547739/ownplot_chart_buck-2.png)
 
-16. In SerialPlot, in the Commands tab, choose the setup shown below.
+15. In OwnPlot, in the Send tab, add the commands below by typing the command name and its associated character. 
 
-![command_123](uploads/59fb56b289974ca46cb3d0e799f5815b/image.png)
+![ownplot_send_buck-2](uploads/a8faaf1a4ced030519a255771b6d4108/ownplot_send_buck-2.png)
 
-17. In SerialPlot click on the send button corresponding to the `p` command. The LED1 will turn ON and you should see the data on your SerialPlot window flow as the converter starts acquiring it. You can increase and decrease the duty cycle, using the `u` and `d` command.
-18. In SerialPlot, click on the send button corresponding to the `i` command. The LED1 will turn OFF and stop the data display.
+16. In OwnPlot click on the `Power` button corresponding to the `p` command to switch to POWERMODE and turn the LED1 ON. You should see the values of all the measurements change on your OwnPlot window and their received value on the terminal below. You can increase and decrease the `duty cycle`, by clicking on `Up` and `Down` buttons. OwnPlot will automatically update the size of the window as you change the value of the variable.
 
-![overview_serialPlot](uploads/3a52b961660f4c26055d46a2fae7daba/image.png)
+![ownplot_counter_up_down](uploads/261df5f7502bee48782cfa24714a68a8/ownplot_counter_up_down.png)
+
+17. In OwnPlot, click on the `Idle` button corresponding to the `i` command to switch to IDLEMODE and turn the LED1 OFF. 
 
 That’s it!
 
@@ -238,3 +239,4 @@ That’s it!
 - 2022.02.22: Luiz Villa
 - 2022.03.13: Luiz Villa
 - 2022.06.24: Loïc Quéval
+- 2023.07.10: Luiz Villa
