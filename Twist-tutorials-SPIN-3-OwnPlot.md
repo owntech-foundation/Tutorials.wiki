@@ -32,7 +32,7 @@ Launch OwnPlot. Here is how it looks like when open.
 
 ## Create the project
 
-1. We will create the project by copying the Serial Monitor tutorial in a new branch, that will be called `serial_plot`.
+1. We will create the project by copying the Serial Monitor tutorial in a new branch, that will be called `ownplot`.
 
 2. In the side menu, click on the Source Control button, Which will open a new menu ![source_control_button](uploads/c2be0f2d4dcd3a5d7171e8f2b75777ec/source_control_button.png). You can see that the only changes on your code are located at the main.cpp file. We are going to commit these changes as to keep track of our progress.
 
@@ -103,11 +103,9 @@ void loop_communication_task()
                 mode = SERIALMODE;
                 break;
             case 'u':
-                printk("counter UP!\n");
                 counter++;
                 break;
             case 'd':
-                printk("counter DOWN!\n");
                 counter--;
                 break;
             default:
@@ -164,7 +162,7 @@ In `src/main.cpp`, in the `loop_control_task()` function, do not modify anything
 * Press the `u` key to increase the `counter`.
 * Press the `d` key to decrease the `counter`.
 
-![ud_counter_mode](uploads/29c078507060d34fefadace018307265/ud_counter_mode.png)
+![serialmonitor_up_down_counter_mode](uploads/6311706770ba6c86cfd0ae603498e5c1/serialmonitor_up_down_counter_mode.png)
 
 ### OwnPlot Visualization
 
@@ -174,29 +172,29 @@ We will now visualize the value of `counter` using OwnPlot, instead of the Seria
 
 ![Kill serial monitor](uploads/2f79a1745e08da5934e3784c3e35ccf9/image.png)
 
-12. Launch OwnPlot. In Port tab, choose the STLinkV3. Click on the Open button. 
+12. Launch OwnPlot. In Port tab, choose the STLinkV3. Click on the `Closed` button to open the port. 
 
 :warning: The Port might have a different name depending on your operating system. 
 
+![open_port_running](uploads/d296318c5701bb4e4ce5b44e49c15361/open_port_running.png)
 
+13. In OwnPlot, Settings tab, set the `# of channels` to 1.
 
-13. In SerialPlot, in the Data Format tab, use the following configuration.
+![number_of_channels](uploads/2909e941ceade5d18ddba301a71c3f4a/number_of_channels.png)
 
-![Data Format setup](uploads/9bc8e3918eb1587e9f24bd0b52477b55/image.png)
+14. In OwnPlot, in the Chart tab, change the same of `Dataset 1` to `Counter`.
 
-14. In SerialPlot, in the Plot tab, use the following configuration.
+![chart_tab_counter](uploads/5693c664bdf169326c4b46921c07fc24/chart_tab_counter.png)
 
-![plot_tab](uploads/c6d1e38d790c82ac6968d3c388d5c0c5/image.png)
+15. In OwnPlot, in the Send tab, add the commands below by typing the command name and its associated character. 
 
-15. In SerialPlot, in the Commands tab, use the following configuration. 
+![ownplot_send_tab_added_commands](uploads/4dbd5a43aa127baec12b24921616fa0f/ownplot_send_tab_added_commands.png)
 
-![config_tuto_serialplot1](uploads/5250fb33f50fab6c8487dfe839e77d6c/config_tuto_serialplot1.png)
+16. In OwnPlot click on the `Serial` button corresponding to the `s` command to switch to SERIALMODE and turn the LED1 ON. You should see the value of `Counter` on your OwnPlot window and its raw value on the terminal below. You can increase and decrease the `counter`, by clicking on `Up` and `Down` buttons. SerialPlot will automatically update the size of the window as you change the value of the variable.
 
-16. In SerialPlot click on the Send button corresponding to the `s` command to switch to SERIALMODE and turn the LED1 ON. You should see the value of `counter` on your SerialPlot window. You can increase and decrease the `counter`, by clicking on the Send button corresponding to the `u` and `d` commands. SerialPlot will automatically update the size of the window as you change the value of the variable.
+![ownplot_counter_up_down](uploads/261df5f7502bee48782cfa24714a68a8/ownplot_counter_up_down.png)
 
-![config_tuto_serialplot2](uploads/bd85e1edf967e27e9ed6f7053c7025e0/config_tuto_serialplot2.png)
-
-17. In SerialPlot, click on the Send button corresponding to the `i` command to switch to IDLEMODE and turn the LED1 OFF. SerialPlot stops displaying the value of `counter`.
+17. In OwnPlot, click on the `Idle` button corresponding to the `i` command to switch to IDLEMODE and turn the LED1 OFF. OwnPlot stops displaying the value of `counter` and the window will continue to scroll since the port is still open.
 
 That’s it!
 
@@ -209,3 +207,4 @@ That’s it!
 - 2022.03.13: Luiz Villa
 - 2022.06.23: Loïc Quéval, Romain Delpoux
 - 2022.01.16: Luiz Villa
+- 2022.07.10: Luiz Villa
