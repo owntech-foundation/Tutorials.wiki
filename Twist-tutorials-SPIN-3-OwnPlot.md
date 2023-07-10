@@ -190,7 +190,7 @@ We will now visualize the value of `counter` using OwnPlot, instead of the Seria
 
 ![ownplot_send_tab_added_commands](uploads/4dbd5a43aa127baec12b24921616fa0f/ownplot_send_tab_added_commands.png)
 
-16. In OwnPlot click on the `Serial` button corresponding to the `s` command to switch to SERIALMODE and turn the LED1 ON. You should see the value of `Counter` on your OwnPlot window and its raw value on the terminal below. You can increase and decrease the `counter`, by clicking on `Up` and `Down` buttons. SerialPlot will automatically update the size of the window as you change the value of the variable.
+16. In OwnPlot click on the `Serial` button corresponding to the `s` command to switch to SERIALMODE and turn the LED1 ON. You should see the value of `Counter` on your OwnPlot window and its raw value on the terminal below. You can increase and decrease the `counter`, by clicking on `Up` and `Down` buttons. OwnPlot will automatically update the size of the window as you change the value of the variable.
 
 ![ownplot_counter_up_down](uploads/261df5f7502bee48782cfa24714a68a8/ownplot_counter_up_down.png)
 
