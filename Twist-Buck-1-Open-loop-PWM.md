@@ -106,48 +106,46 @@ In `src/main.cpp`, in the function `loop_communication_task()`, paste the follow
 ```c
 void loop_communication_task()
 {
-    while(1) {
-        received_serial_char = console_getchar();
-        switch (received_serial_char) {
-            case 'h':
-                //----------SERIAL INTERFACE MENU-----------------------
+    received_serial_char = console_getchar();
+    switch (received_serial_char) {
+        case 'h':
+            //----------SERIAL INTERFACE MENU-----------------------
 	        printk(" ________________________________________\n");
-                printk("|     ------- MENU ---------             |\n");
-                printk("|     press i : idle mode                |\n");
-                printk("|     press s : serial mode              |\n");
-                printk("|     press p : power mode               |\n");
-                printk("|     press u : duty cycle UP            |\n");
-                printk("|     press d : duty cycle DOWN          |\n");
-                printk("|________________________________________|\n\n");
-                //------------------------------------------------------
-                break;
-            case 'i':
-                printk("idle mode\n");
-                mode = IDLEMODE;
-                break;
-            case 's':
-                printk("serial mode\n");
-                mode = SERIALMODE;
-                break;
-            case 'p':
-                printk("power mode\n");
-                mode = POWERMODE;
-                pwm_enable = true;
-                break;
-            case 'u':
-                printk("duty cycle UP: %f\n", duty_cycle);
-                duty_cycle = duty_cycle + duty_cycle_step;
-                if(duty_cycle>1.0) duty_cycle = 1.0;
-                break;
-            case 'd':
-                printk("duty cycle DOWN: %f\n", duty_cycle);
-                duty_cycle = duty_cycle - duty_cycle_step;
-                if(duty_cycle<0.0) duty_cycle = 0.0;
-                break;
-            default:
-                break;
+            printk("|     ------- MENU ---------             |\n");
+            printk("|     press i : idle mode                |\n");
+            printk("|     press s : serial mode              |\n");
+            printk("|     press p : power mode               |\n");
+            printk("|     press u : duty cycle UP            |\n");
+            printk("|     press d : duty cycle DOWN          |\n");
+            printk("|________________________________________|\n\n");
+            //------------------------------------------------------
 
-        }
+            break;
+        case 'i':
+            printk("idle mode\n");
+            mode = IDLEMODE;
+            break;
+        case 's':
+            printk("serial mode\n");
+            mode = SERIALMODE;
+            break;
+        case 'p':
+            printk("power mode\n");
+            mode = POWERMODE;
+            pwm_enable = true;
+            break;
+        case 'u':
+            printk("duty cycle UP: %f\n", duty_cycle);
+            duty_cycle = duty_cycle + duty_cycle_step;
+            if(duty_cycle>1.0) duty_cycle = 1.0;
+            break;
+        case 'd':
+            printk("duty cycle DOWN: %f\n", duty_cycle);
+            duty_cycle = duty_cycle - duty_cycle_step;
+            if(duty_cycle<0.0) duty_cycle = 0.0;
+            break;
+        default:
+            break;
     }
 }
 ```
@@ -161,15 +159,13 @@ In `src/main.cpp`, in the function `loop_application_task()`, paste the followin
 ```c
 void loop_application_task()
 {
-    while(1){
-        if(mode==IDLEMODE) {
-            hwConfig.setLedOff();
-        }else if(mode==SERIALMODE || mode==POWERMODE) {
-            hwConfig.setLedOn();
-            printk("%f \n", duty_cycle);
-        }        
-        scheduling.suspendCurrentTaskMs(100);    
-    }
+    if(mode==IDLEMODE) {
+        hwConfig.setLedOff();
+    }else if(mode==SERIALMODE || mode==POWERMODE) {
+        hwConfig.setLedOn();
+        printk("%f \n", duty_cycle);
+    }        
+    scheduling.suspendCurrentTaskMs(100);    
 }
 ```
 
