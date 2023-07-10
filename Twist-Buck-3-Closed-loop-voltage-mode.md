@@ -306,9 +306,10 @@ Now we will connect your TWIST board to the power supply and to the PC via the S
 
 ![ownplot_send_buck-3](uploads/3670131169edb96324c3f35bc917186d/ownplot_send_buck-3.png)
 
-20. When you send the `b` command the output should track the voltage reference that switches between 10 V and 15 V.
+20. When you click on the `Boost` buttion the output should track the voltage reference that switches between 10 V and 15 V.
 
-![overview_serialPlot](uploads/3a52b961660f4c26055d46a2fae7daba/image.png)
+![ownplot_counter_up_down](uploads/261df5f7502bee48782cfa24714a68a8/ownplot_counter_up_down.png)
+
 
 21. In OwnPlot, click on the `Idle` button corresponding to the `i` command to switch to IDLEMODE and turn the LED1 OFF. 
 
