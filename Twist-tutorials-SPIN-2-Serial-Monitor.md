@@ -127,6 +127,9 @@ In `src/main.cpp`, in the `loop_control_task()` function, do not modify anything
 * Connect the USB power supply cable. The LED2 of the SPIN should be ON.
 * Connect the micro-JTAG connector of the SPIN to the PC through to the STLinkV3.
 
+![connection_twist_board](uploads/4ee3e1c3b03b83e403f1693ae22ae63e/connection_twist_board.jpg)
+
+
 14. Build and Upload (![build_icon](uploads/8c9d5f546a08d18e6adbd74b14201e85/image.png)+ ![flash_icon](uploads/70f715c948a6c97571532026e5e4be5d/image.png)).
 15. In the bottom toolbar, click on the Serial Monitor icon ![serial_icon](uploads/69891c89ab7339ebfe09d1d94cfca49e/image.png). Select it and press the `h` key.
 
