@@ -13,6 +13,7 @@ We will start from the OwnPlot tutorial.
 * STLinkV3
 * PC 64-bits (windows or linux)
 * DC power supply (48 V, 2 A)
+* Resistive load
 * Oscilloscope or multimeter
 
 ## Required software
@@ -169,7 +170,7 @@ void loop_application_task()
 }
 ```
 
-8. Loop control task
+11. Loop control task
 
 The control task will turn on/off the power conversion and send the duty cycle to the TWIST power block.
 
@@ -196,7 +197,7 @@ void loop_control_task()
 }
 ```
 
-9. Connect hardware
+12. Connect hardware
 
 Now we will connect your TWIST board to the power supply and to the PC via the STLink.
 
