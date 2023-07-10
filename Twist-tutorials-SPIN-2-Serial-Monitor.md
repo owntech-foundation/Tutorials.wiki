@@ -12,7 +12,6 @@ The goal of this tutorial is to turn ON and OFF the LED of the SPIN embedded ont
 
 * Git
 * Visual Studio Code with PlatformIO [(see Blinky tutorial)](/owntech/tutorials/-/wikis/Twist-tutorials-SPIN-1-Blinky)
-* The git graph extension for Visual Studio Code ![git-graph-extension](uploads/db4dfc9747dd15476083d99057115d63/git-graph-extension.png)
 
 ## Create the project
 
