@@ -1,0 +1,159 @@
+# Objective
+
+The goal of this tutorial is to turn ON and OFF the LED of the SPIN embedded onto the TWIST board via the serial port using the keyboard of your computer. We will start from the Blinky tutorial.
+
+## Required hardware
+
+* TWIST `v_1_1_2` or later
+* STLinkV3
+* PC 64-bits (windows or linux)
+
+## Required software
+
+* Git
+* Visual Studio Code with PlatformIO [(see Blinky tutorial)](/owntech/tutorials/-/wikis/Twist-tutorials-SPIN-1-Blinky)
+* The git graph extension for Visual Studio Code ![git-graph-extension](uploads/db4dfc9747dd15476083d99057115d63/git-graph-extension.png)
+
+## Create the project
+
+1. We will create the project by copying the Blinky tutorial in a new branch, that will be called `serial_monitor`. 
+2. In the bottom menu, left click on the empty_canvas ![empty_canvas_press](uploads/2fe86759530c035b56bf96b51da0d8f3/empty_canvas_press.png). 
+3. This will open a menu which will prompt you to create a new branch. Click on `+ Create new branch...`. 
+![select_branch_to_checkout_menu](uploads/4c09672a7bcfa88003092af66e191a2c/select_branch_to_checkout_menu.png)
+4. You will be prompted to provide a branch name. Call it `serial monitor`. 
+![serial-monitor-new-branch](uploads/ebd5efbbec83858f5a41ba2d85f7c432/serial-monitor-new-branch.png)
+5. You will automatically change branches and see that now you are on branch `serial-monitor`
+![serial-monitor-branch-bottom](uploads/a08d1b40e68402eeab34f5d836fab6a5/serial-monitor-branch-bottom.png)    
+6. You are now ready to continue with this tutorial
+
+
+## Step-by-step implementation
+
+7. Define the variables
+
+In `src/main.cpp`, in the section `USER VARIABLE DECLARATIONS`, do not modify anything.
+
+8. Configure the hardware peripherals
+
+In `src/main.cpp`, in the function `setup_hardware()`, check that we load the version `TWIST_v_1_1_2` of the TWIST and that the console is activated for exchanging messages via serial.
+
+```c
+void setup_hardware(){
+    hwConfig.setBoardVersion(TWIST_v_1_1_2);
+    console_init();
+}
+```
+
+9. Configure the software scheduling
+
+In `src/main.cpp`, in the function `setup_software()`, check that the communication and application tasks are initialized.
+
+```c
+void setup_software()
+{
+    application_task_number = scheduling.defineAsynchronousTask(loop_application_task);
+    communication_task_number = scheduling.defineAsynchronousTask(loop_communication_task);
+    scheduling.startAsynchronousTask(application_task_number);
+    scheduling.startAsynchronousTask(communication_task_number);
+}
+```
+
+10. Loop communication task
+
+To define the communication task, we implement a communication loop function that will treat the characters it receives via the serial port. Each character will be associated with a different mode.
+
+In `src/main.cpp`, in the list `enum serial_interface_menu_mode`, declare a new mode called SERIALMODE.
+
+```c
+enum serial_interface_menu_mode //LIST OF POSSIBLE MODES FOR THE OWNTECH CONVERTER
+{
+    IDLEMODE =0,
+    SERIALMODE
+};
+```
+
+In `src/main.cpp`, in the function `loop_communication_task()`, add the following code. This code listens to the serial port and performs an action depending on the character it has received. The character `h` displays the help menu. The character `i` switches to IDLEMODE. The character `s` switches to SERIALMODE.
+
+```c
+void loop_communication_task()
+{
+    while(1) {
+        received_serial_char = console_getchar();
+        switch (received_serial_char) {
+            case 'h':
+                //----------SERIAL INTERFACE MENU-----------------------
+	        printk(" _____________________________________\n");
+                printk("|     ------- MENU ---------          |\n");
+                printk("|     press i : idle mode             |\n");
+                printk("|     press s : serial mode           |\n");
+                printk("|_____________________________________|\n\n");
+                //------------------------------------------------------
+                break;
+            case 'i':
+                printk("idle mode\n");
+                mode = IDLEMODE;
+                break;
+            case 's':
+                printk("serial mode\n");
+                mode = SERIALMODE;
+                break;
+            default:
+                break;
+        }
+    }
+}
+```
+
+11. Loop application task
+
+Let's create an application task that turns the LED1 ON or OFF depending on the mode. In `src/main.cpp`, in the function `loop_application_task()`, add the following code.
+
+```c
+void loop_application_task()
+{
+    while(1){
+
+        if(mode==IDLEMODE) {
+            hwConfig.setLedOff();
+
+        }else if(mode==SERIALMODE) {
+            hwConfig.setLedOn();
+        }        
+        scheduling.suspendCurrentTaskMs(100); 
+    }
+}
+```
+
+12. Loop control task
+
+In `src/main.cpp`, in the `loop_control_task()` function, do not modify anything. This control task will remain empty for this tutorial.
+
+13. Connect hardware (see Blinky tutorial)
+
+* Connect the USB power supply cable. The LED2 of the SPIN should be ON.
+* Connect the micro-JTAG connector of the SPIN to the PC through to the STLinkV3.
+
+14. Build and Upload (![build_icon](uploads/8c9d5f546a08d18e6adbd74b14201e85/image.png)+ ![flash_icon](uploads/70f715c948a6c97571532026e5e4be5d/image.png)).
+15. In the bottom toolbar, click on the Serial Monitor icon ![serial_icon](uploads/69891c89ab7339ebfe09d1d94cfca49e/image.png). Select it and press the `h` key.
+
+## Expected outputs
+
+* Press the `h` key to display the help menu.
+* Press the `s` key to switch to SERIALMODE and turn the LED1 ON.
+* Press the `i` key to switch to IDLEMODE and turn the LED1 OFF.
+
+![idle_serial_mode](uploads/59b9ebfebf07159b0495fa0b5f216a92/idle_serial_mode.png)
+
+That’s it!
+
+**Contributors**
+
+- 2021.11.04: Romain Delpoux, Loïc Quéval, Adrien Prévost
+- 2021.11.07: Luiz Villa, Antoine Boche
+- 2022.01.24: Luiz Villa, Adrien Prevost, Loïc Quéval
+- 2022.02.01: Luiz Villa, Clement Foucher
+- 2022.02.22: Luiz Villa
+- 2022.03.13: Luiz Villa
+- 2022.06.23: Loïc Quéval
+- 2023.01.14: Luiz Villa
+- 2023.07.10: Luiz Villa
