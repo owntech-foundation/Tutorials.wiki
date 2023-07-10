@@ -5,9 +5,9 @@
 
 ## [Twist Board Tutorials](Twist-tutorials)
 
-- [Getting started with Twist 1 - Blinky](Twist-tutorials-1-Blinky)
-- [Getting started with Twist 2 - Serial Monitor](Twist-tutorials-2-Serial-Monitor)
-- [Getting started with Twist 3 - OwnPlot](Twist-tutorials-3-OwnPlot)
+- [Getting started with Twist 1 - Blinky](Twist-tutorials-SPIN-1-Blinky)
+- [Getting started with Twist 2 - Serial Monitor](Twist-tutorials-SPIN-2-Serial-Monitor)
+- [Getting started with Twist 3 - OwnPlot](Twist-tutorials-SPIN-3-OwnPlot)
 
 
 ### [Buck converter tutorials](Buck-converter-tutorials)
