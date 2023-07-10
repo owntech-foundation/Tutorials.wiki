@@ -51,7 +51,7 @@ Now we will connect your TWIST board to the PC.
 8. Connect the USB-C cable to the SPIN as shown in the picture below to supply it with power. The LED2 of the SPIN should be ON.
 9. Connect the micro-JTAG connector of the SPIN to the PC through to the STLinkV3. The leds PWR and COM of the STLinkV3 should be ON.
 
-![connection_wires](uploads/dab12329cd330480d6184be05e033028/connection_wires.png)
+![connection_twist_board](uploads/4ee3e1c3b03b83e403f1693ae22ae63e/connection_twist_board.jpg)
 
 ## Build and Upload
 
@@ -60,7 +60,10 @@ Now we will connect your TWIST board to the PC.
 
 :warning: For Linux users, you may have the LIBUSB_ERROR_ACCESS error when uploading to the board, check your udev permissions: <https://community.platformio.org/t/stm32-vs-code-mbed-upload-issue-error-libusb-open-failed-with-libusb-error-access-error-open-failed/10650>
 
-12. The LED1 of the SPIN should blink. You can change the blinking frequency by modifying the input of the `scheduling.suspendCurrentTaskMs(100)` function in the file src/main.cpp.
+12. The LED1 of the SPIN should blink as in the image below. You can change the blinking frequency by modifying the input of the `scheduling.suspendCurrentTaskMs(100)` function in the file src/main.cpp.
+
+![blink_led_twist_board](uploads/98ad9e2a3e6f4d11a52f6ab65511ef81/blink_led_twist_board.mp4)
+
 13. In the bottom toolbar, click on the Serial Monitor icon ![serial_icon](uploads/69891c89ab7339ebfe09d1d94cfca49e/image.png). The SPIN is printing “Hello world!” in the terminal.
 
 That’s it!
