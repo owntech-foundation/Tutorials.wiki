@@ -182,15 +182,17 @@ Now we will connect your TWIST board to the power supply and to the PC via the S
 * Switch ON the DC power supply. Choose a voltage between 0 and 48 V.
 
 ![Twist_setup_buck_mode](uploads/20697cabbddfc02fe3b19fa3facb40da/Twist_setup_buck_mode.png)
+
 13. Build and Upload (![build_icon](uploads/8c9d5f546a08d18e6adbd74b14201e85/image.png)+ ![flash_icon](uploads/70f715c948a6c97571532026e5e4be5d/image.png)).
+
 14. In the bottom toolbar, click on the Serial Monitor icon ![serial_icon](uploads/69891c89ab7339ebfe09d1d94cfca49e/image.png). Select it and press the `h` key. Press the `p` button, you should see some data show on the terminal:
 
 ![data_upload](uploads/207f0514fdbab1be747f0d6d6e8c28d0/image.png)
 
 ### Expected outputs
 
-* Press `i` to switch to IDLEMODE: stops printing the data and turns the LED1 OFF.
-* Press the `p` to switch to POWERMODE: prints all the data, turns the LED1 ON.
+* Press `i` to switch to IDLEMODE: stops the power flow and turns the LED1 OFF.
+* Press the `p` to switch to POWERMODE: starts the power flow and turns the LED1 ON.
 * Press the `u` to increase the `duty_cycle`.
 * Press the `d` to decrease the `duty_cycle`.
 
@@ -214,19 +216,19 @@ We will now plot all the variables and the `duty_cycle` on a graph, instead of p
 
 ![ownplot_settings_buck-2](uploads/bebbd786f181671aad6fe4ef4bb0405c/ownplot_settings_buck-2.png)
 
-14. In OwnPlot, in the Chart tab, change the same of the datasets as shown below: 
+18. In OwnPlot, in the Chart tab, change the same of the datasets as shown below: 
 
 ![ownplot_chart_buck-2](uploads/3fcaa436f3f946d83ef280a7d8547739/ownplot_chart_buck-2.png)
 
-15. In OwnPlot, in the Send tab, add the commands below by typing the command name and its associated character. 
+19. In OwnPlot, in the Send tab, add the commands below by typing the command name and its associated character. 
 
 ![ownplot_send_buck-2](uploads/a8faaf1a4ced030519a255771b6d4108/ownplot_send_buck-2.png)
 
-16. In OwnPlot click on the `Power` button corresponding to the `p` command to switch to POWERMODE and turn the LED1 ON. You should see the values of all the measurements change on your OwnPlot window and their received value on the terminal below. You can increase and decrease the `duty cycle`, by clicking on `Up` and `Down` buttons. OwnPlot will automatically update the size of the window as you change the value of the variable.
+20. In OwnPlot click on the `Power` button corresponding to the `p` command to switch to POWERMODE and turn the LED1 ON. You should see the values of all the measurements change on your OwnPlot window and their received value on the terminal below. You can increase and decrease the `duty cycle`, by clicking on `Up` and `Down` buttons. OwnPlot will automatically update the size of the window as you change the value of the variable.
 
 ![ownplot_counter_up_down](uploads/261df5f7502bee48782cfa24714a68a8/ownplot_counter_up_down.png)
 
-17. In OwnPlot, click on the `Idle` button corresponding to the `i` command to switch to IDLEMODE and turn the LED1 OFF. 
+21. In OwnPlot, click on the `Idle` button corresponding to the `i` command to switch to IDLEMODE and turn the LED1 OFF. 
 
 That’s it!
 
