@@ -252,7 +252,7 @@ Now we will connect your TWIST board to the power supply and to the PC via the S
 * Connect the micro-JTAG connector of the SPIN to the PC thanks to the STLinkV3.
 * Switch ON the DC power supply. Choose a voltage between 0 and 48 V.
 
-![Twist_setup_buck_mode](uploads/20697cabbddfc02fe3b19fa3facb40da/Twist_setup_buck_mode.png)
+![Twist_inverter_circuit_v1](uploads/4c635aeb8d6c034946c03765cac6bd33/Twist_inverter_circuit_v1.png)
 
 13. Build and Upload (![build_icon](uploads/8c9d5f546a08d18e6adbd74b14201e85/image.png)+ ![flash_icon](uploads/70f715c948a6c97571532026e5e4be5d/image.png)).
 
