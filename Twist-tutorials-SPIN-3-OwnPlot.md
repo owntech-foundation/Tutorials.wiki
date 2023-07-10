@@ -32,23 +32,25 @@ Launch OwnPlot. Here is how it looks like when open.
 
 ## Create the project
 
-1. We will create the project by copying the Serial Monitor tutorial in a new branch, that will be called `serial_plot`. In the bottom menu, click on the New Terminal icon ![new_terminal_icon](uploads/87ca02988099c473e6b8aaccd7b9af8b/image.png). This will open a new terminal into which you can write the following commands to create a new git branch. 
+1. We will create the project by copying the Serial Monitor tutorial in a new branch, that will be called `serial_plot`.
 
-```c
-git status
-git add --all
-git commit -m "work done on the serial"
-git branch serial_plot
-git checkout serial_plot
-```
+2. In the side menu, click on the Source Control button, Which will open a new menu ![source_control_button](uploads/c2be0f2d4dcd3a5d7171e8f2b75777ec/source_control_button.png). You can see that the only changes on your code are located at the main.cpp file. We are going to commit these changes as to keep track of our progress.
 
-2. In the bottom menu, check that you are now in the `serial_plot` branch.
+3. Click on the `+` button on the right side of the `main.cpp` file to "stage" the changes. You can add a comment to explain what these changes are useful for. It is good practice to describe your changes when you commit them in git. Click on the `+ Commit` button. 
 
-![measurement_branch_view_1](uploads/af6fc04749eba97d5d0f6ea25e74e7a2/image.png)
+![staged_changes_serial_monitor_tutorial](uploads/64305b2117365cb11a511cd12ed0a0ea/staged_changes_serial_monitor_tutorial.png)  
+
+4. Click on the `serial-monitor` branch on the bottom left of the screen and create a new branch called "ownplot".
+
+![ownplot_new_branch](uploads/e04794b41718ef87355d1e82186b040c/ownplot_new_branch.png)
+
+5. In the bottom menu, check that you are now in the `serial_plot` branch.
+
+![ownplot_new_branch_bottom](uploads/b98d278b52d25f7aca4d90428c8970a7/ownplot_new_branch_bottom.png)
 
 ## Step-by-step implementation
 
-3. Define the variables
+6. Define the variables
 
 We will define a dummy variable that will be updated via the Serial.
 
@@ -61,15 +63,15 @@ static uint32_t counter = 0; //counter variable
 
 ```
 
-4. Configure the hardware peripherals
+7. Configure the hardware peripherals
 
 In `src/main.cpp`, in the `setup_hardware()`, do not modify anything.
 
-5. Configure the software scheduling
+8. Configure the software scheduling
 
 In `src/main.cpp`, in the `setup_software()`, do not modify anything.
 
-6. Loop communication task
+9. Loop communication task
 
 In the communication task, you will create the possibility of increasing or decreasing the `counter` dummy variable via the Serial Interface.
 
@@ -115,7 +117,7 @@ void loop_communication_task()
 }
 ```  
 
-6. Loop application task
+10. Loop application task
 
 The application task will print the value in the `counter` dummy variable whenever the `SERIALMODE` is ON.
 
@@ -140,16 +142,16 @@ void loop_application_task()
 }
 ```
 
-7. Loop control task
+11. Loop control task
 
 In `src/main.cpp`, in the `loop_control_task()` function, do not modify anything. This control task will remain empty for this tutorial.
 
-8. Connect hardware (see Blinky tutorial)
+12. Connect hardware (see Blinky tutorial)
 
-* Connect the USB power supply cable. The LED2 of the O2 should be ON.
-* Connect the micro-JTAG connector of the O2 to the PC thanks to the STLinkV3.
+* Connect the USB power supply cable. The LED2 of the SPIN should be ON.
+* Connect the micro-JTAG connector of the SPIN to the PC thanks to the STLinkV3.
 
-![Hardware connection](uploads/b3c2489e3ea85ee2bd1d5461377a71e3/image.png)
+![connection_twist_board](uploads/529442ff512a1cec79b29d8f01715ada/connection_twist_board.jpg)
 
 9. Build and Upload (![build_icon](uploads/8c9d5f546a08d18e6adbd74b14201e85/image.png)+ ![flash_icon](uploads/70f715c948a6c97571532026e5e4be5d/image.png)).
 
@@ -164,19 +166,19 @@ In `src/main.cpp`, in the `loop_control_task()` function, do not modify anything
 
 ![ud_counter_mode](uploads/29c078507060d34fefadace018307265/ud_counter_mode.png)
 
-### SerialPlot Visualization
+### OwnPlot Visualization
 
-We will now visualize the value of `counter` using SerialPlot, instead of the Serial Monitor. 
+We will now visualize the value of `counter` using OwnPlot, instead of the Serial Monitor. 
 
 11. First kill the Serial Monitor by clicking on the trash button on the right hand side of the window as shown in the image below.
 
 ![Kill serial monitor](uploads/2f79a1745e08da5934e3784c3e35ccf9/image.png)
 
-12. Launch SerialPlot. In SerialPlot, in the Port tab, choose the STLinkV3 and set the baud to 115200. Click on the Open button. 
+12. Launch OwnPlot. In Port tab, choose the STLinkV3. Click on the Open button. 
 
 :warning: The Port might have a different name depending on your operating system. 
 
-![serialPlot Open connection](uploads/fa5c386e7cb2826ace3624465b4cde64/image.png)
+
 
 13. In SerialPlot, in the Data Format tab, use the following configuration.
 
