@@ -53,12 +53,6 @@
 
 - [PV 1 - MPPT tracker](PV-1-MPPT)
 
-## [Electric Skateboard tutorial](Electric-Skateboard-tutorial)
-- [Select energy chain components](energy-chain)
-- [Configure a TWIST with a DC motor](DC-motor)
-- [Configure a OwnVerter with a BLDC motor](BLDC-motor)
-- [Create your remote](remote)
-- [Assemble the skateboard](assembly)
 
 
 
@@ -76,4 +70,14 @@
   - [Micro-grid 2 - Droop control Grid](Micro-grid-2-droop-control)  
   - [Micro-grid 3 - Peer-to-peer power flow control](Micro-grid-3-peer-to-peer)   
 --->
+
+<!---
+## [Electric Skateboard tutorial](Electric-Skateboard-tutorial)
+- [Select energy chain components](energy-chain)
+- [Configure a TWIST with a DC motor](DC-motor)
+- [Configure a OwnVerter with a BLDC motor](BLDC-motor)
+- [Create your remote](remote)
+- [Assemble the skateboard](assembly)
+--->
+
 
