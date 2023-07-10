@@ -270,6 +270,38 @@ Now we will connect your TWIST board to the power supply and to the PC via the S
 
 You can measure the output voltage thanks to an oscilloscope or a multimeter.
 
+### OwnPlot Visualization
+
+15. First kill the Serial Monitor by clicking on the trash button on the right hand side of the window as shown in the image below.
+
+![Kill serial monitor](uploads/d4293247395fbb4b2d6a7d5fcc5148d0/image.png)
+
+16. Launch OwnPlot. In Port tab, choose the STLinkV3. Click on the `Closed` button to open the port. 
+
+:warning: The Port might have a different name depending on your operating system. 
+
+![open_port_running](uploads/d296318c5701bb4e4ce5b44e49c15361/open_port_running.png)
+
+17. In OwnPlot, Settings tab, set the `# of channels` to 7.
+
+![ownplot_settings_buck-2](uploads/27dd32eb10b9bc0018658aca94062093/ownplot_settings_buck-2.png)
+
+18. In OwnPlot, in the Chart tab, change the same of the datasets as shown below: 
+
+![ownplot_chart_buck-2](uploads/5d77eed2c936d92e256f982ae58e5fb9/ownplot_chart_buck-2.png)
+
+19. In OwnPlot, in the Send tab, add the commands below by typing the command name and its associated character. 
+
+![ownplot_send_inverter-1](uploads/fa9002eb669ef713a18ee4a9e928c7e7/ownplot_send_inverter-1.png)
+
+20. When you click on the `Inverter` button the converter will output a sine wave form.
+
+![ownplot_counter_up_down](uploads/261df5f7502bee48782cfa24714a68a8/ownplot_counter_up_down.png)
+
+21. In OwnPlot, click on the `Idle` button corresponding to the `i` command to switch to IDLEMODE and turn the LED1 OFF. 
+
+That’s it!
+
 ### To go a little further
 
 - How would you change the frequency of the triangular waveform?
