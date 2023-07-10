@@ -14,17 +14,17 @@
 - [Twist on Buck Mode 2 - Activating measurements](Twist-Buck-2-Measurements)
 - [Twist on Buck Mode 3 - Closed-loop voltage mode control](Twist-Buck-3-Closed-loop-voltage-mode)
 
+## [O2 Board Tutorials](Getting-started-tutorials)
 
+### O2 Getting started
+- [Getting started 1 - Blinky](Getting-Started-1-Blinky)
+- [Getting started 2 - Serial Monitor](Getting-Started-2-Serial-Monitor)
+- [Getting started 3 - SerialPlot](Getting-Started-3-SerialPlot)
 
-### [Buck converter tutorials](Buck-converter-tutorials)
-
+### [)2 on Buck converter mode](Buck-converter-tutorials)
 - [Buck 1 - Open-loop PWM control](Buck-1-Open-loop-PWM)
 - [Buck 2 - Activating measurements](Buck-2-Measurements)
 - [Buck 3 - Closed-loop voltage mode control](Buck-3-Closed-loop-voltage-mode)
-
-### [Photovoltaic tutorials](PV-tutorials)
-
-- [PV 1 - MPPT tracker](PV-1-MPPT)
 
 ### [DC motor tutorials](DC-motor-tutorials)
 
@@ -38,13 +38,20 @@
 
 ## [SPIN Board Tutorials](Getting-started-tutorials)
 
+### [SPIN Board Getting Started](Getting-started-tutorials)
 - [Getting started SPIN 1 - Blinky](Getting-Started-SPIN-1-Blinky)
 - [Getting started SPIN 2 - Serial Monitor](Getting-Started-SPIN-2-Serial-Monitor)
 - [Getting started SPIN 3 - SerialPlot](Getting-Started-SPIN-3-SerialPlot)
 
-### [PWM generation](pwm-generation-tutorials)
+### [SPIN Board PWM generation](pwm-generation-tutorials)
 
 - [PWM 1 - Generation and feature control](PWM-1-generation)
+
+## Application cases tutorials
+
+### [Photovoltaic tutorials](PV-tutorials)
+
+- [PV 1 - MPPT tracker](PV-1-MPPT)
 
 ## [Electric Skateboard tutorial](Electric-Skateboard-tutorial)
 - [Select energy chain components](energy-chain)
@@ -52,6 +59,8 @@
 - [Configure a OwnVerter with a BLDC motor](BLDC-motor)
 - [Create your remote](remote)
 - [Assemble the skateboard](assembly)
+
+
 
 <!---
   - [PWM 2 - PV emulator](PV-2-emulator) 
@@ -68,8 +77,3 @@
   - [Micro-grid 3 - Peer-to-peer power flow control](Micro-grid-3-peer-to-peer)   
 --->
 
-## [O2 Board Tutorials](Getting-started-tutorials)
-
-- [Getting started 1 - Blinky](Getting-Started-1-Blinky)
-- [Getting started 2 - Serial Monitor](Getting-Started-2-Serial-Monitor)
-- [Getting started 3 - SerialPlot](Getting-Started-3-SerialPlot)
