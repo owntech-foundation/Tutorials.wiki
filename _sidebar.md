@@ -3,11 +3,12 @@
 - [OwnTech Base Concepts](OwnTech-Base-Concepts)
 - [OwnTech Hardware](OwnTech-Hardware-Description)
 
-## [O2 Board Tutorials](Getting-started-tutorials)
+## [Twist Board Tutorials](Twist-tutorials)
 
-- [Getting started 1 - Blinky](Getting-Started-1-Blinky)
-- [Getting started 2 - Serial Monitor](Getting-Started-2-Serial-Monitor)
-- [Getting started 3 - SerialPlot](Getting-Started-3-SerialPlot)
+- [Getting started 1 - Blinky](Twist-tutorials-1-Blinky)
+- [Getting started 2 - Serial Monitor](Twist-tutorials-2-Serial-Monitor)
+- [Getting started 3 - OwnPlot](Twist-tutorials-3-OwnPlot)
+
 
 ### [Buck converter tutorials](Buck-converter-tutorials)
 
@@ -60,3 +61,9 @@
   - [Micro-grid 2 - Droop control Grid](Micro-grid-2-droop-control)  
   - [Micro-grid 3 - Peer-to-peer power flow control](Micro-grid-3-peer-to-peer)   
 --->
+
+## [O2 Board Tutorials](Getting-started-tutorials)
+
+- [Getting started 1 - Blinky](Getting-Started-1-Blinky)
+- [Getting started 2 - Serial Monitor](Getting-Started-2-Serial-Monitor)
+- [Getting started 3 - SerialPlot](Getting-Started-3-SerialPlot)
