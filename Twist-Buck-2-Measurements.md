@@ -89,7 +89,7 @@ void setup_hardware(){
 8. Configure the software scheduling
 
 In `src/main.cpp`, in the function `setup_software()`, add this code to setup the right parameters to the board.
-
+```c
 void setup_software()
 {
     dataAcquisition.setParameters(V1_LOW,0.045022,-91.679);
@@ -107,7 +107,7 @@ void setup_software()
     scheduling.startAsynchronousTask(communication_task_number);
     scheduling.startUninterruptibleSynchronousTask();
 }
-
+```
 
 
 
