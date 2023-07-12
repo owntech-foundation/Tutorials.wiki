@@ -63,7 +63,7 @@ In `src/main.cpp`, in the `setup_hardware()` function, paste the code below. It 
 
 ```c
 void setup_hardware(){
-    hwConfig.setBoardVersion(O2_v_1_1_2); 
+    hwConfig.setBoardVersion(TWIST_v_1_1_2); 
     hwConfig.initInterleavedBuckMode();  
     console_init();
 }
@@ -133,7 +133,6 @@ void loop_communication_task()
         case 'p':
             printk("power mode\n");
             mode = POWERMODE;
-            pwm_enable = true;
             break;
         case 'u':
             printk("duty cycle UP: %f\n", duty_cycle);
