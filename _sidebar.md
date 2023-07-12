@@ -13,10 +13,6 @@
 - [Twist on Buck Mode 1 - Open-loop PWM control](Twist-Buck-1-Open-loop-PWM)
 - [Twist on Buck Mode 2 - Activating measurements](Twist-Buck-2-Measurements)
 - [Twist on Buck Mode 3 - Closed-loop voltage mode control](Twist-Buck-3-Closed-loop-voltage-mode)
-#### [Twist on Buck Converter Mode](Twist-buck-mode)
-- [Twist on Buck Mode 1 - Open-loop PWM control](Twist-Buck-1-Open-loop-PWM)
-- [Twist on Buck Mode 2 - Activating measurements](Twist-Buck-2-Measurements)
-- [Twist on Buck Mode 3 - Closed-loop voltage mode control](Twist-Buck-3-Closed-loop-voltage-mode)
 #### [Twist on Inverter Mode](Twist-inverter-mode)
 - [Twist on inverter Mode 1 - Open-loop PWM control](Twist-Inverter-1-open-loop)
 
