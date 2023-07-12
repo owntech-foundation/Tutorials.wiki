@@ -32,25 +32,15 @@ Launch OwnPlot. Here is how it looks like when open.
 
 ## Create the project
 
-1. We will create the project by copying the Serial Monitor tutorial in a new branch, that will be called `ownplot`.
+1. In the side menu, click on the Source Control button, Which will open a new menu ![source_control_button](uploads/c2be0f2d4dcd3a5d7171e8f2b75777ec/source_control_button.png). You can see that the only changes on your code are located at the main.cpp file. We are going to commit these changes as to keep track of our progress.
 
-2. In the side menu, click on the Source Control button, Which will open a new menu ![source_control_button](uploads/c2be0f2d4dcd3a5d7171e8f2b75777ec/source_control_button.png). You can see that the only changes on your code are located at the main.cpp file. We are going to commit these changes as to keep track of our progress.
-
-3. Click on the `+` button on the right side of the `main.cpp` file to "stage" the changes. You can add a comment to explain what these changes are useful for. It is good practice to describe your changes when you commit them in git. Click on the `+ Commit` button. 
+2. Click on the `+` button on the right side of the `main.cpp` file to "stage" the changes. You can add a comment to explain what these changes are useful for. It is good practice to describe your changes when you commit them in git. Click on the `+ Commit` button. Your work has been committed, we can come back to it later if necessary.
 
 ![staged_changes_serial_monitor_tutorial](uploads/64305b2117365cb11a511cd12ed0a0ea/staged_changes_serial_monitor_tutorial.png)  
 
-4. Click on the `serial-monitor` branch on the bottom left of the screen and create a new branch called "ownplot".
-
-![ownplot_new_branch](uploads/e04794b41718ef87355d1e82186b040c/ownplot_new_branch.png)
-
-5. In the bottom menu, check that you are now in the `ownplot` branch.
-
-![ownplot_new_branch_bottom](uploads/b98d278b52d25f7aca4d90428c8970a7/ownplot_new_branch_bottom.png)
-
 ## Step-by-step implementation
 
-6. Define the variables
+3. Define the variables
 
 We will define a dummy variable that will be updated via the Serial.
 
@@ -63,15 +53,15 @@ static uint32_t counter = 0; //counter variable
 
 ```
 
-7. Configure the hardware peripherals
+4. Configure the hardware peripherals
 
 In `src/main.cpp`, in the `setup_hardware()`, do not modify anything.
 
-8. Configure the software scheduling
+5. Configure the software scheduling
 
 In `src/main.cpp`, in the `setup_software()`, do not modify anything.
 
-9. Loop communication task
+6. Loop communication task
 
 In the communication task, you will create the possibility of increasing or decreasing the `counter` dummy variable via the Serial Interface.
 
@@ -114,7 +104,7 @@ void loop_communication_task()
 }
 ```  
 
-10. Loop application task
+7. Loop application task
 
 The application task will print the value in the `counter` dummy variable whenever the `SERIALMODE` is ON.
 
@@ -135,20 +125,20 @@ void loop_application_task()
 }
 ```
 
-11. Loop control task
+8. Loop control task
 
 In `src/main.cpp`, in the `loop_control_task()` function, do not modify anything. This control task will remain empty for this tutorial.
 
-12. Connect hardware (see Blinky tutorial)
+9. Connect hardware (see Blinky tutorial)
 
 * Connect the USB power supply cable. The LED2 of the SPIN should be ON.
 * Connect the micro-JTAG connector of the SPIN to the PC thanks to the STLinkV3.
 
 ![connection_twist_board](uploads/529442ff512a1cec79b29d8f01715ada/connection_twist_board.jpg)
 
-9. Build and Upload (![build_icon](uploads/8c9d5f546a08d18e6adbd74b14201e85/image.png)+ ![flash_icon](uploads/70f715c948a6c97571532026e5e4be5d/image.png)).
+10. Build and Upload (![build_icon](uploads/8c9d5f546a08d18e6adbd74b14201e85/image.png)+ ![flash_icon](uploads/70f715c948a6c97571532026e5e4be5d/image.png)).
 
-10. In the bottom toolbar, click on the Serial Monitor icon ![serial_icon](uploads/69891c89ab7339ebfe09d1d94cfca49e/image.png). Select it and press the `h` key. Press the `s` key: you should see the current value of `counter` on the Serial Monitor.
+11. In the bottom toolbar, click on the Serial Monitor icon ![serial_icon](uploads/69891c89ab7339ebfe09d1d94cfca49e/image.png). Select it and press the `h` key. Press the `s` key: you should see the current value of `counter` on the Serial Monitor.
 
 ### Expected outputs
 
@@ -163,33 +153,33 @@ In `src/main.cpp`, in the `loop_control_task()` function, do not modify anything
 
 We will now visualize the value of `counter` using OwnPlot, instead of the Serial Monitor. 
 
-11. First kill the Serial Monitor by clicking on the trash button on the right hand side of the window as shown in the image below.
+12. First kill the Serial Monitor by clicking on the trash button on the right hand side of the window as shown in the image below.
 
 ![Kill serial monitor](uploads/2f79a1745e08da5934e3784c3e35ccf9/image.png)
 
-12. Launch OwnPlot. In Port tab, choose the STLinkV3. Click on the `Closed` button to open the port. 
+13. Launch OwnPlot. In Port tab, choose the STLinkV3. Click on the `Closed` button to open the port. 
 
 :warning: The Port might have a different name depending on your operating system. 
 
 ![open_port_running](uploads/d296318c5701bb4e4ce5b44e49c15361/open_port_running.png)
 
-13. In OwnPlot, Settings tab, set the `# of channels` to 1.
+14. In OwnPlot, Settings tab, set the `# of channels` to 1.
 
 ![number_of_channels](uploads/2909e941ceade5d18ddba301a71c3f4a/number_of_channels.png)
 
-14. In OwnPlot, in the Chart tab, change the same of `Dataset 1` to `Counter`.
+15. In OwnPlot, in the Chart tab, change the same of `Dataset 1` to `Counter`.
 
 ![chart_tab_counter](uploads/5693c664bdf169326c4b46921c07fc24/chart_tab_counter.png)
 
-15. In OwnPlot, in the Send tab, add the commands below by typing the command name and its associated character. 
+16. In OwnPlot, in the Send tab, add the commands below by typing the command name and its associated character. 
 
 ![ownplot_send_tab_added_commands](uploads/4dbd5a43aa127baec12b24921616fa0f/ownplot_send_tab_added_commands.png)
 
-16. In OwnPlot click on the `Serial` button corresponding to the `s` command to switch to SERIALMODE and turn the LED1 ON. You should see the value of `Counter` on your OwnPlot window and its raw value on the terminal below. You can increase and decrease the `counter`, by clicking on `Up` and `Down` buttons. OwnPlot will automatically update the size of the window as you change the value of the variable.
+17. In OwnPlot click on the `Serial` button corresponding to the `s` command to switch to SERIALMODE and turn the LED1 ON. You should see the value of `Counter` on your OwnPlot window and its raw value on the terminal below. You can increase and decrease the `counter`, by clicking on `Up` and `Down` buttons. OwnPlot will automatically update the size of the window as you change the value of the variable.
 
 ![ownplot_counter_up_down](uploads/261df5f7502bee48782cfa24714a68a8/ownplot_counter_up_down.png)
 
-17. In OwnPlot, click on the `Idle` button corresponding to the `i` command to switch to IDLEMODE and turn the LED1 OFF. OwnPlot stops displaying the value of `counter` and the window will continue to scroll since the port is still open.
+18. In OwnPlot, click on the `Idle` button corresponding to the `i` command to switch to IDLEMODE and turn the LED1 OFF. OwnPlot stops displaying the value of `counter` and the window will continue to scroll since the port is still open.
 
 That’s it!
 
