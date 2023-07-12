@@ -102,48 +102,45 @@ In `src/main.cpp`, in the function `loop_communication_task()`, paste the follow
 ```c
 void loop_communication_task()
 {
-    while(1) {
-        received_serial_char = console_getchar();
-        switch (received_serial_char) {
-            case 'h':
-                //----------SERIAL INTERFACE MENU-----------------------
+    received_serial_char = console_getchar();
+    switch (received_serial_char) {
+        case 'h':
+            //----------SERIAL INTERFACE MENU-----------------------
 	        printk(" ________________________________________\n");
-                printk("|     ------- MENU ---------             |\n");
-                printk("|     press i : idle mode                |\n");
-                printk("|     press s : serial mode              |\n");
-                printk("|     press p : power mode               |\n");
-                printk("|     press u : duty cycle UP            |\n");
-                printk("|     press d : duty cycle DOWN          |\n");
-                printk("|________________________________________|\n\n");
-                //------------------------------------------------------
-                break;
-            case 'i':
-                printk("idle mode\n");
-                mode = IDLEMODE;
-                break;
-            case 's':
-                printk("serial mode\n");
-                mode = SERIALMODE;
-                break;
-            case 'p':
-                printk("power mode\n");
-                mode = POWERMODE;
-                pwm_enable = true;
-                break;
-            case 'u':
-                printk("duty cycle UP: %f\n", duty_cycle);
-                duty_cycle = duty_cycle + duty_cycle_step;
-                if(duty_cycle>1.0) duty_cycle = 1.0;
-                break;
-            case 'd':
-                printk("duty cycle DOWN: %f\n", duty_cycle);
-                duty_cycle = duty_cycle - duty_cycle_step;
-                if(duty_cycle<0.0) duty_cycle = 0.0;
-                break;
-            default:
-                break;
+            printk("|     ------- MENU ---------             |\n");
+            printk("|     press i : idle mode                |\n");
+            printk("|     press s : serial mode              |\n");
+            printk("|     press p : power mode               |\n");
+            printk("|     press u : duty cycle UP            |\n");
+            printk("|     press d : duty cycle DOWN          |\n");
+            printk("|________________________________________|\n\n");
+            //------------------------------------------------------
 
-        }
+            break;
+        case 'i':
+            printk("idle mode\n");
+            mode = IDLEMODE;
+            break;
+        case 's':
+            printk("serial mode\n");
+            mode = SERIALMODE;
+            break;
+        case 'p':
+            printk("power mode\n");
+            mode = POWERMODE;
+            break;
+        case 'u':
+            printk("duty cycle UP: %f\n", duty_cycle);
+            duty_cycle = duty_cycle + duty_cycle_step;
+            if(duty_cycle>1.0) duty_cycle = 1.0;
+            break;
+        case 'd':
+            printk("duty cycle DOWN: %f\n", duty_cycle);
+            duty_cycle = duty_cycle - duty_cycle_step;
+            if(duty_cycle<0.0) duty_cycle = 0.0;
+            break;
+        default:
+            break;
     }
 }
 ```
@@ -157,15 +154,13 @@ In `src/main.cpp`, in the function `loop_application_task()`, paste the followin
 ```c
 void loop_application_task()
 {
-    while(1){
-        if(mode==IDLEMODE) {
-            hwConfig.setLedOff();
-        }else if(mode==SERIALMODE || mode==POWERMODE) {
-            hwConfig.setLedOn();
-            printk("%f \n", duty_cycle);
-        }        
-        scheduling.suspendCurrentTaskMs(100);    
-    }
+    if(mode==IDLEMODE) {
+        hwConfig.setLedOff();
+    }else if(mode==SERIALMODE || mode==POWERMODE) {
+        hwConfig.setLedOn();
+        printk("%f \n", duty_cycle);
+    }        
+    scheduling.suspendCurrentTaskMs(100);    
 }
 ```
 
@@ -209,6 +204,7 @@ Now we will connect OwnTech’s O2 to the power supply and to the PC.
 ![image](uploads/476059206a4b4f502fc45030e1373426/image.png)
 
 10. Build and Upload (![build_icon](uploads/8c9d5f546a08d18e6adbd74b14201e85/image.png)+ ![flash_icon](uploads/70f715c948a6c97571532026e5e4be5d/image.png)).
+
 11. In the bottom toolbar, click on the Serial Monitor icon ![serial_icon](uploads/69891c89ab7339ebfe09d1d94cfca49e/image.png). Select it and press the `h` key. Press the `p` key, you should see the current value of `duty cycle` on the Serial Monitor. Remember to click on the `open` button in SerialPlot to liberate the serial interface.
 
 ### Expected outputs
