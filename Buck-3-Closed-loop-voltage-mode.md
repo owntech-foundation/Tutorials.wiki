@@ -28,19 +28,12 @@ There is an important different between the previous image and the actual implem
 
 ## Create the project
 
-1. We will create the project by copying the Buck 2 tutorial in a new branch, that will be called buck_3. In the bottom menu, click on the New Terminal icon ![new_terminal_icon](uploads/87ca02988099c473e6b8aaccd7b9af8b/image.png). This will open a new terminal into which you can write the commands below to create a new git branch.
+1. We will save our progress by committing in git. In the side menu, click on the Source Control button, Which will open a new menu ![source_control_button](uploads/c2be0f2d4dcd3a5d7171e8f2b75777ec/source_control_button.png). You can see that the only changes on your code are located at the main.cpp file. We are going to commit these changes as to keep track of our progress.
 
-```c
-git status
-git add --all
-git commit -m "work done on the buck_2"
-git branch buck_3
-git checkout buck_3
-```
+3. Click on the `+` button on the right side of the `main.cpp` file to "stage" the changes. You can add a comment to explain what these changes are useful for. It is good practice to describe your changes when you commit them in git. Click on the `+ Commit` button.
 
-2. On the bottom menu, check that you are now in the buck branch.
-
-![step1](uploads/e239df305e111c240e64b71214bcd003/image.png)
+![staged_changes_buck_2_tutorial](uploads/13ee0aa178b6082a5f49cbd5ece5aa99/staged_changes_buck_2_tutorial.png)
+> Staged changes for the `buck-2` tutorial
 
 ## Step-by-step implementation
 
@@ -82,12 +75,12 @@ In `src/main.cpp`, in the `setup_hardware()` function, do not modify anything.
 
 In `src/main.cpp`, in the function `setup_software()`, initialize the pid controller, the data acquisition and all the scheduling functions. The pid control will now be available through a series of function calls.    
 
+
 ```c
 void setup_software()
 {
     opalib_control_init_interleaved_pid(kp, ki, kd, control_task_period);
 
-    dataAcquisition.start();
     application_task_number =  scheduling.defineAsynchronousTask(loop_application_task);
     communication_task_number = scheduling.defineAsynchronousTask(loop_communication_task);
     scheduling.defineUninterruptibleSynchronousTask(&loop_control_task, control_task_period);
@@ -121,51 +114,49 @@ In `src/main.cpp`, in the function `loop_communication_task()`, add the followin
 ```c
 void loop_communication_task()
 {
-    while(1) {
-        received_serial_char = console_getchar();
-        switch (received_serial_char) {
-            case 'h':
-                //----------SERIAL INTERFACE MENU-----------------------
+    received_serial_char = console_getchar();
+    switch (received_serial_char) {
+        case 'h':
+            //----------SERIAL INTERFACE MENU-----------------------
 	        printk(" ________________________________________\n");
-                printk("|     ------- MENU ---------             |\n");
-                printk("|     press i : idle mode                |\n");
-                printk("|     press s : serial mode              |\n");
-                printk("|     press p : power mode               |\n");
-                printk("|     press u : duty cycle UP            |\n");
-                printk("|     press d : duty cycle DOWN          |\n");
-                printk("|     press b : closed-loop buck mode    |\n");
-                printk("|________________________________________|\n\n");
-                //------------------------------------------------------
-                break;
-            case 'i':
-                printk("idle mode\n");
-                mode = IDLEMODE;
-                break;
-            case 's':
-                printk("serial mode\n");
-                mode = SERIALMODE;
-                break;
-            case 'p':
-                printk("power mode\n");
-                mode = POWERMODE;
-                pwm_enable = true;
-                break;
-            case 'u':
-                printk("duty cycle UP: %f\n", duty_cycle);
-                duty_cycle = duty_cycle + duty_cycle_step;
-                break;
-            case 'd':
-                printk("duty cycle DOWN: %f\n", duty_cycle);
-                duty_cycle = duty_cycle - duty_cycle_step;
-                break;
-            case 'b':
-                printk("closed-loop buck mode\n");
-                mode = BUCKMODE;
-                break;
-            default:
-                break;
+            printk("|     ------- MENU ---------             |\n");
+            printk("|     press i : idle mode                |\n");
+            printk("|     press s : serial mode              |\n");
+            printk("|     press p : power mode               |\n");
+            printk("|     press u : duty cycle UP            |\n");
+            printk("|     press d : duty cycle DOWN          |\n");
+            printk("|     press b : closed-loop buck mode    |\n");
+            printk("|________________________________________|\n\n");
+            //------------------------------------------------------
 
-        }
+            break;
+        case 'i':
+            printk("idle mode\n");
+            mode = IDLEMODE;
+            break;
+        case 's':
+            printk("serial mode\n");
+            mode = SERIALMODE;
+            break;
+        case 'p':
+            printk("power mode\n");
+            mode = POWERMODE;
+            pwm_enable = true;
+            break;
+        case 'u':
+            duty_cycle = duty_cycle + duty_cycle_step;
+            if(duty_cycle>1.0) duty_cycle = 1.0;
+            break;
+        case 'd':
+            duty_cycle = duty_cycle - duty_cycle_step;
+            if(duty_cycle<0.0) duty_cycle = 0.0;
+            break;
+        case 'b':
+            printk("closed-loop buck mode\n");
+            mode = BUCKMODE;
+            break;        
+        default:
+            break;
     }
 }
 ```
@@ -177,33 +168,32 @@ In `src/main.cpp`, in the function `loop_application_task()`, add the following 
 ```c
 void loop_application_task()
 {
-    while(1){
-        if(mode==IDLEMODE) {
-            hwConfig.setLedOff();
-        }else if(mode==SERIALMODE) {
-            hwConfig.setLedOn();
-        }else if(mode==POWERMODE) {
-            hwConfig.setLedOn();
-        }else if(mode==BUCKMODE) {
-            hwConfig.setLedOn();
-            if(cpt_step==10) voltage_reference = 15;
-            if(cpt_step==20) {
-                voltage_reference = 10;
-                cpt_step=0;
-            }
-            cpt_step ++;
+    if(mode==IDLEMODE) {
+        hwConfig.setLedOff();
+    }else if(mode==SERIALMODE) {
+        hwConfig.setLedOn();
+    }else if(mode==POWERMODE) {
+        hwConfig.setLedOn();
+    }else if(mode==BUCKMODE) {
+        hwConfig.setLedOn();
+        if(cpt_step==10) voltage_reference = 15;
+        if(cpt_step==20) {
+            voltage_reference = 10;
+            cpt_step=0;
         }
-
-        printk("%f:", duty_cycle);
-        printk("%f:", Vhigh_value);
-        printk("%f:", V1_low_value);
-        printk("%f:", V2_low_value);
-        printk("%f:", ihigh_value);
-        printk("%f:", i1_low_value);
-        printk("%f\n", i2_low_value);
-        
-        scheduling.suspendCurrentTaskMs(100);    
+        cpt_step ++;
     }
+
+    printk("%f:", duty_cycle);
+    printk("%f:", Vhigh_value);
+    printk("%f:", V1_low_value);
+    printk("%f:", V2_low_value);
+    printk("%f:", ihigh_value);
+    printk("%f:", i1_low_value);
+    printk("%f:", i2_low_value);
+    printk("%f\n", voltage_reference);
+    
+    scheduling.suspendCurrentTaskMs(100); 
 }
 ```
 
@@ -211,27 +201,26 @@ void loop_application_task()
 
 In `src/main.cpp`, in the function `loop_control_task()`, add the following code. In BUCKMODE, the PID tracks the `voltage_reference` by modifying the `duty_cycle`. 
 
-
 ```c
 void loop_control_task()
 {
-    meas_data = dataAcquisition.getVHigh();
-    if(meas_data!=-10000) Vhigh_value = meas_data;
+    meas_data = dataAcquisition.getLatest(V_HIGH);
+    if(meas_data!=NO_VALUE) Vhigh_value = meas_data;
 
-    meas_data = dataAcquisition.getV1Low();
-    if(meas_data!=-10000) V1_low_value = meas_data;
+    meas_data = dataAcquisition.getLatest(V1_LOW);
+    if(meas_data!=NO_VALUE) V1_low_value = meas_data;
 
-    meas_data = dataAcquisition.getV2Low();
-    if(meas_data!=-10000) V2_low_value= meas_data;
+    meas_data = dataAcquisition.getLatest(V2_LOW);
+    if(meas_data!=NO_VALUE) V2_low_value= meas_data;
 
-    meas_data = dataAcquisition.getIHigh();
-    if(meas_data!=-10000) ihigh_value = meas_data;
+    meas_data = dataAcquisition.getLatest(I_HIGH);
+    if(meas_data!=NO_VALUE) ihigh_value = meas_data;
 
-    meas_data = dataAcquisition.getI1Low();
-    if(meas_data!=-10000) i1_low_value = meas_data;
+    meas_data = dataAcquisition.getLatest(I1_LOW);
+    if(meas_data!=NO_VALUE) i1_low_value = meas_data;
 
-    meas_data = dataAcquisition.getI2Low();
-    if(meas_data!=-10000) i2_low_value = meas_data;
+    meas_data = dataAcquisition.getLatest(I2_LOW);
+    if(meas_data!=NO_VALUE) i2_low_value = meas_data;
 
     if(mode==IDLEMODE || mode==SERIALMODE) {
          pwm_enable = false;
@@ -277,35 +266,36 @@ Now we will connect OwnTech’s O2 to the power supply and to the PC.
 * Press `u` to increase the `duty_cycle`.
 * Press `d` to decrease the `duty_cycle`.
 
-### SerialPlot Visualization
+### OwnPlot Visualization
 
-11. First kill the Serial Monitor by clicking on the trash button on the right hand side of the window as shown in the image below.
+15. First kill the Serial Monitor by clicking on the trash button on the right hand side of the window as shown in the image below.
 
 ![Kill serial monitor](uploads/d4293247395fbb4b2d6a7d5fcc5148d0/image.png)
 
-12. In SerialPlot, choose the STLinkV3 and set the baud to 115200. Click on Open button. When you open the serial port data will start to flow in the screen.
+16. Launch OwnPlot. In Port tab, choose the STLinkV3. Click on the `Closed` button to open the port. 
 
 :warning: The Port might have a different name depending on your operating system. 
 
-![serialPlot Open connection](uploads/609fa1fa3557916a014e4d8ff48e3ef4/image.png)
+![open_port_running](uploads/d296318c5701bb4e4ce5b44e49c15361/open_port_running.png)
 
-13. In SerialPlot, in the Data Format tab, choose the setup shown below.
+17. In OwnPlot, Settings tab, set the `# of channels` to 8.
 
-![Data Format setup](uploads/f73bfcdb29cdb6a281499052c9175507/image.png)
+![ownplot_settings_buck-3](uploads/528c3c3a5400cd14374dcdbef7eac5a4/ownplot_settings_buck-3.png)
 
-14. In SerialPlot, in the Plot tab, choose the setup shown below.
+18. In OwnPlot, in the Chart tab, change the same of the datasets as shown below: 
 
-![plot_tab](uploads/b15d796ffdf0d78cbe86476c5acaa443/image.png)
+![ownplot_chart_buck-3](uploads/845cfa41e8753ef6a853ff65d0f58ecf/ownplot_chart_buck-3.png)
 
-15. In SerialPlot, in the Commands tab, choose the setup shown below. 
+19. In OwnPlot, in the Send tab, add the commands below by typing the command name and its associated character. 
 
-![command_123](uploads/59fb56b289974ca46cb3d0e799f5815b/image.png)
+![ownplot_send_buck-3](uploads/3670131169edb96324c3f35bc917186d/ownplot_send_buck-3.png)
 
-16. When you send the `b` command the output should track the voltage reference that switches between 10 V and 15 V.
+20. When you click on the `Boost` buttion the output should track the voltage reference that switches between 10 V and 15 V.
 
-![overview_serialPlot](uploads/3a52b961660f4c26055d46a2fae7daba/image.png)
+![ownplot_counter_up_down](uploads/261df5f7502bee48782cfa24714a68a8/ownplot_counter_up_down.png)
 
-17. In SerialPlot, click on the send button corresponding to the `i` command. The LED1 will turn OFF.  
+
+21. In OwnPlot, click on the `Idle` button corresponding to the `i` command to switch to IDLEMODE and turn the LED1 OFF. 
 
 That’s it!
 
@@ -317,3 +307,5 @@ That’s it!
 - 2022.02.22: Luiz Villa
 - 2022.03.13: Luiz Villa
 - 2023.01.17: Luiz Villa
+- 2023.07.12: Luiz Villa
+
