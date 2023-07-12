@@ -68,7 +68,7 @@ static float32_t meas_data; //temp storage meas value (ctrl task)
 
 7. Configure the hardware peripherals
 
-In `src/main.cpp`, in the `setup_hardware()` function, paste the code below. It sets the version of the board, initializes all the measurements channels in default mode and initializes the buck interleaved mode. The TWIST converter has a total of six measurements, which are here activated on the setup shown in table 1.
+In `src/main.cpp`, in the `setup_hardware()` function, paste the code below. It sets the version of the board, initializes all the measurements channels in default mode, initializes the buck interleaved mode and activates a trigger between the two. The TWIST converter has a total of six measurements, which are here activated on the setup shown in table 1.
 
 | ADC1 | ADC2 |
 |------|------|
@@ -81,6 +81,7 @@ In `src/main.cpp`, in the `setup_hardware()` function, paste the code below. It 
 void setup_hardware(){
     hwConfig.setBoardVersion(TWIST_v_1_1_2);
     hwConfig.initInterleavedBuckMode();
+    hwConfig.setHrtimAdcTrigInterleaved(0.06);
     dataAcquisition.enableTwistDefaultChannels();
     console_init();
 }
@@ -88,7 +89,7 @@ void setup_hardware(){
 
 8. Configure the software scheduling
 
-In `src/main.cpp`, in the function `setup_software()`, add this code to setup the right parameters to the board.
+In `src/main.cpp`, in the function `setup_software()`, add this code to setup the right parameters to the board. 
 ```c
 void setup_software()
 {
