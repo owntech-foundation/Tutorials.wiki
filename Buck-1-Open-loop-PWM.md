@@ -23,19 +23,11 @@ We will start from the Serial Plot tutorial.
 
 ## Create the project
 
-1. We will create the project by copying the Serial Plot tutorial in a new branch, that will be called buck_1. In the bottom menu, click on the New Terminal icon ![new_terminal_icon](uploads/87ca02988099c473e6b8aaccd7b9af8b/image.png). This will open a new terminal into which you can write the following commands to create a new git branch.
+1. We save our progress by committing our work. In the side menu, click on the Source Control button, Which will open a new menu ![source_control_button](uploads/c2be0f2d4dcd3a5d7171e8f2b75777ec/source_control_button.png). You can see that the only changes on your code are located at the main.cpp file. We are going to commit these changes as to keep track of our progress.
 
-```c
-git status
-git add --all
-git commit -m "work done on the serial plot"
-git branch buck_1
-git checkout buck_1
-```
+2. Click on the `+` button on the right side of the `main.cpp` file to "stage" the changes. You can add a comment to explain what these changes are useful for. It is good practice to describe your changes when you commit them in git. Click on the `+ Commit` button. Your work has now been committed. We can come back to it later if necessary.
 
-2. In the bottom menu, check that you are now in the `buck_1` branch.
-
-![buck_1_branch_view](uploads/ddf9b08774df7e6dfeda7e842986a0d0/image.png)
+![staged_changes_ownplot_tutorial](uploads/69ae9b5a0f6491fc0ff4cef789ac2477/staged_changes_ownplot_tutorial.png)
 
 ## Step-by-step implementation
 
