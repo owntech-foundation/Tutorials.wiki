@@ -25,26 +25,18 @@ We will start from the OwnPlot tutorial.
 
 ## Create the project
 
-1. We will create the project by copying the OwnPlot tutorial in a new branch, that will be called `buck_1`. 
+1. We save our progress by committing our work. 
 
 2. In the side menu, click on the Source Control button, Which will open a new menu ![source_control_button](uploads/c2be0f2d4dcd3a5d7171e8f2b75777ec/source_control_button.png). You can see that the only changes on your code are located at the main.cpp file. We are going to commit these changes as to keep track of our progress.
 
-3. Click on the `+` button on the right side of the `main.cpp` file to "stage" the changes. You can add a comment to explain what these changes are useful for. It is good practice to describe your changes when you commit them in git. Click on the `+ Commit` button. 
+3. Click on the `+` button on the right side of the `main.cpp` file to "stage" the changes. You can add a comment to explain what these changes are useful for. It is good practice to describe your changes when you commit them in git. Click on the `+ Commit` button. Your work has now been committed. We can come back to it later if necessary.
 
 ![staged_changes_ownplot_tutorial](uploads/69ae9b5a0f6491fc0ff4cef789ac2477/staged_changes_ownplot_tutorial.png)
-
-4. Click on the `ownplot` branch on the bottom left of the screen and create a new branch called "buck-1".
-
-![buck-1_new_branch](uploads/15a3b2df83043124904ad2dca5af4952/buck-1_new_branch.png)
-
-5. In the bottom menu, check that you are now in the `buck-1` branch.
-
-![buck-1_new_branch_bottom](uploads/16141056edee860bd1205ce92260a6af/buck-1_new_branch_bottom.png)
 
 
 ## Step-by-step implementation
 
-6. Define the variables
+3. Define the variables
 
 In `src/main.cpp`, in the section `USER VARIABLE DECLARATIONS`, add the variables below. The initial duty cycle is 0.5. The duty cycle steps are set to 0.05. A boolean indicates the state of the PWM (ON or OFF). A variable will also define the period of the control task.
 
@@ -57,7 +49,7 @@ static bool pwm_enable = false; //[bool] state of the PWM (ctrl task)
 static uint32_t control_task_period = 50; //[us] period of the control task
 ```
 
-7. Configure the hardware peripherals
+4. Configure the hardware peripherals
 
 In `src/main.cpp`, in the `setup_hardware()` function, paste the code below. It initializes the buck mode. The O2 converter has two legs which can be operated independently or interleaved. In this example, the legs will be interleaved, which means both will share the total current flowing through the power converter. Both legs are set to work on buck mode. This is done with the function `hwConfig.initInterleavedBuckMode()`.
 
@@ -69,7 +61,7 @@ void setup_hardware(){
 }
 ```
 
-8. Configure the software scheduling
+5. Configure the software scheduling
 
 In `src/main.cpp`, in the function `setup_software()`, paste the code below. It starts the control task, the communication task and the application task. Due to its time criticity, the control task has a precise period and not a priority as the others.
 
@@ -87,7 +79,7 @@ void setup_software()
 }
 ```
 
-9. Loop communication task
+6. Loop communication task
 
 In the communication task, in comparison to the OwnPlot tutorial, we change the commands to update the `duty cycle` instead of the `counter` variable. We also add a new mode, called `POWERMODE`.
 
@@ -150,7 +142,7 @@ void loop_communication_task()
 }
 ```
 
-10. Loop application task
+7. Loop application task
 
 The application task will print the value of `duty cycle`.
 
@@ -169,7 +161,7 @@ void loop_application_task()
 }
 ```
 
-11. Loop control task
+8. Loop control task
 
 The control task will turn on/off the power conversion and send the duty cycle to the TWIST power block.
 
@@ -196,7 +188,7 @@ void loop_control_task()
 }
 ```
 
-12. Connect hardware
+9. Connect hardware
 
 Now we will connect your TWIST board to the power supply and to the PC via the STLink.
 
