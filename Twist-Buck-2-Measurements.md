@@ -80,7 +80,7 @@ In `src/main.cpp`, in the `setup_hardware()` function, paste the code below. It 
 ```c
 void setup_hardware(){
     hwConfig.setBoardVersion(TWIST_v_1_1_2);
-    hwConfig.initInterleavedBuckMode();
+    hwConfig.initInterleavedBuckModeCenterAligned();
     hwConfig.setHrtimAdcTrigInterleaved(0.06);
     dataAcquisition.enableTwistDefaultChannels();
     console_init();
