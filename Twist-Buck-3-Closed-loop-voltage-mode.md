@@ -30,15 +30,23 @@ There is an important different between the previous image and the actual implem
 
 ## Create the project
 
-1. We will save our progress by committing in git.
- 
+1. We will create the project by copying the `buck-2` tutorial in a new branch, that will be called `buck_3`.
 2. In the side menu, click on the Source Control button, Which will open a new menu ![source_control_button](uploads/c2be0f2d4dcd3a5d7171e8f2b75777ec/source_control_button.png). You can see that the only changes on your code are located at the main.cpp file. We are going to commit these changes as to keep track of our progress.
-
 3. Click on the `+` button on the right side of the `main.cpp` file to "stage" the changes. You can add a comment to explain what these changes are useful for. It is good practice to describe your changes when you commit them in git. Click on the `+ Commit` button.
 
 ![staged_changes_buck_2_tutorial](uploads/13ee0aa178b6082a5f49cbd5ece5aa99/staged_changes_buck_2_tutorial.png)
 
 > Staged changes for the `buck-2` tutorial
+
+4. Click on the `buck-2` branch on the bottom left of the screen and create a new branch called "buck-3".
+
+![buck-3_new_branch](uploads/d90a39010429c464d5b56bb091c37d73/buck-3_new_branch.png)
+> Enter the name of your new branch `buck-3`
+
+5. In the bottom menu, check that you are now in the `buck-3` branch.
+
+![buck-3_new_branch_bottom](uploads/b7fdbe614a80b0f8e4290a675a36c9e1/buck-3_new_branch_bottom.png)
+> Check the bottom of your screen to verify in which branch you are
 
 ## Step-by-step implementation
 
