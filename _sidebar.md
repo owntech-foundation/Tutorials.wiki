@@ -28,8 +28,6 @@
 - [Buck 2 - Activating measurements](Buck-2-Measurements)
 - [Buck 3 - Closed-loop voltage mode control](Buck-3-Closed-loop-voltage-mode)
 
-
-
 ## [SPIN Board Tutorials](Getting-started-tutorials)
 #### [SPIN Board Getting Started](Getting-started-tutorials)
 - [Getting started SPIN 1 - Blinky](Getting-Started-SPIN-1-Blinky)
