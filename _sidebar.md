@@ -2,7 +2,7 @@
 - [OwnTech Base Concepts](OwnTech-Base-Concepts)
 - [OwnTech Hardware](OwnTech-Hardware-Description)
 
-# [Owntech boards tutorials]
+# Owntech boards tutorials
 ## [Twist Board Tutorials](Twist-tutorials)
 ####[Twist Getting started](Twist-getting-started)
 - [Getting started with Twist 1 - Blinky](Twist-tutorials-SPIN-1-Blinky)
@@ -40,10 +40,10 @@
 - [PWM 1 - Generation and feature control](PWM-1-generation)
 
 # Application cases tutorials
-#### [Photovoltaic tutorials](PV-tutorials)
+## [Photovoltaic tutorials](PV-tutorials)
 - [PV 1 - MPPT tracker](PV-1-MPPT)
 
-#### [DC motor tutorials](DC-motor-tutorials)
+## [DC motor tutorials](DC-motor-tutorials)
 - [DC motor 1 - Current control](DC-motor-1-current-control)
 - [DC motor 2 - Speed control](DC-motor-2-speed-control)
 
