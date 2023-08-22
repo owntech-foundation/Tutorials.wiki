@@ -27,17 +27,6 @@
 
 - [DC/AC 1 - Open-loop PWM control](AC-1-open-loop)
 - [DC/AC 1b - Open-loop PWM control](AC-1b-open-loop)
-## [O2 Board Tutorials](/owntech/tutorials/-/wikis/Getting-started-tutorials)
-
-* [Getting started 1 - Blinky](/owntech/tutorials/-/wikis/Getting-Started-1-Blinky)
-* [Getting started 2 - Serial Monitor](/owntech/tutorials/-/wikis/Getting-Started-2-Serial-Monitor)
-* [Getting started 3 - OwnPlot](/owntech/tutorials/-/wikis/Getting-Started-3-OwnPlot)
-
-#### [O2 on Buck converter mode](/owntech/tutorials/-/wikis/Buck-converter-tutorials)
-
-* [Buck 1 - Open-loop PWM control](/owntech/tutorials/-/wikis/Buck-1-Open-loop-PWM)
-* [Buck 2 - Activating measurements](/owntech/tutorials/-/wikis/Buck-2-Measurements)
-* [Buck 3 - Closed-loop voltage mode control](/owntech/tutorials/-/wikis/Buck-3-Closed-loop-voltage-mode)
 
 ## [SPIN Board Tutorials](Getting-started-tutorials)
 
@@ -51,7 +40,16 @@
 
 - [PWM 1 - Generation and feature control](PWM-1-generation)
 
+## [O2 Board Tutorials](/owntech/tutorials/-/wikis/Getting-started-tutorials)
 
+* [Getting started 1 - Blinky](/owntech/tutorials/-/wikis/Getting-Started-1-Blinky)
+* [Getting started 2 - Serial Monitor](/owntech/tutorials/-/wikis/Getting-Started-2-Serial-Monitor)
+* [Getting started 3 - OwnPlot](/owntech/tutorials/-/wikis/Getting-Started-3-OwnPlot)
+
+#### [O2 on Buck converter mode](/owntech/tutorials/-/wikis/Buck-converter-tutorials)
+* [Buck 1 - Open-loop PWM control](/owntech/tutorials/-/wikis/Buck-1-Open-loop-PWM)
+* [Buck 2 - Activating measurements](/owntech/tutorials/-/wikis/Buck-2-Measurements)
+* [Buck 3 - Closed-loop voltage mode control](/owntech/tutorials/-/wikis/Buck-3-Closed-loop-voltage-mode)
 
 # Project tutorials
 
