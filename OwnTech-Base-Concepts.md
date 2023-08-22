@@ -2,7 +2,7 @@
 
 [<span dir="">iframe</span>](http://jal.pythonanywhere.com/ ":include :type=iframe width=600 height=600")
 
-\[<span dir="">iframe\](</span><span dir="">http://jal.pythonanywhere.com/</span><span dir=""> ':include :type=iframe width=600 height=600')</span>
+\[<span dir="">map\](</span>https://map.owntech.org/<span dir=""> ':include :type=iframe width=600 height=600')</span>
 
 OwnTech is based on a stack divided into four parts as shown in the image below.
 
