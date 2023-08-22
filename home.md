@@ -2,30 +2,32 @@ Welcome to the Home page of OwnTech Tutorials Wiki!
 
 Our Tutorials are organized in three parts:
 
-- Getting started: Three tutorials to let you set up your computer (Blinky), monitor the converter via the Serial Monitor integrated into VSCode and learning how to use the SerialPlot open-source software.
-- Buck Converter: Three tutorials to help you setup an open-loop buck function, monitor data using the O2 converter and then use this data to close to loop and control the voltage output of the converter.
-- DC motor: Two tutorials to help you connect the power converter to a DC motor, set up an encoder to its shaft and interface it with the O2 converter and then use this information to drive the speed of the DC motor.
-- Solar MPPT: Two tutorials to help you connect the power converter to a PV panel, set up an MPPT algorithm and power a load.
-- Battery Charging: Two tutorials to help you connect the power converter to a lead acid battery, set up a charge algorithm and power a load.
+* Owntech Boards tutorials:
+  * Twist board : learn how to set up your power converter
+  * Spin board : learn how to send signals with your power controller
+  * O2 board : the tutorials of our previous power converter
 
-All pages are accessible on the menu on the right-hand side of this window.
+
+- Application cases tutorials:
+  * Photovoltaic tutorials :  learn how to connect the power converter to a PV panel, set up an MPPT algorithm and power a load.
+  * DC motor tutorials
+  * Battery Charging: Two tutorials to help you connect the power converter to a lead acid battery, set up a charge algorithm and power a load.
 
 ## Prerequisites
 
-* For getting started 
-  * A computer running Linux or Windows OS 
-  * An OwnTech O2 power board 
-  * A STLinkV3 programmer 
+* For getting started
+  * A computer running Linux or Windows OS
+  * An OwnTech Twist power board
+  * A STLinkV3 programmer
   * Some coding knowledge (Arduino level) to get up to speed quickly
-* For the buck converter tutorials 
+* For the buck converter tutorials
   * A 40V 1A voltage source
   * A 100W load
-* For the motor control tutorials 
+* For the motor control tutorials
   * A 24V DC motor equipped with an encoder
-* For the AC control tutorials 
+* For the AC control tutorials
   * A 40V 1A voltage source
   * A 100W load
-
 
 <!---
 * For the Battery tutorials 
@@ -50,12 +52,11 @@ All pages are accessible on the menu on the right-hand side of this window.
     * A computer running a python code for monitoring
 --->
 
-
 ## Safety Notice
 
-During these tutorials, the O2 converters will be used under low voltage conditions that should not exceed 48VDC. When experimenting, remember of the Moto "Safety First".
+During these tutorials, the Twist converters will be used under low voltage conditions that should not exceed 48VDC. When experimenting, remember of the Moto "Safety First".
 
-OwnTech team is providing this documentation as is without warranty or insurance of any kind. Manipulate at your own risks and be careful. Please also remember that we can't be held responsible for any injuries or damage because of unintended use of the O2 device.
+OwnTech team is providing this documentation without warranty or insurance of any kind. Manipulate at your own risks and be careful. Please also remember that we can't be held responsible for any injuries or damage because of unintended use of the Twist device.
 
 \
 \
