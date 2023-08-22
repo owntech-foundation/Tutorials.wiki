@@ -1,6 +1,6 @@
 # The OwnTech Stack
 
-<span dir="">`<iframe src="`</span><span dir="">`http://jal.pythonanywhere.com/`</span><span dir="">`" width=600 height=600>`</span>
+[iframe](<iframe src="http://jal.pythonanywhere.com/" width=600 height=600>)
 
 OwnTech is based on a stack divided into four parts as shown in the image below.
 
