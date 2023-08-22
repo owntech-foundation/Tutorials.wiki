@@ -1,6 +1,6 @@
 Welcome to the Home page of OwnTech Tutorials Wiki!
 
-Our Tutorials are organized in three parts:
+Our tutorials are divided between tutorials for getting to grips with our different boards and application case studies to get you started on your projects:
 
 * Owntech Boards tutorials:
   * Twist board : learn how to set up your power converter
@@ -9,7 +9,7 @@ Our Tutorials are organized in three parts:
 
 
 - Application cases tutorials:
-  * Photovoltaic tutorials :  learn how to connect the power converter to a PV panel, set up an MPPT algorithm and power a load.
+  * Photovoltaic tutorials : learn how to connect the power converter to a PV panel, set up an MPPT algorithm and power a load.
   * DC motor tutorials
   * Battery Charging: Two tutorials to help you connect the power converter to a lead acid battery, set up a charge algorithm and power a load.
 
