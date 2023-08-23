@@ -1,9 +1,5 @@
 # The OwnTech Stack
 
-[<span dir="">iframe</span>](http://jal.pythonanywhere.com/ ":include :type=iframe width=600 height=600")
-
-[<span dir="">map</span>](https://map.owntech.org/ ' :include :type=iframe width=600 height=600')
-
 OwnTech is based on a stack divided into four parts as shown in the image below.
 
 ![The four blocks](uploads/c39d1d62fa76b11f94642d5f403d924d/image.png)
