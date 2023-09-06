@@ -4,7 +4,7 @@ Would you like to install a small wind turbine? Prototype your soft mobility sol
 Owntech is here to help.
 
 We offer you an ecosystem made up of 4 tools for entering the world of power electronics.
-![4tools](uploads/951130321301d05575a1fb09eab901f2/4tools.png)
+![4tools](uploads/4c9cfd74a12b1e10416924886a28ea07/4tools.png)
 
 # How to start ?
 Read the basic concepts to better understand how our working environment works, then go on to the step-by-step tutorials. 
