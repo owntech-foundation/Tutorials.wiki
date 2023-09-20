@@ -18,6 +18,7 @@ A power converter consists of a hardware and software structure. From a hardware
 
 ![twist_with_spin.svgz](uploads/b9a4c1bb7832e0f8de9a62ca422e9a04/twist_with_spin.svgz.png)
 
+What's new with Owntech converter ? You can understand and code the converter for any of your electrical project!
+
 # How to start ?
 Read the basic concepts to better understand how our working environment works, then go on to the step-by-step tutorials. 
-To use Owntech projects, you need an IDE. We advise you to use VSCode, where you can easily configure the environment.
