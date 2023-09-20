@@ -10,15 +10,15 @@
 
 #### [Twist Getting started](Twist-getting-started)
 
-- [Getting started with Twist 1 - Setting up your environment](Twist-tutorial-Setting-up-your-environment)
-- [Getting started with Twist 2 - Serial Monitor](Twist-tutorials-SPIN-2-Serial-Monitor)
-- [Getting started with Twist 3 - OwnPlot](Twist-tutorials-SPIN-3-OwnPlot)
+- [Setting up your environment](Twist-tutorial-Setting-up-your-environment)
+- [Serial Monitor](Twist-tutorials-SPIN-2-Serial-Monitor)
+- [OwnPlot - Visualize your data](Twist-tutorials-SPIN-3-OwnPlot)
 
 #### [Twist on Buck Converter Mode](Twist-buck-mode)
 
-- [Twist on Buck Mode 1 - Open-loop PWM control](Twist-Buck-1-Open-loop-PWM)
-- [Twist on Buck Mode 2 - Activating measurements](Twist-Buck-2-Measurements)
-- [Twist on Buck Mode 3 - Closed-loop voltage mode control](Twist-Buck-3-Closed-loop-voltage-mode)
+- [Open-loop PWM control](Twist-Buck-1-Open-loop-PWM)
+- [Activating measurements](Twist-Buck-2-Measurements)
+- [Closed-loop voltage mode control](Twist-Buck-3-Closed-loop-voltage-mode)
 
 #### [Twist on Inverter Mode](Twist-inverter-mode)
 
