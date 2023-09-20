@@ -11,11 +11,11 @@ The goal of this tutorial is to turn ON and OFF the LED of the SPIN embedded ont
 ## Required software
 
 * Git
-* Visual Studio Code with PlatformIO [(see Blinky tutorial)](/owntech/tutorials/-/wikis/Twist-tutorials-SPIN-1-Blinky)
+* Visual Studio Code with PlatformIO [(see environment tutorial)](Twist-tutorial-Setting-up-your-environment)
 
 ## Create the project
 
-1. We will create the project by copying the Blinky tutorial in a new branch, that will be called `serial_monitor`. 
+1. We will create the project by copying the previous tutorial in a new branch, that will be called `serial_monitor`. 
 2. In the bottom menu, left click on the empty_canvas ![empty_canvas_press](uploads/2fe86759530c035b56bf96b51da0d8f3/empty_canvas_press.png). 
 3. This will open a menu which will prompt you to create a new branch. Click on `+ Create new branch...`. 
 ![select_branch_to_checkout_menu](uploads/4c09672a7bcfa88003092af66e191a2c/select_branch_to_checkout_menu.png)
