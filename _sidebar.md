@@ -33,24 +33,24 @@
 
 #### [SPIN Board Getting Started](Getting-started-tutorials)
 
-- [Getting started SPIN 1 - Blinky](Getting-Started-SPIN-1-Blinky)
-- [Getting started SPIN 2 - Serial Monitor](Getting-Started-SPIN-2-Serial-Monitor)
-- [Getting started SPIN 3 - SerialPlot](Getting-Started-SPIN-3-SerialPlot)
+- [Blinky](Getting-Started-SPIN-1-Blinky)
+- [Serial Monitor](Getting-Started-SPIN-2-Serial-Monitor)
+- [SerialPlot](Getting-Started-SPIN-3-SerialPlot)
 
 #### [SPIN Board PWM generation](pwm-generation-tutorials)
 
-- [PWM 1 - Generation and feature control](PWM-1-generation)
+- [Generation and feature control](PWM-1-generation)
 
-## [O2 Board Tutorials](Getting-started-tutorials)
+## [O2 Board Tutorials - Getting started](Getting-started-tutorials)
 
-- [Getting started 1 - Blinky](Getting-Started-1-Blinky)
-- [Getting started 2 - Serial Monitor](Getting-Started-2-Serial-Monitor)
-- [Getting started 3 - OwnPlot](Getting-Started-3-OwnPlot)
+- [Blinky](Getting-Started-1-Blinky)
+- [Serial Monitor](Getting-Started-2-Serial-Monitor)
+- [OwnPlot](Getting-Started-3-OwnPlot)
 
 #### [O2 on Buck converter mode](Buck-converter-tutorials)
-- [Buck 1 - Open-loop PWM control](Buck-1-Open-loop-PWM)
-- [Buck 2 - Activating measurements](Buck-2-Measurements)
-- [Buck 3 - Closed-loop voltage mode control](Buck-3-Closed-loop-voltage-mode)
+- [Open-loop PWM control](Buck-1-Open-loop-PWM)
+- [Activating measurements](Buck-2-Measurements)
+- [Closed-loop voltage mode control](Buck-3-Closed-loop-voltage-mode)
 
 # Project tutorials
 
