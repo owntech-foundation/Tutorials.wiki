@@ -14,6 +14,7 @@ The goal of this tutorial is to turn ON and OFF the LED of the SPIN embedded ont
     * Visual Studio Code with PlatformIO [Check our previous tutorial](Twist-tutorial-Setting-up-your-environment)
 
 
+
 # Create the project
 
 1. We will create the project by copying the previous tutorial in a new branch, that will be called `serial_monitor`. 
