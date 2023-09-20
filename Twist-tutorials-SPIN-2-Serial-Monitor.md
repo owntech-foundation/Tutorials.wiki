@@ -11,7 +11,7 @@ The goal of this tutorial is to turn ON and OFF the LED of the SPIN embedded ont
 
 # Required software
     * Git
-    * Visual Studio Code with PlatformIO [(see environment tutorial)](Twist-tutorial-Setting-up-your-environment)
+    * Visual Studio Code with PlatformIO [Check our previous tutorial](Twist-tutorial-Setting-up-your-environment)
 
 
 # Create the project
