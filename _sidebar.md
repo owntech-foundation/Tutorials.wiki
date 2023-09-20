@@ -10,7 +10,7 @@
 
 #### [Twist Getting started](Twist-getting-started)
 
-- [Getting started with Twist 1 - Blinky](Twist-tutorials-SPIN-1-Blinky)
+- [Getting started with Twist 1 - Setup environment](Twist-tutorials-SPIN-1-Blinky)
 - [Getting started with Twist 2 - Serial Monitor](Twist-tutorials-SPIN-2-Serial-Monitor)
 - [Getting started with Twist 3 - OwnPlot](Twist-tutorials-SPIN-3-OwnPlot)
 
