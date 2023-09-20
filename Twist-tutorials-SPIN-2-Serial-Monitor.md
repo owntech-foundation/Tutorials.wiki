@@ -1,4 +1,4 @@
-## Objective
+## Objective ##
 
 The goal of this tutorial is to turn ON and OFF the LED of the SPIN embedded onto the TWIST board via the serial port using the keyboard of your computer. We will start from the environment tutorial.
 
