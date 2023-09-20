@@ -1,6 +1,6 @@
 # Objective
 
-The goal of this tutorial is to turn ON and OFF the LED of the SPIN embedded onto the TWIST board via the serial port using the keyboard of your computer. We will start from the environment tutorial.
+The goal of this tutorial is to turn ON and OFF the LED of the SPIN embedded onto the TWIST board via the serial port and to understand the architecture code architecture. We will start from the environment tutorial.
 
 
 ## Required hardware
@@ -15,8 +15,6 @@ The goal of this tutorial is to turn ON and OFF the LED of the SPIN embedded ont
 
 
 
-# Create the project
-
 1. We will create the project by copying the previous tutorial in a new branch, that will be called `serial_monitor`. 
 2. In the bottom menu, left click on the empty_canvas ![empty_canvas_press](uploads/2fe86759530c035b56bf96b51da0d8f3/empty_canvas_press.png). 
 3. This will open a menu which will prompt you to create a new branch. Click on `+ Create new branch...`. 
@@ -26,9 +24,6 @@ The goal of this tutorial is to turn ON and OFF the LED of the SPIN embedded ont
 5. You will automatically change branches and see that now you are on branch `serial-monitor`
 ![serial-monitor-branch-bottom](uploads/a08d1b40e68402eeab34f5d836fab6a5/serial-monitor-branch-bottom.png)    
 6. You are now ready to continue with this tutorial
-
-
-# Step-by-step implementation
 
 7. Define the variables
 
@@ -124,7 +119,7 @@ void loop_application_task()
 
 In `src/main.cpp`, in the `loop_control_task()` function, do not modify anything. This control task will remain empty for this tutorial.
 
-13. Connect hardware (see Blinky tutorial)
+13. Connect hardware (see environment tutorial)
 
 * Connect the USB power supply cable. The LED2 of the SPIN should be ON.
 * Connect the micro-JTAG connector of the SPIN to the PC through to the STLinkV3.
