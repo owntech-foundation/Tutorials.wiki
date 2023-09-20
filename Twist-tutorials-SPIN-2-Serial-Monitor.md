@@ -1,20 +1,20 @@
-# Objective
+## Objective
 
 The goal of this tutorial is to turn ON and OFF the LED of the SPIN embedded onto the TWIST board via the serial port using the keyboard of your computer. We will start from the environment tutorial.
 
 
-# Required hardware
+## Required hardware
     * TWIST `v_1_1_2` or later
     * STLinkV3
     * PC 64-bits (windows or linux)
 
 
-# Required software
+## Required software
     * Git
     * Visual Studio Code with PlatformIO [Check our previous tutorial](Twist-tutorial-Setting-up-your-environment)
 
 
-# Create the project
+## Create the project
 
 1. We will create the project by copying the previous tutorial in a new branch, that will be called `serial_monitor`. 
 2. In the bottom menu, left click on the empty_canvas ![empty_canvas_press](uploads/2fe86759530c035b56bf96b51da0d8f3/empty_canvas_press.png). 
