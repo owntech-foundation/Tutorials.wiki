@@ -16,7 +16,7 @@ A power converter consists of a hardware and software structure. From a hardware
 - Feeder block: captures part of the energy and adapts it to power the entire system;
 - Digital block: contains the peripherals required for real-time power flow control, communication and a software stack.
 
-![TWIST_1.2_pinout_bg_desc](uploads/1f4f422924756b11ae44ca4e86adc3ec/TWIST_1.2_pinout_bg_desc.png)
+![twist_with_spin.svgz](uploads/b9a4c1bb7832e0f8de9a62ca422e9a04/twist_with_spin.svgz.png)
 
 # How to start ?
 Read the basic concepts to better understand how our working environment works, then go on to the step-by-step tutorials. 
