@@ -21,8 +21,10 @@ A power converter consists of a hardware and software structure. From a hardware
 What's new with Owntech converter ? You can understand and code the converter for any of your electrical project!
 
 # How to start ?
+Follow the boards tutorials, to understand step by step, the boards and the code architecture. Then you can go on the project tutorials, to help you with your use cases,
 
-Read the basic concepts to better understand how our working environment works, then go on to the step-by-step tutorials. 
+Enjoy the power road!
 
 
-[svg]( http://jal.pythonanywhere.com/ ':include :type=iframe width=600 height=600')
+
+
