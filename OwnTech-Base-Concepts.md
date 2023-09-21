@@ -4,7 +4,7 @@ Would you like to install a small wind turbine? Prototype your soft mobility sol
 Owntech is here to help.
 
 We offer you an ecosystem made up of 4 tools for entering the world of power electronics.
-![4tools](uploads/0d12d3b5c7266d3f36a5a2ce1f021f19/4tools.png : 'width=600 height=600')
+![4tools](uploads/0d12d3b5c7266d3f36a5a2ce1f021f19/4tools.png 'width=600 height=600')
 
 # What is an electrical converter ?
 
