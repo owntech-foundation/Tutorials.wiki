@@ -15,15 +15,3 @@ You can follow the tutorial <twist getting started> to follow the installation s
 Working with matlab/simulink
 <<how do we do it?>>
 
-
-- If you are willing to contribute to the Owntech project, you can follow this Git procedure:
-    - Clone the project
-    ## git clone 
-    - Create A New Branch
-    - Develop, Stage, and Commit
-    - Push the Changes
-    - Create a Pull Request
-
-
-
-
