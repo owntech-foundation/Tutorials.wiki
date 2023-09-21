@@ -1,7 +1,7 @@
 We have made a tool for you to visualize which parameter you will need to implement.
 You don't understand yet what a PWM or a dutycycle mean ? Go first on our electricity basis course (link).
 
-[svg]( http://jal.pythonanywhere.com/ ':include :type=iframe width=600 height=600')
+[svg](http://jal.pythonanywhere.com/ ':include :type=iframe width=600 height=600')
 
 
 
