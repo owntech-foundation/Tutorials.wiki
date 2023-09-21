@@ -53,6 +53,7 @@
 - [Closed-loop voltage mode control](Buck-3-Closed-loop-voltage-mode)
 
 # Project tutorials
+- [Test your needs](svg-tool)
 
 ## [Photovoltaic tutorials](PV-tutorials)
 
