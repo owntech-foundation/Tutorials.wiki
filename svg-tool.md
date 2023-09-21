@@ -2,6 +2,10 @@ We have made a tool for you to visualize which parameter you will need to implem
 You don't understand yet what a PWM or a dutycycle mean ? Go first on our electricity basis course (link).
 
 [svg]( http://jal.pythonanywhere.com/ ':include :type=iframe width=600 height=600')
+
+
+
+
 The following parameters will be used to set up your electrical converter. If you don't have any oscilloscope at home, you can test your parameters here and visualize how it goes.
 
 pwmSetFrequency(200000);
