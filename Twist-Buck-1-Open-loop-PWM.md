@@ -51,7 +51,7 @@ static uint32_t control_task_period = 50; //[us] period of the control task
 
 4. Configure the hardware peripherals
 
-In `src/main.cpp`, in the `setup_hardware()` function, paste the code below. It initializes the buck mode. The O2 converter has two legs which can be operated independently or interleaved. In this example, the legs will be interleaved, which means both will share the total current flowing through the power converter. Both legs are set to work on buck mode. This is done with the function `hwConfig.initInterleavedBuckMode()`.
+In `src/main.cpp`, in the `setup_hardware()` function, paste the code below. It initializes the buck mode. The Twist converter has two legs which can be operated independently or interleaved. In this example, the legs will be interleaved, which means both will share the total current flowing through the power converter. Both legs are set to work on buck mode. This is done with the function `hwConfig.initInterleavedBuckMode()`.
 
 ```c
 void setup_hardware(){
