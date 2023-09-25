@@ -36,7 +36,10 @@ Understand the code architecture
 --------------------
 Let's have a bit of explaination before going further.
 The digital stack is divided into several block, due to their different needed time of execution.
+
+
 ![digital-bloc](uploads/c2fbbcc69348b1ac09ff862bd77761e7/digital-bloc.png)
+
 
 You will then find a communication, an application and a control loop in your 'main.cpp' file.
 What are they used for ?
@@ -45,6 +48,7 @@ What are they used for ?
 - Application loop: Deploys the application to which you wish to associate your module. In practice, this translates into a state machine. This layer operates on the scale of a hundred microseconds;
 - Control loop: Follows up commands and retrieves analog data from the converter. This layer operates to the nearest ten microseconds.
 
+For this section, we won't use the control loop, as we won't use the power features yet.
 
 Modify the code 
 ---------------
