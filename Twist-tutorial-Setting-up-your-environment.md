@@ -1,8 +1,10 @@
-# Objective
+Objective
+=========
 
 The goal of this tutorial is to setup your environment, learn how to compile a code and load it into the Twist converter.
 
-## Required hardware
+Required hardware
+------------------
 Twist `v_1_1_2` or later
 STLinkV3
 PC 64-bits (windows or linux)
