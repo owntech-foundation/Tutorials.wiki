@@ -62,13 +62,12 @@ Now we will connect your TWIST board to the PC.
 
 10. In the bottom menu, click on the Build icon ![build_icon](uploads/8c9d5f546a08d18e6adbd74b14201e85/image.png). This will launch the compilation of the code. If this is the first time that you compile, Visual Studio Code will download several extensions that are required to write the code onto OwnTech’s microprocessor. When the compilation is completed, you should see \[SUCCESS\] in the terminal.
 
-11. In the bottom menu, click on the Upload icon ![flash_icon](uploads/70f715c948a6c97571532026e5e4be5d/image.png). This will flash the compiled code on the microcontroller of the O2. When the process is completed, you should see \[SUCCESS\] in the terminal.
+11. In the bottom menu, click on the Upload icon ![flash_icon](uploads/70f715c948a6c97571532026e5e4be5d/image.png). This will flash the compiled code on the microcontroller. When the process is completed, you should see \[SUCCESS\] in the terminal.
 
 :warning: For Linux users, you may have the LIBUSB_ERROR_ACCESS error when uploading to the board, check your udev permissions: <https://community.platformio.org/t/stm32-vs-code-mbed-upload-issue-error-libusb-open-failed-with-libusb-error-access-error-open-failed/10650>
 
 12. The LED1 of the SPIN should blink as in the image below. You can change the blinking frequency by modifying the input of the `scheduling.suspendCurrentTaskMs(100)` function in the file src/main.cpp.
 
-![blink_led_twist_board](uploads/98ad9e2a3e6f4d11a52f6ab65511ef81/blink_led_twist_board.mp4)
 
 13. In the bottom toolbar, click on the Serial Monitor icon ![serial_icon](uploads/69891c89ab7339ebfe09d1d94cfca49e/image.png). The SPIN is printing “Hello world!” in the terminal.
 
@@ -90,3 +89,4 @@ That’s it!
 - 2022.01.16: Mathilde Longuet and Luiz Villa
 - 2023.07.10: Luiz Villa
 - 2023.09.02: Mathilde Longuet
+- 2023.09.25: Mathilde Longuet
