@@ -37,7 +37,7 @@ Launch OwnPlot. Here is how it looks like when open.
 Create the project
 -----------------
 
-1. In the side menu, click on the Source Control button, Which will open a new menu.
+1. Let's go back to VSCode for a while. In the side menu, click on the Source Control button, Which will open a new menu.
 
 ![source_control_button](uploads/c2be0f2d4dcd3a5d7171e8f2b75777ec/source_control_button.png)
 You can see that the only changes on your code are located at the main.cpp file. We are going to commit these changes as to keep track of our progress.
