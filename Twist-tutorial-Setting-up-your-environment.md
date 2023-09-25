@@ -3,17 +3,15 @@
 The goal of this tutorial is to setup your environment, learn how to compile a code and load it into the Twist converter.
 
 ## Required hardware
-
 * Twist `v_1_1_2` or later
 * STLinkV3
 * PC 64-bits (windows or linux)
 
 ## Required software
-
 * Git :warning: Make sure that you have Git installed on your machine.
 You can follow one of these links to install it. [GitInstallation](https://git-scm.com/book/en/v2/Getting-Started-Installing-Git). If you are on Windows, go directly to this one. [GitForWindows](https://gitforwindows.org/)
 
-## Setup the work environment
+- Setup the work environment
 
 To use OwnTech's system, we will use:
 
