@@ -1,13 +1,16 @@
-# Objective 
+Objective
+--------
 
 The goal of this tutorial is to monitor a dummy variable via the serial port, using OwnPlot. We will start from the Serial Monitor Tutorial.
 
-## Required hardware
+Required hardware
+-----------------
 * TWIST `v_1_1_2`
 * STLinkV3 
 * PC 64-bits (windows or linux)
 
-## Required software
+Required software
+----------------
 * Git
 * Visual Studio Code with PlatformIO (see Blinky tutorial)
 * Source control extension 
@@ -30,7 +33,8 @@ Launch OwnPlot. Here is how it looks like when open.
 
 ![ownplot_window](uploads/4741738b20790c5d502c3cf27c3dc4fd/ownplot_window.png)
 
-## Create the project
+Create the project
+-----------------
 
 1. In the side menu, click on the Source Control button, Which will open a new menu ![source_control_button](uploads/c2be0f2d4dcd3a5d7171e8f2b75777ec/source_control_button.png). You can see that the only changes on your code are located at the main.cpp file. We are going to commit these changes as to keep track of our progress.
 
@@ -38,7 +42,8 @@ Launch OwnPlot. Here is how it looks like when open.
 
 ![staged_changes_serial_monitor_tutorial](uploads/64305b2117365cb11a511cd12ed0a0ea/staged_changes_serial_monitor_tutorial.png)  
 
-## Step-by-step implementation
+Step-by-step implementation
+----------------
 
 3. Define the variables
 
@@ -140,7 +145,8 @@ In `src/main.cpp`, in the `loop_control_task()` function, do not modify anything
 
 11. In the bottom toolbar, click on the Serial Monitor icon ![serial_icon](uploads/69891c89ab7339ebfe09d1d94cfca49e/image.png). Select it and press the `h` key. Press the `s` key: you should see the current value of `counter` on the Serial Monitor.
 
-### Expected outputs
+Expected outputs
+-----------
 
 * Press the `i` key to switch to IDLEMODE: stop printing `counter` and turns the LED1 OFF.
 * Press the `s` key to switch to SERIALMODE: prints `counter` and turns the LED1 ON.
@@ -149,7 +155,8 @@ In `src/main.cpp`, in the `loop_control_task()` function, do not modify anything
 
 ![serialmonitor_up_down_counter_mode](uploads/6311706770ba6c86cfd0ae603498e5c1/serialmonitor_up_down_counter_mode.png)
 
-### OwnPlot Visualization
+OwnPlot Visualization
+------------------------
 
 We will now visualize the value of `counter` using OwnPlot, instead of the Serial Monitor. 
 
@@ -193,3 +200,4 @@ That’s it!
 - 2022.06.23: Loïc Quéval, Romain Delpoux
 - 2022.01.16: Luiz Villa
 - 2022.07.10: Luiz Villa
+- 2023.09.25: Mathilde Longuet
