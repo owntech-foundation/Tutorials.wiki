@@ -37,6 +37,7 @@ Understand the code architecture
 Let's have a bit of explaination before going further.
 The digital stack is divided into several block, due to their different needed time of execution.
 ![digital-bloc](uploads/c2fbbcc69348b1ac09ff862bd77761e7/digital-bloc.png)
+
 You will then find a communication, an application and a control loop in your 'main.cpp' file.
 What are they used for ?
 
