@@ -4,6 +4,7 @@ The goal of this tutorial is to turn ON and OFF the LED of the SPIN embedded ont
 
 
 ## Required hardware
+
     * TWIST `v_1_1_2` or later
     * STLinkV3
     * PC 64-bits (windows or linux)
