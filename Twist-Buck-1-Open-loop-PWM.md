@@ -27,7 +27,7 @@ We will start from the OwnPlot tutorial.
 
 1. We save our progress by committing our work. 
 
-2. In the side menu, click on the Source Control button, Which will open a new menu.
+2. In the side menu, click on the Source Control button, which will open a new menu.
 ![source_control_button](uploads/c2be0f2d4dcd3a5d7171e8f2b75777ec/source_control_button.png)
 
 You can see that the only changes on your code are located at the main.cpp file. We are going to commit these changes as to keep track of our progress.
