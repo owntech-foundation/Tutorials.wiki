@@ -1,20 +1,24 @@
-# Objective
+Objective
+-----------
 
 The goal of this tutorial is to turn ON and OFF the LED of the SPIN embedded onto the TWIST board via the serial port and to understand the architecture code architecture. We will start from the environment tutorial.
 
 
-## Required hardware
+Required hardware
+------------------
 
     * TWIST `v_1_1_2` or later
     * STLinkV3
     * PC 64-bits (windows or linux)
 
 
-## Required software
+Required software
+-----------------
     * Git
     * Visual Studio Code with PlatformIO [Check our previous tutorial](Twist-tutorial-Setting-up-your-environment)
 
-
+Setup the work environment
+-------------
 
 1. We will create the project by copying the previous tutorial in a new branch, that will be called `serial_monitor`. 
 2. In the bottom menu, left click on the empty_canvas ![empty_canvas_press](uploads/2fe86759530c035b56bf96b51da0d8f3/empty_canvas_press.png). 
@@ -25,6 +29,24 @@ The goal of this tutorial is to turn ON and OFF the LED of the SPIN embedded ont
 5. You will automatically change branches and see that now you are on branch `serial-monitor`
 ![serial-monitor-branch-bottom](uploads/a08d1b40e68402eeab34f5d836fab6a5/serial-monitor-branch-bottom.png)    
 6. You are now ready to continue with this tutorial
+
+
+
+Understand the code architecture
+--------------------
+Let's have a bit of explaination before going further.
+The digital stack is divided into several block, due to their different needed time of execution.
+![digital-bloc](uploads/c2fbbcc69348b1ac09ff862bd77761e7/digital-bloc.png)
+You will then find a communication, an application and a control loop in your 'main.cpp' file.
+What are they used for ?
+
+- Communication loop: handles data exchanges with the outside world, be it you, the user, or other power modules. It operates on a millisecond scale;
+- Application loop: Deploys the application to which you wish to associate your module. In practice, this translates into a state machine. This layer operates on the scale of a hundred microseconds;
+- Control loop: Follows up commands and retrieves analog data from the converter. This layer operates to the nearest ten microseconds.
+
+
+Modify the code 
+---------------
 
 7. Define the variables
 
@@ -131,7 +153,8 @@ In `src/main.cpp`, in the `loop_control_task()` function, do not modify anything
 14. Build and Upload (![build_icon](uploads/8c9d5f546a08d18e6adbd74b14201e85/image.png)+ ![flash_icon](uploads/70f715c948a6c97571532026e5e4be5d/image.png)).
 15. In the bottom toolbar, click on the Serial Monitor icon ![serial_icon](uploads/69891c89ab7339ebfe09d1d94cfca49e/image.png). Select it and press the `h` key.
 
-## Expected outputs
+Expected outputs
+---------------
 
 * Press the `h` key to display the help menu.
 * Press the `s` key to switch to SERIALMODE and turn the LED1 ON.
