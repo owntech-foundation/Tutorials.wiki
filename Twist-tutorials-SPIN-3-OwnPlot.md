@@ -36,7 +36,9 @@ Launch OwnPlot. Here is how it looks like when open.
 Create the project
 -----------------
 
-1. In the side menu, click on the Source Control button, Which will open a new menu ![source_control_button](uploads/c2be0f2d4dcd3a5d7171e8f2b75777ec/source_control_button.png). You can see that the only changes on your code are located at the main.cpp file. We are going to commit these changes as to keep track of our progress.
+1. In the side menu, click on the Source Control button, Which will open a new menu.
+![source_control_button](uploads/c2be0f2d4dcd3a5d7171e8f2b75777ec/source_control_button.png)
+You can see that the only changes on your code are located at the main.cpp file. We are going to commit these changes as to keep track of our progress.
 
 2. Click on the `+` button on the right side of the `main.cpp` file to "stage" the changes. You can add a comment to explain what these changes are useful for. It is good practice to describe your changes when you commit them in git. Click on the `+ Commit` button. Your work has been committed, we can come back to it later if necessary.
 
@@ -47,7 +49,7 @@ Step-by-step implementation
 
 3. Define the variables
 
-We will define a dummy variable that will be updated via the Serial.
+We will define a dummy variable that will be updated.
 
 In `src/main.cpp`, in the section `USER VARIABLE DECLARATIONS`, define the dummy variable `counter`. 
 
@@ -143,7 +145,9 @@ In `src/main.cpp`, in the `loop_control_task()` function, do not modify anything
 
 10. Build and Upload (![build_icon](uploads/8c9d5f546a08d18e6adbd74b14201e85/image.png)+ ![flash_icon](uploads/70f715c948a6c97571532026e5e4be5d/image.png)).
 
-11. In the bottom toolbar, click on the Serial Monitor icon ![serial_icon](uploads/69891c89ab7339ebfe09d1d94cfca49e/image.png). Select it and press the `h` key. Press the `s` key: you should see the current value of `counter` on the Serial Monitor.
+11. In the bottom toolbar, click on the Serial Monitor icon.
+![serial_icon](uploads/69891c89ab7339ebfe09d1d94cfca49e/image.png)
+Select it and press the `h` key. Press the `s` key: you should see the current value of `counter` on the Serial Monitor.
 
 Expected outputs
 -----------
