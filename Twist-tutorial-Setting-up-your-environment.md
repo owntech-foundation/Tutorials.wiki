@@ -1,5 +1,5 @@
 Objective
-=========
+---------
 
 The goal of this tutorial is to setup your environment, learn how to compile a code and load it into the Twist converter.
 
@@ -9,12 +9,14 @@ Required hardware
 - STLinkV3
 - PC 64-bits (windows or linux)
 
-# Required software
+Required software
+----------------
 
 * Git :warning: Make sure that you have Git installed on your machine.
 You can follow one of these links to install it. [GitInstallation](https://git-scm.com/book/en/v2/Getting-Started-Installing-Git). If you are on Windows, go directly to this one. [GitForWindows](https://gitforwindows.org/)
 
-### Setup the work environment
+Setup the work environment
+---------------
 
 To use OwnTech's system, we will use:
 
@@ -49,7 +51,8 @@ If you are on linux and PlatformIO do not find the python path, you can launch t
 ![Blinky step 5 - File tree and empty_canvas branch](uploads/5e19869f0c10679c246455d55f785739/image.png)
 
 
-## Setup the hardware
+Setup the hardware
+-------------
 
 Now we will connect your TWIST board to the PC.
 
@@ -59,7 +62,8 @@ Now we will connect your TWIST board to the PC.
 
 ![connection_twist_board](uploads/4ee3e1c3b03b83e403f1693ae22ae63e/connection_twist_board.jpg)
 
-## Build and Upload
+Build and Upload
+------------
 
 10. In the bottom menu, click on the Build icon ![build_icon](uploads/8c9d5f546a08d18e6adbd74b14201e85/image.png). This will launch the compilation of the code. If this is the first time that you compile, Visual Studio Code will download several extensions that are required to write the code onto OwnTech’s microprocessor. When the compilation is completed, you should see \[SUCCESS\] in the terminal.
 
@@ -74,7 +78,8 @@ Now we will connect your TWIST board to the PC.
 
 That’s it!
 
-## To go a little further
+To go a little further
+---------------------
 
 * :hot_pepper: How would you change the pattern of the blink?
 
