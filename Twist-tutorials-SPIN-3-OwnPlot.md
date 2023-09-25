@@ -1,7 +1,7 @@
 Objective
 --------
 
-The goal of this tutorial is to monitor a variable from your power device, using OwnPlot. We will start from the previous tutorial.
+The goal of this tutorial is to learn to use Ownplot, our graphical interphace. This will allow you to monitor variables from your power device. We will start from the previous tutorial.
 
 Required hardware
 -----------------
