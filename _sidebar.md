@@ -11,7 +11,7 @@
 #### [Twist Getting started](Twist-getting-started)
 
 - [Setting up your environment](Twist-tutorial-Setting-up-your-environment)
-- [Serial Monitor](Twist-tutorials-SPIN-2-Serial-Monitor)
+- [Your first code](Twist-tutorials-SPIN-2-Serial-Monitor)
 - [OwnPlot - Visualize your data](Twist-tutorials-SPIN-3-OwnPlot)
 
 #### [Twist on Buck Converter Mode](Twist-buck-mode)
