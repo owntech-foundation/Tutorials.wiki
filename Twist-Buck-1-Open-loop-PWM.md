@@ -27,7 +27,10 @@ We will start from the OwnPlot tutorial.
 
 1. We save our progress by committing our work. 
 
-2. In the side menu, click on the Source Control button, Which will open a new menu ![source_control_button](uploads/c2be0f2d4dcd3a5d7171e8f2b75777ec/source_control_button.png). You can see that the only changes on your code are located at the main.cpp file. We are going to commit these changes as to keep track of our progress.
+2. In the side menu, click on the Source Control button, Which will open a new menu.
+![source_control_button](uploads/c2be0f2d4dcd3a5d7171e8f2b75777ec/source_control_button.png)
+
+You can see that the only changes on your code are located at the main.cpp file. We are going to commit these changes as to keep track of our progress.
 
 3. Click on the `+` button on the right side of the `main.cpp` file to "stage" the changes. You can add a comment to explain what these changes are useful for. It is good practice to describe your changes when you commit them in git. Click on the `+ Commit` button. Your work has now been committed. We can come back to it later if necessary.
 
