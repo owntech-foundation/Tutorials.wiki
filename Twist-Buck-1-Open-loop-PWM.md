@@ -1,4 +1,5 @@
-# Objective
+Objective
+---------------
 
 The goal of this tutorial is to use the TWIST as a buck converter in open-loop. We will control the duty cycle via the keyboard. 
 
@@ -7,7 +8,8 @@ The goal of this tutorial is to use the TWIST as a buck converter in open-loop. 
 
 We will start from the OwnPlot tutorial.
 
-## Required hardware
+Required hardware
+-----------
 
 * TWIST `v_1_1_2` or higher
 * STLinkV3
@@ -16,14 +18,16 @@ We will start from the OwnPlot tutorial.
 * Resistive load
 * Oscilloscope or multimeter
 
-## Required software
+Required software
+___________
 
 * Git
 * Visual Studio Code with PlatformIO (see Blinky tutorial)
 * Visual Studio Code with Source Control extension (see Ownplot tutorial) 
 * OwnPlot (see SerialPlot tutorial)
 
-## Create the project
+Create the project
+--------------
 
 1. We save our progress by committing our work. 
 
@@ -37,7 +41,8 @@ You can see that the only changes on your code are located at the main.cpp file.
 ![staged_changes_ownplot_tutorial](uploads/69ae9b5a0f6491fc0ff4cef789ac2477/staged_changes_ownplot_tutorial.png)
 
 
-## Step-by-step implementation
+Step-by-step implementation
+------------
 
 3. Define the variables
 
@@ -206,7 +211,8 @@ Now we will connect your TWIST board to the power supply and to the PC via the S
 
 11. In the bottom toolbar, click on the Serial Monitor icon ![serial_icon](uploads/69891c89ab7339ebfe09d1d94cfca49e/image.png). Select it and press the `h` key. Press the `p` key, you should see the current value of `duty cycle` on the Serial Monitor. Remember to click on the `open` button in OwnPlot to liberate the serial interface.
 
-### Expected outputs
+Expected outputs
+--------------
 
 * Press the `i` key to switch to IDLEMODE: disables the power conversion, stops printing `duty_cycle` and turns the LED1 OFF.
 * Press the `s` key to switch to SERIALMODE: disables the power conversion, prints the `duty_cycle` and turns the LED1 ON.
