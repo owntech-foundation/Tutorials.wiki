@@ -1,7 +1,7 @@
 Objective
 --------
 
-The goal of this tutorial is to monitor a dummy variable via the serial port, using OwnPlot. We will start from the Serial Monitor Tutorial.
+The goal of this tutorial is to monitor a variable from your power device, using OwnPlot. We will start from the previous tutorial.
 
 Required hardware
 -----------------
@@ -16,7 +16,7 @@ Required software
 * Source control extension 
 ![source_control_extension](uploads/859b839ea49d379e262ab6a90d3086b3/source_control_extension.png)
 
-We will use OwnPlot to monitor variables. Download OwnPlot by going to https://github.com/owntech-foundation/OwnPlot/releases. You will arrive at the page below.
+We will use OwnPlot to monitor variables. Download OwnPlot by going to https://github.com/owntech-foundation/OwnPlot/releases. Scroll down a bit and you will arrive at the page below.
 
 ![ownplot_page](uploads/f624d00a10b742a34f338da012d5aca7/ownplot_page.png)
 
@@ -24,7 +24,7 @@ Download and install the software according to your system.
 
 ![ownplot_page_choice](uploads/e63acd6a1bf3544e0d583706de173dbd/ownplot_page_choice.png)
 
-In Windows, ...   
+In Windows, download the exe file and execute it.
 In Linux, allow the appImage to be executed as a code. 
 
 ![Ownplot_appimage_execution](uploads/34b21e6ef83ad5d10fa31bf62d9b625b/Ownplot_appimage_execution.png)
