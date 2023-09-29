@@ -5,7 +5,7 @@ The goal of this tutorial is to setup your environment, learn how to compile a c
 
 Required hardware
 ------------------
-- Twist `v_1_1_2` or later
+- Twist `v_1_1_2` or SPIN 'v_0_9'
 - STLinkV3
 - PC 64-bits (windows or linux)
 
