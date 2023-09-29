@@ -4,15 +4,17 @@
 - [Owntech environment](owntech-environment)
 - [OwnTech Hardware](OwnTech-Hardware-Description)
 
-# Owntech boards tutorials
+# [Owntech boards tutorials](board-tutorials)
 
-## [Twist Board Tutorials](Twist-tutorials)
+## [Microcontroller Tutorials](Twist-tutorials)
 
-#### [Twist Getting started](Twist-getting-started)
+#### [Getting started](Twist-getting-started)
 
 - [Setting up your environment](Twist-tutorial-Setting-up-your-environment)
 - [Your first code](Twist-tutorials-SPIN-2-Serial-Monitor)
 - [OwnPlot - Visualize your data](Twist-tutorials-SPIN-3-OwnPlot)
+
+## [Power Tutorials](Twist-tutorials)
 
 #### [Buck your power with Twist](Twist-buck-mode)
 
@@ -28,18 +30,6 @@
 
 - [DC/AC 1 - Open-loop PWM control](AC-1-open-loop)
 - [DC/AC 1b - Open-loop PWM control](AC-1b-open-loop)
-
-## [SPIN Board Tutorials](Getting-started-tutorials)
-
-#### [SPIN Board Getting Started](Getting-started-tutorials)
-
-- [Blinky](Getting-Started-SPIN-1-Blinky)
-- [Serial Monitor](Getting-Started-SPIN-2-Serial-Monitor)
-- [SerialPlot](Getting-Started-SPIN-3-SerialPlot)
-
-#### [SPIN Board PWM generation](pwm-generation-tutorials)
-
-- [Generation and feature control](PWM-1-generation)
 
 ## [O2 Board Tutorials - Getting started](Getting-started-tutorials)
 
