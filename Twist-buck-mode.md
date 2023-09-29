@@ -1,6 +1,6 @@
 <ins>Prerequisite</ins> Getting started tutorials
 
-The Buck converter tutorial block, we show how to use the TWIST as a buck converter from open-loop to closed-loop voltage mode control.
+On this tutorial part, you will learn how to use the TWIST as a buck converter from open-loop to closed-loop voltage mode control.
 
 The TWIST will be configured in buck configuration. Its NGND switch will be ON and its legs will be interleaved, as shown below.
 
