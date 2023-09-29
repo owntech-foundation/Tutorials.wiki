@@ -14,9 +14,9 @@
 - [Your first code](Twist-tutorials-SPIN-2-Serial-Monitor)
 - [OwnPlot - Visualize your data](Twist-tutorials-SPIN-3-OwnPlot)
 
-#### [Twist on Buck Converter Mode](Twist-buck-mode)
+#### [Buck your power with Twist](Twist-buck-mode)
 
-- [Open-loop PWM control](Twist-Buck-1-Open-loop-PWM)
+- [Create your first PWM](Twist-Buck-1-Open-loop-PWM)
 - [Activating measurements](Twist-Buck-2-Measurements)
 - [Closed-loop voltage mode control](Twist-Buck-3-Closed-loop-voltage-mode)
 
