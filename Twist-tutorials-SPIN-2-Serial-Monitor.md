@@ -1,8 +1,8 @@
 Objective
 -----------
 
-The goal of this tutorial is to turn ON and OFF the LED of the SPIN embedded onto the TWIST board via the serial port and to understand the architecture code architecture. We will start from the environment tutorial.
-
+The goal of this tutorial is to understand the code architecture and to use the microcontroller for the first time. For that, you will have to turn ON and OFF the LED of the SPIN embedded. 
+The previous tutorial need to be completed.
 
 Required hardware
 ------------------
