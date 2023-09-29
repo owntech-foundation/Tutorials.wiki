@@ -31,7 +31,7 @@
 - [DC/AC 1 - Open-loop PWM control](AC-1-open-loop)
 - [DC/AC 1b - Open-loop PWM control](AC-1b-open-loop)
 
-## [O2 Board Tutorials - Getting started](Getting-started-tutorials)
+#### [O2 Board Tutorials - Getting started](Getting-started-tutorials)
 
 - [Blinky](Getting-Started-1-Blinky)
 - [Serial Monitor](Getting-Started-2-Serial-Monitor)
