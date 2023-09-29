@@ -7,7 +7,7 @@ The previous tutorial need to be completed.
 Required hardware
 ------------------
 
-    * TWIST `v_1_1_2` or later
+    * TWIST `v_1_1_2` and/or SPIN 'v_0_9'
     * STLinkV3
     * PC 64-bits (windows or linux)
 
