@@ -59,7 +59,8 @@ In `src/main.cpp`, in the section `USER VARIABLE DECLARATIONS`, do not modify an
 
 8. Configure the hardware peripherals
 
-In `src/main.cpp`, in the function `setup_hardware()`, check that we load the version `TWIST_v_1_1_2` of the TWIST and that the console is activated for exchanging messages via serial.
+In `src/main.cpp`, in the function `setup_hardware()`, check that we load the version `TWIST_v_1_1_2` of the TWIST using the `setBoardVersion()` function and that the console is activated for exchanging messages via serial with the `console_init()` function.
+If you don't set up either of these, Zephyr will crash.
 
 ```c
 void setup_hardware(){
