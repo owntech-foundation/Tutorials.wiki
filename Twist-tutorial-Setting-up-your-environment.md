@@ -70,7 +70,8 @@ Build and Upload
 
 12. The LED1 of the SPIN should blink as in the image below. 
 You can change the blinking frequency by modifying the input of the `scheduling.suspendCurrentTaskMs(100)` function in the file src/main.cpp.
-![folder](uploads/dff15216a4a746874ebb74c770000ede/folder.png)
+
+<img src="uploads/dff15216a4a746874ebb74c770000ede/folder.png" width="200" height="200" />
 
 
 13. In the bottom toolbar, click on the Serial Monitor icon ![serial_icon](uploads/69891c89ab7339ebfe09d1d94cfca49e/image.png). The SPIN is printing “Hello world!” in the terminal.
