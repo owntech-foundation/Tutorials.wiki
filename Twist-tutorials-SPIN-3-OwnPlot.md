@@ -1,7 +1,7 @@
 Objective
 --------
 
-The goal of this tutorial is to learn to use Ownplot, our graphical interphace. This will allow you to monitor variables from your power device. We will start from the previous tutorial.
+This tutorial aims to learn to use Ownplot, our graphical interface. This will allow you to monitor variables from your power device. We will start with the previous tutorial.
 
 Required hardware
 -----------------
@@ -138,7 +138,7 @@ void loop_application_task()
 
 In `src/main.cpp`, in the `loop_control_task()` function, do not modify anything. This control task will remain empty for this tutorial.
 
-9. Connect hardware (see Blinky tutorial)
+9. Connect hardware
 
 * Connect the USB power supply cable. The LED2 of the SPIN should be ON.
 * Connect the micro-JTAG connector of the SPIN to the PC thanks to the STLinkV3.
