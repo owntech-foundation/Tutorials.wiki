@@ -166,7 +166,7 @@ Expected outputs
 * Press the `s` key to switch to SERIALMODE and turn the LED1 ON.
 * Press the `i` key to switch to IDLEMODE and turn the LED1 OFF.
 
-<img src="uploads/59b9ebfebf07159b0495fa0b5f216a92/idle_serial_mode.png" width="300" height="300" />
+<img src="uploads/59b9ebfebf07159b0495fa0b5f216a92/idle_serial_mode.png" width="400" height="300" />
 
 That’s it!
 
