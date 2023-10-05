@@ -97,7 +97,7 @@ enum serial_interface_menu_mode //LIST OF POSSIBLE MODES FOR THE OWNTECH CONVERT
 };
 ```
 
-In `src/main.cpp`, in the function `loop_communication_task()`, add the following code. This code listens to the serial port and performs an action depending on the character it has received. The character `h` displays the help menu. The character `i` switches to IDLEMODE. The character `s` switches to SERIALMODE.
+In `src/main.cpp`, in the function `loop_communication_task()`, add the following code. This code listens to the serial port and performs an action depending on the character it has received. The character `h` displays the help menu. The character `i` switches to IDLEMODE. The character `s` switches to SERIALMODE. It will allow you to change the duty cycle manually.
 
 ```c
 void loop_communication_task()
@@ -166,7 +166,7 @@ Expected outputs
 * Press the `s` key to switch to SERIALMODE and turn the LED1 ON.
 * Press the `i` key to switch to IDLEMODE and turn the LED1 OFF.
 
-![idle_serial_mode](uploads/59b9ebfebf07159b0495fa0b5f216a92/idle_serial_mode.png)
+<img src="uploads/59b9ebfebf07159b0495fa0b5f216a92/idle_serial_mode.png" width="200" height="300" />
 
 That’s it!
 
