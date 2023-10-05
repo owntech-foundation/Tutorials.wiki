@@ -33,7 +33,6 @@ Here is how to setup the work environment:
 
 ![Blinky step 2 - PlatformIO installation](uploads/e708c0c01b7213bac38925ddc64292f9/image.png)
 
-Now we will download the “Blinky” code from Git to Visual Studio, and compile it.
 
 4. In Visual Studio code, on the left side menu, click on PlatformIO icon ![platformio_icon](uploads/36e8f436ff07d405604188cfe2fef4d6/image.png)! Pro tip: if the alien icon does not show up spontaneously, wait for a few more seconds, then press F1 key and type platformio home.
 If you are on linux and PlatformIO do not find the python path, you can launch the following command :
