@@ -27,9 +27,7 @@ Here is how to setup the work environment:
 
 1. Create an empty folder in which you will work throughout the tutorials. :warning: Make sure that you have administrator privileges on the folder where you clone your repository.
 
-2. Installation of Visual Studio Code: Download Visual Studio Code, either from <https://code.visualstudio.com/> or from the repository manager of your OS. Install it.
-
-![Blinky step1 - Download VSCode](uploads/e3aa910b23fa9acadc6eebadecc0be9c/image.png)
+2. Installation of Visual Studio Code: Download Visual Studio Code, either from <https://code.visualstudio.com/> or from the repository manager of your OS. Visual Studio will suggest the version to install according to your OS.
 
 3. Installation of PlatformIO: Launch Visual Studio Code. On the left side menu, click on the extension icon ![extension_icon](uploads/89a3939f76d6fa6afbfcce33e5df72f1/image.png). In the search engine, type "PlatformIO IDE", and click install. Finally, restart Visual Studio Code when you are prompted to do so.
 
