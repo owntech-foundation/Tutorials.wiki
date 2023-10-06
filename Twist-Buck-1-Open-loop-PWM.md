@@ -3,9 +3,6 @@ Objective
 
 The goal of this tutorial is to use the TWIST as a buck converter in open-loop. We will control the duty cycle via the keyboard. 
 
-![Twist_buck_circuit_v1](uploads/76877bec21ebdba2d41dcfced7dc919b/Twist_buck_circuit_v1.png)
-> Converter on Buck mode: in red are the currents and the black arrows are the voltages
-
 We will start from the OwnPlot tutorial.
 
 Required hardware
@@ -19,12 +16,12 @@ Required hardware
 * Oscilloscope or multimeter
 
 Required software
-___________
+-------------
 
 * Git
-* Visual Studio Code with PlatformIO (see Blinky tutorial)
-* Visual Studio Code with Source Control extension (see Ownplot tutorial) 
-* OwnPlot (see SerialPlot tutorial)
+* Visual Studio Code with PlatformIO (see [first](Twist-tutorial-Setting-up-your-environment) tutorial)
+* OwnPlot (see [OwnPlot](Twist-tutorials-SPIN-3-OwnPlot) tutorial)
+
 
 Create the project
 --------------
@@ -32,9 +29,10 @@ Create the project
 1. We save our progress by committing our work. 
 
 2. In the side menu, click on the Source Control button, which will open a new menu.
+
 ![source_control_button](uploads/c2be0f2d4dcd3a5d7171e8f2b75777ec/source_control_button.png)
 
-You can see that the only changes on your code are located at the main.cpp file. We are going to commit these changes as to keep track of our progress.
+You can see that the only changes on your code are located at the 'main.cpp' file. We are going to commit these changes as to keep track of our progress.
 
 3. Click on the `+` button on the right side of the `main.cpp` file to "stage" the changes. You can add a comment to explain what these changes are useful for. It is good practice to describe your changes when you commit them in git. Click on the `+ Commit` button. Your work has now been committed. We can come back to it later if necessary.
 
@@ -44,20 +42,19 @@ You can see that the only changes on your code are located at the main.cpp file.
 Step-by-step implementation
 ------------
 
-3. Define the variables
+4. Define the variables
 
 In `src/main.cpp`, in the section `USER VARIABLE DECLARATIONS`, add the variables below. The initial duty cycle is 0.5. The duty cycle steps are set to 0.05. A boolean indicates the state of the PWM (ON or OFF). A variable will also define the period of the control task.
 
 ```c
 //--------------USER VARIABLES DECLARATIONS----------------------
-
 static float32_t duty_cycle = 0.5; //[-] duty cycle (comm task)
 static float32_t duty_cycle_step = 0.05; //[-] duty cycle step (comm task)
 static bool pwm_enable = false; //[bool] state of the PWM (ctrl task)
 static uint32_t control_task_period = 50; //[us] period of the control task
 ```
 
-4. Configure the hardware peripherals
+5. Configure the hardware peripherals
 
 In `src/main.cpp`, in the `setup_hardware()` function, paste the code below. It initializes the buck mode. The Twist converter has two legs which can be operated independently or interleaved. In this example, the legs will be interleaved, which means both will share the total current flowing through the power converter. Both legs are set to work on buck mode. This is done with the function `hwConfig.initInterleavedBuckMode()`.
 
