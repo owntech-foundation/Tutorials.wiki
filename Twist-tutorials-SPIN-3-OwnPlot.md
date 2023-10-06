@@ -171,8 +171,10 @@ We will now visualize the value of `counter` using OwnPlot, instead of the Seria
 ![Kill serial monitor](uploads/2f79a1745e08da5934e3784c3e35ccf9/image.png)
 
 13. Launch OwnPlot. In Port tab, choose the STLinkV3. Click on the `Closed` button to open the port. 
+![closed-port](uploads/475deb12c8f025504671ef182048c2d4/closed-port.png)
+It will switch to 'Open'.
 
-:warning: The Port might have a different name depending on your operating system. 
+:warning: The Port might have a different name depending on your operating system. If you don't find the used port, then disconnect and reconnect and verify the port which appears.
 
 ![open_port_running](uploads/d296318c5701bb4e4ce5b44e49c15361/open_port_running.png)
 
@@ -180,19 +182,26 @@ We will now visualize the value of `counter` using OwnPlot, instead of the Seria
 
 ![number_of_channels](uploads/2909e941ceade5d18ddba301a71c3f4a/number_of_channels.png)
 
-15. In OwnPlot, in the Chart tab, change the same of `Dataset 1` to `Counter`.
+15. In OwnPlot, in the Chart tab, scroll down to 'Legend' and change the same of `Dataset 1` to `Counter`.
 
 ![chart_tab_counter](uploads/5693c664bdf169326c4b46921c07fc24/chart_tab_counter.png)
 
-16. In OwnPlot, in the Send tab, add the commands below by typing the command name and its associated character. 
+16. In OwnPlot, in the 'Send' tab, there are some already configured command. You can add other if you need by typing the command name and its associated character. Here we will use those pre-configured.
 
 ![ownplot_send_tab_added_commands](uploads/4dbd5a43aa127baec12b24921616fa0f/ownplot_send_tab_added_commands.png)
+As we have configured in our code :
+- idle mode set the LED off ;
+- serial mode set it on ;
+- up increase the counter ; 
+- down decrease the counter.
 
 17. In OwnPlot click on the `Serial` button corresponding to the `s` command to switch to SERIALMODE and turn the LED1 ON. You should see the value of `Counter` on your OwnPlot window and its raw value on the terminal below. You can increase and decrease the `counter`, by clicking on `Up` and `Down` buttons. OwnPlot will automatically update the size of the window as you change the value of the variable.
 
 ![ownplot_counter_up_down](uploads/261df5f7502bee48782cfa24714a68a8/ownplot_counter_up_down.png)
 
 18. In OwnPlot, click on the `Idle` button corresponding to the `i` command to switch to IDLEMODE and turn the LED1 OFF. OwnPlot stops displaying the value of `counter` and the window will continue to scroll since the port is still open.
+
+You have learn to set data visualization with the Ownplot graphical interface.
 
 That’s it!
 
@@ -206,4 +215,4 @@ That’s it!
 - 2022.06.23: Loïc Quéval, Romain Delpoux
 - 2022.01.16: Luiz Villa
 - 2022.07.10: Luiz Villa
-- 2023.09.25: Mathilde Longuet
+- 2023.10.06: Mathilde Longuet
