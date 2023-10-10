@@ -61,7 +61,7 @@ In `src/main.cpp`, in the `setup_hardware()` function, paste the code below. It 
 ```c
 void setup_hardware(){
     hwConfig.setBoardVersion(TWIST_v_1_1_2); 
-    hwConfig.initInterleavedBuckMode();  
+    power.initAllBuck(VOLTAGE_MODE);
     console_init();
 }
 ```
