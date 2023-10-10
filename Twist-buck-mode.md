@@ -12,8 +12,8 @@ Connections
 --------------
 For that purpose, you will need a laboratory power supplies to feed your TWIST.
 
-<img src=uploads/9c348ce48e528a77b1c048dc0280c5be/branchement.png alt="branchement" width="200"/>
-
+<img src=uploads/9c348ce48e528a77b1c048dc0280c5be/branchement.png alt="branchement" width="200" height="200"/>
+![branchement](uploads/1ccc13bfb8f0560c554b8f21289e6942/branchement.png =250x)
 The power source has to be connected with one cable to the Power connectors (in red) and one to the ground (in blue).
 The load, which will received the converted power, need to be connected to one leg (either in yellow or blue) and to the neutral connector (in black). In these tutorials, legs will be interleaved, which means they both will be dedicated to the same power conversion. For that purpose, they need to be interconnected (from one blue to one yellow cable).
 
