@@ -1,33 +1,33 @@
-# Objective
+Objective
+---------
 
-The goal of this tutorial is to activate the measurements on the TWIST board, acquire and display them. We will start from the `buck-1` tutorial.
+The goal of this tutorial is to activate the measurements on the TWIST board, acquire and display them. 
 
 We will measure the low-side voltage 1 and 2, the low-side currents 1 and 2, the high-side voltage and the high-side current. All will be observed using the OwnPlot application.
 
-![Twist_buck_circuit_v1](uploads/76877bec21ebdba2d41dcfced7dc919b/Twist_buck_circuit_v1.png)
-
+![buck-elec-diag](uploads/68d952a9358cd16f9f86d2a240634d36/buck-elec-diag.png)
 > Converter on Buck mode: in red are the currents and the black arrows are the voltages
 
-## Required hardware
+Required hardware
+-------
 
-* O2 `v_1_1_2`
+* TWIST `v_1_1_2`
 * STLinkV3
 * PC 64-bits (windows or linux)
 * DC power supply (40 V, 2 A)
 * Resistive load
 * Oscilloscope or multimeter
 
-## Required software
-
+Required software
+---------
 * Git
-* Visual Studio Code with PlatformIO (see Blinky tutorial)
-* Visual Studio Code with Source Control extension (see OwnPlot tutorial)
-* OwnPlot (see OwnPlot tutorial)
+* Visual Studio Code with PlatformIO 
+* OwnPlot
 
-## Create the project
-
+Create the project
+--------
 1. We will create the project by copying the `buck-1` tutorial in a new branch, that will be called `buck_2`.
-2. In the side menu, click on the Source Control button, Which will open a new menu ![source_control_button](uploads/c2be0f2d4dcd3a5d7171e8f2b75777ec/source_control_button.png). You can see that the only changes on your code are located at the main.cpp file. We are going to commit these changes as to keep track of our progress.
+2. In the side menu, click on the Source Control button, Which will open a new menu ![source_control_button](uploads/c2be0f2d4dcd3a5d7171e8f2b75777ec/source_control_button.png). You can see that the only changes on your code are located at the main.cpp file. We are going to commit these changes to keep track of our progress.
 3. Click on the `+` button on the right side of the `main.cpp` file to "stage" the changes. You can add a comment to explain what these changes are useful for. It is good practice to describe your changes when you commit them in git. Click on the `+ Commit` button.
 
 ![staged_changes_buck_1_tutorial](uploads/977c670292f82bb8657fba12542b3a34/staged_changes_buck_1_tutorial.png)
@@ -46,7 +46,8 @@ We will measure the low-side voltage 1 and 2, the low-side currents 1 and 2, the
 
 > Check the bottom of your screen to verify in which branch you are
 
-## Step-by-step implementation
+Step-by-step implementation
+-----------
 
 6. Define the variables
 
