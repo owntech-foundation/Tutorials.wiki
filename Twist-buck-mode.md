@@ -11,7 +11,8 @@ The TWIST will be configured in a buck configuration. Its NGND switch will be ON
 Connections
 --------------
 For that purpose, you will need a laboratory power supplies to feed your TWIST.
-![branchement](uploads/9c348ce48e528a77b1c048dc0280c5be/branchement.png)
+
+<img src="uploads/9c348ce48e528a77b1c048dc0280c5be/branchement.png" alt="branchement" width="200"/>
 The power source has to be connected with one cable to the Power connectors (in red) and one to the ground (in blue).
 The load, which will received the converted power, need to be connected to one leg (either in yellow or blue) and to the neutral connector (in black). In these tutorials, legs will be interleaved, which means they both will be dedicated to the same power conversion. For that purpose, they need to be interconnected (from one blue to one yellow cable).
 
