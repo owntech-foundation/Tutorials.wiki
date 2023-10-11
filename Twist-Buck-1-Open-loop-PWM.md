@@ -175,20 +175,21 @@ In `src/main.cpp`, in the function `loop_control_task()`, paste the following co
 ```c
 void loop_control_task()
 {
+    //loop control task code goes here
     if(mode==IDLEMODE || mode==SERIALMODE) 
     {
         pwm_enable = false;
-        hwConfig.setInterleavedOff();
+        power.stopAll(); // stop all legs
     }
     else if(mode==POWERMODE) 
     {
-        if(!pwm_enable) {
+        if(!pwm_enable) {//if not the power are not already started
             pwm_enable = true;
-            hwConfig.setInterleavedOn();
+            power.startAll(); // start all legs
         }
 
         //Sends the PWM to the switches
-	hwConfig.setInterleavedDutyCycle(duty_cycle);
+        power.setAllDutyCycle(duty_cycle); // set duty cycle for all legs
     }
 }
 ```
