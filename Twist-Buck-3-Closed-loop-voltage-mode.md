@@ -1,4 +1,5 @@
-# Objectives
+Objectives
+------------
 
 The goal of this tutorial is to use the TWIST as a buck converter in closed-loop. We will implement a PI controller that tracks the reference voltage. We will start from the `buck-2` tutorial.
 
@@ -12,7 +13,8 @@ There is an important different between the previous image and the actual implem
 ![image](uploads/f2b9cf6d76f51cd8a44ac31d836ea3f0/image.png)
 > The TWIST converter with its both legs being driven by the control function
 
-## Required hardware
+Required hardware
+------------
 
 * TWIST `v_1_1_2` or later
 * STLinkV3
@@ -21,14 +23,16 @@ There is an important different between the previous image and the actual implem
 * Resistive load
 * Oscilloscope or multimeter
 
-## Required software
+Required software
+----------------
 
 * Git
 * Visual Studio Code with PlatformIO (see Blinky tutorial)
 * Visual Studio Code with Source Control extension (see OwnPlot tutorial)
 * OwnPlot (see SerialPlot tutorial)
 
-## Create the project
+Create the project
+--------------
 
 1. We will create the project by copying the `buck-2` tutorial in a new branch, that will be called `buck_3`.
 2. In the side menu, click on the Source Control button, Which will open a new menu ![source_control_button](uploads/c2be0f2d4dcd3a5d7171e8f2b75777ec/source_control_button.png). You can see that the only changes on your code are located at the main.cpp file. We are going to commit these changes as to keep track of our progress.
@@ -48,7 +52,8 @@ There is an important different between the previous image and the actual implem
 ![buck-3_new_branch_bottom](uploads/b7fdbe614a80b0f8e4290a675a36c9e1/buck-3_new_branch_bottom.png)
 > Check the bottom of your screen to verify in which branch you are
 
-## Step-by-step implementation
+Step-by-step implementation
+-------------
 
 6. Configure the libraries and Define the variables
 
@@ -255,8 +260,6 @@ void loop_control_task()
     }
 }
 ```
-
-12. Connect hardware
 
 12. Connect hardware
 
