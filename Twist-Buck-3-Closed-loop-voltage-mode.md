@@ -1,7 +1,7 @@
 Objectives
 ------------
 
-The goal of this tutorial is to use the TWIST as a buck converter in closed-loop. We will implement a PI controller that tracks the reference voltage. We will start from the `buck-2` tutorial.
+The goal of this tutorial is to use the TWIST as a buck converter in closed-loop. We will implement a PI controller that tracks the reference voltage. We will start from the [previous](Twist-Buck-2-Measurements) tutorial.
 
 To better represent what will be done, the image below shows the control of one single leg. It is possible to see that the output low-side voltage measurement is used by the power converter to drive its PWM value. 
 
