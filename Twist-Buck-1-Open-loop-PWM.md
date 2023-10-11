@@ -1,9 +1,11 @@
 Objective
 ---------------
 
-The goal of this tutorial is to use the TWIST as a buck converter in open-loop. We will control the duty cycle via the keyboard. 
+The goal of this tutorial is to lower the power using a duty cycle. For that reason, we will use our TWIST as a buck converter in an open-loop. 
+
 
 We will start from the OwnPlot tutorial.
+
 
 Required hardware
 -----------
@@ -44,7 +46,8 @@ Step-by-step implementation
 
 4. Define the variables
 
-In `src/main.cpp`, in the section `USER VARIABLE DECLARATIONS`, add the variables below. The initial duty cycle is 0.5. The duty cycle steps are set to 0.05. A boolean indicates the state of the PWM (ON or OFF). A variable will also define the period of the control task.
+In `src/main.cpp`, in the section `USER VARIABLE DECLARATIONS`, add the variables below. 
+The initial duty cycle is 0.5. The duty cycle steps are set to 0.05. A boolean indicates the state of the PWM (ON or OFF). A variable will also define the period of the control task.
 
 ```c
 //--------------USER VARIABLES DECLARATIONS----------------------
@@ -198,7 +201,7 @@ void loop_control_task()
 
 Now we will connect your TWIST board to the power supply and to the PC via the STLink.
 
-* Connect the pins Vhigh and GND of the TWIST to the DC power supply (set its current limitation at 1 A).
+* Connect the pins Vhigh and GND of the TWIST to the DC power supply (set its current limitation at 1A).
 * Connect the pins VLow1, Vlow2 and GND of the TWIST to a resistive load.
 * Connect the micro-JTAG connector of the SPIN to the PC thanks to the STLinkV3.
 * Switch ON the DC power supply. Choose a voltage between 0 and 48 V.
