@@ -1,7 +1,7 @@
 Objective
 ---------------
 
-The goal of this tutorial is to lower the power using a duty cycle. We will use our TWIST as a converter to divide our voltage by 2. For that reason, we will use our TWIST as a buck converter in an open-loop. 
+The goal of this tutorial is to lower the power using a duty cycle. We will use our TWIST as a buck converter in an open-loop to divide our voltage by 2.
 
 
 We will start from the OwnPlot tutorial.
