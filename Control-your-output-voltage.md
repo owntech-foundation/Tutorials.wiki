@@ -59,7 +59,7 @@ In `src/main.cpp`, in the section `OWNTECH DRIVERS`, include the following libra
 
 ```c
 //-------------OWNTECH DRIVERS-------------------
-#include "opalib_control_pid.h"
+ '#'include "opalib_control_pid.h"
 
 ```
 
@@ -76,9 +76,9 @@ In `src/main.cpp`, in the section `USER VARIABLE DECLARATIONS`, add the voltage 
 static float32_t voltage_reference = 10; //voltage reference (app task)
 static int cpt_step = 0; //counter for voltage reference (app task)
 
-static float32_t kp = 0.000215;
-static float32_t ki = 2.86;
-static float32_t kd = 0.0;
+//static float32_t kp = 0.000215;
+//static float32_t ki = 2.86;
+//static float32_t kd = 0.0;
 
 
 ```
@@ -94,7 +94,7 @@ In `src/main.cpp`, in the function `setup_software()`, initialize the pid contro
 ```c
 void setup_software()
 {
-    opalib_control_init_interleaved_pid(kp, ki, kd, control_task_period);
+    // opalib_control_init_interleaved_pid(kp, ki, kd, control_task_period);
 
     application_task_number =  scheduling.defineAsynchronousTask(loop_application_task);
     communication_task_number = scheduling.defineAsynchronousTask(loop_communication_task);
@@ -253,8 +253,10 @@ void loop_control_task()
             power.startAll();
         }
 
-        if(mode==BUCKMODE) duty_cycle = opalib_control_interleaved_pid_calculation(voltage_reference, V1_low_value);
-
+        if(mode==BUCKMODE) {
+           // this function compares the asked voltage to the output voltage in order to compute the duty cycle
+            duty_cycle = opalib_control_interleaved_pid_calculation(voltage_reference, V1_low_value);
+        }
 
         //Sends the PWM to the switches
 	power.setAllDutyCycle(duty_cycle);
