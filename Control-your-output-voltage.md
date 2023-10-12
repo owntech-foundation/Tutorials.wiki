@@ -159,10 +159,12 @@ void loop_communication_task()
             pwm_enable = true;
             break;
         case 'u':
+            printk("duty cycle UP: %f\n", duty_cycle);
             duty_cycle = duty_cycle + duty_cycle_step;
             if(duty_cycle>1.0) duty_cycle = 1.0;
             break;
         case 'd':
+            printk("duty cycle DOWN: %f\n", duty_cycle); 
             duty_cycle = duty_cycle - duty_cycle_step;
             if(duty_cycle<0.0) duty_cycle = 0.0;
             break;
