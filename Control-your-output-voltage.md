@@ -8,10 +8,8 @@ To better represent what will be done, the image below shows the control of one 
 ![image](uploads/f22b234dedcfbbc78b439c513901585e/image.png)
 > Simplified representation of a power converter showing its power switches, filter and control loop. This control will be implemented in this tutorial.
 
-There is an important different between the previous image and the actual implementation. In the TWIST converter the legs are interleaved, meaning they are controlled in parallel. This is best represented by the image below, where both legs are driven by the control function. 
+In the TWIST converter the legs are interleaved, meaning they are controlled in parallel. You can find the TWIST current implementation [here](Twist-buck-mode).
 
-![image](uploads/f2b9cf6d76f51cd8a44ac31d836ea3f0/image.png)
-> The TWIST converter with its both legs being driven by the control function
 
 Required hardware
 ------------
