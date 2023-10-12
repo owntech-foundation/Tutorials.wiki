@@ -242,21 +242,22 @@ void loop_control_task()
 
     if(mode==IDLEMODE || mode==SERIALMODE) {
          pwm_enable = false;
-         hwConfig.setInterleavedOff();
+         power.stopAll();
+
 
     }else if(mode==POWERMODE || mode==BUCKMODE) {
 
 
         if(!pwm_enable) {
             pwm_enable = true;
-            hwConfig.setInterleavedOn();
+            power.startAll();
         }
 
         if(mode==BUCKMODE) duty_cycle = opalib_control_interleaved_pid_calculation(voltage_reference, V1_low_value);
 
 
         //Sends the PWM to the switches
-	hwConfig.setInterleavedDutyCycle(duty_cycle);
+	power.setAllDutyCycle(duty_cycle);
     }
 }
 ```
@@ -327,3 +328,4 @@ That’s it!
 - 2022.03.13: Luiz Villa
 - 2023.01.17: Luiz Villa
 - 2023.07.10: Luiz Villa
+- 2023.10.14: Mathilde Longuet
