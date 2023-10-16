@@ -30,7 +30,7 @@
 
 - [DC/AC 1 - Open-loop PWM control](AC-1-open-loop)
 - [DC/AC 1b - Open-loop PWM control](AC-1b-open-loop)
-
+<!---
 #### [O2 Board Tutorials - Getting started](Getting-started-tutorials)
 
 - [Blinky](Getting-Started-1-Blinky)
@@ -41,7 +41,7 @@
 - [Open-loop PWM control](Buck-1-Open-loop-PWM)
 - [Activating measurements](Buck-2-Measurements)
 - [Closed-loop voltage mode control](Buck-3-Closed-loop-voltage-mode)
-
+-->
 # Project tutorials
 - [Test your needs](svg-tool)
 
