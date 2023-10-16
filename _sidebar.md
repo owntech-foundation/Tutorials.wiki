@@ -20,7 +20,7 @@
 
 - [Create your first PWM](Twist-Buck-1-Open-loop-PWM)
 - [Activating measurements](Twist-Buck-2-Measurements)
-- [Closed-loop voltage mode control](Twist-Buck-3-Closed-loop-voltage-mode)
+- [Control your output voltage](Twist-Buck-3-Closed-loop-voltage-mode)
 
 #### [Twist on Inverter Mode](Twist-inverter-mode)
 
