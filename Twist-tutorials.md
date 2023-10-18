@@ -1,5 +1,5 @@
 There are three sets of tutorials that will allow you to get acquainted and use your TWIST board.
 
-* [Twist Getting Started Tutorials](Twist-getting-started) - Where you will get acquainted with the OwnTech environment, set up your computer, monitor the converter and visualize your power
+* [Buck your power with Twist](Twist-buck-mode) - Where you will get acquainted with the power control capabilities of the Twist converter, learning how to create a PWM, activating its measurements and controlling its output voltage.
 * [Twist Buck Mode Tutorials](Twist-buck-mode) - Where you activate the power part of your TWIST and go from changing your duty cycle by hand to a closed-loop PI control
-* [Twist Inverter Mode Tutorial](Twist-inverter-mode) - Where you will use your Twist to generate an open-loop AC wave
+* [DC/AC tutorials](AC-tutorials) - Where you will use your Twist to generate an open-loop AC wave
