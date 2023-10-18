@@ -24,10 +24,10 @@ Setup the work environment
 ### 2. In the bottom menu, left click on the empty_canvas ![empty_canvas_press](uploads/2fe86759530c035b56bf96b51da0d8f3/empty_canvas_press.png). 
 ### 3. This will open a menu which will prompt you to create a new branch. Click on `+ Create new branch...`. 
 ![select_branch_to_checkout_menu](uploads/4c09672a7bcfa88003092af66e191a2c/select_branch_to_checkout_menu.png)
-### 4. You will be prompted to provide a branch name. Call it `serial monitor`. 
-![serial-monitor-new-branch](uploads/ebd5efbbec83858f5a41ba2d85f7c432/serial-monitor-new-branch.png)
-### 5. You will automatically change branches and see that now you are on branch `serial-monitor`
-![serial-monitor-branch-bottom](uploads/a08d1b40e68402eeab34f5d836fab6a5/serial-monitor-branch-bottom.png)    
+### 4. You will be prompted to provide a branch name. Call it `my-branch`. 
+![[my-branch-new-branch]](uploads/29ca3e34ed48684131fe86fd40270270/image.png)
+### 5. You will automatically change branches and see that now you are on branch `my-branch`
+![my-branch-branch-bottom](uploads/242bda09a604c1fbdb5b83bd0b3ac2a6/image.png)
 ### 6. You are now ready to continue with this tutorial
 
 
