@@ -60,6 +60,7 @@ static float32_t duty_cycle_step = 0.05; //[-] duty cycle step (comm task)
 static bool pwm_enable = false; //[bool] state of the PWM (ctrl task)
 static uint32_t control_task_period = 50; //[us] period of the control task
 
+//Measurement data
 static float32_t V1_low_value; //store value of V1_low (app task)
 static float32_t V2_low_value; //store value of V2_low (app task)
 static float32_t Vhigh_value; //store value of Vhigh (app task)
@@ -69,7 +70,7 @@ static float32_t i2_low_value; //store value of i2_low (app task)
 static float32_t ihigh_value; //store value of ihigh (app task)
 
 static float32_t meas_data; //temp storage meas value (ctrl task)
-
+//
 static float32_t voltage_reference = 10; //voltage reference (app task)
 static int cpt_step = 0; //counter for voltage reference (app task)
 
