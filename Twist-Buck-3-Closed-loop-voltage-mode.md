@@ -18,7 +18,7 @@ Ownplot
 Step-by-step implementation
 --------
 1- You can copy the following code :
-''' c
+```c
 //-------------OWNTECH DRIVERS-------------------
 #include "HardwareConfiguration.h"
 #include "DataAcquisition.h"
@@ -240,8 +240,7 @@ void main(void)
     setup_hardware();
     setup_software();
 }
-
-'''
+```
 
 2 - Drivers
 * The Owntech drivers allows you to use our power API and all-made up libraries.
