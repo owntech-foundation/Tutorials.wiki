@@ -273,4 +273,4 @@ That’s it!
 
 **Contributors**
 - 2022.03.13: Luiz Villa
-- 2023.03.07: Luiz Villa and Noemi Nicolleti
+- 2023.03.07: Luiz Villa and Noemi Lanciotti
