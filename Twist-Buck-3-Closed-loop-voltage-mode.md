@@ -289,4 +289,13 @@ In this task, ou will define the behaviour you need your converter to apply. ?? 
 
 Convert your power
 --------
+Now we will connect your TWIST board to the power supply and to the PC via the STLink.
 
+* Connect the pins Vhigh and GND of the TWIST to the DC power supply (set its current limitation at 1 A).
+* Connect the pins VLow1, Vlow2 and GND of the TWIST to a resistive load.
+* Connect the micro-JTAG connector of the SPIN to the PC thanks to the STLinkV3.
+* Switch ON the DC power supply. Choose a voltage between 0 and 48 V.
+
+![branchement](uploads/0cbe51673c411ef52c5709f929bb134b/branchement.png)
+Build and Upload
+??est ce qu'on enleve la partie power ?
