@@ -17,6 +17,12 @@ Ownplot
 
 Step-by-step implementation
 --------
+
+0 - Owntech.ini
+
+First, go to the owntech.ini file under the main.cpp file and decomment line 18. As shown in the image below. It will automatically download the pid library that will be used in this tutorial.
+![owntechini](uploads/70e2b750334b690f56bd2095752d0454/owntechini.png)
+
 1- You can copy the following code :
 ```c
 //-------------OWNTECH DRIVERS-------------------
@@ -242,6 +248,8 @@ void main(void)
     setup_software();
 }
 ```
+Code explanation
+----
 
 2 - Drivers
 * The Owntech drivers allows you to use our power API and all-made up libraries.
@@ -257,9 +265,28 @@ To setup hardware, software, functions and different power mode we will use.
 * 'kp'
 * 'ki'
 * 'kd'
-* 
+* The measurement data are used to vizualise your voltage and current data.  The 'high' postfix refers to your input voltage or current. The 'high' postfix refers to your output voltage or current. ?? pk deux sorties alors qu'on a les bras en interleaved?
 
-3 - Owntech.ini
+4 - Setup functions
+*`hwConfig.setBoardVersion()'  to setup your converter and version. ?? que faire si un autre convertisseur que twist et 02 ?
+* 'power.initAllBuck()' to setup that your power legs will be used in an interleaved mode to lower your output voltage. If you are willing to use other power functions, or use your legs separetely, please refer to the [Power API](Modules/Power-API).
+* dataAcquisition.enableTwistDefaultChannels ??
+* 'console_init()'
+* 'dataAcquisition.setParameters()' to setup measurement tools. 
+* Communication, application and control task : we will describe their role below. For the setup section you have ton notice that the control task is a synchronous task, while the communication and application task have their own timeline to work.
 
-Go to the owntech.ini file under the main.cpp file and decomment line 18. As shown in the image below. It will automatically download the pid library that will be used in this tutorial.
-![owntechini](uploads/70e2b750334b690f56bd2095752d0454/owntechini.png)
+5 - Communication lopp: handles data exchanges with the outside world, be it you, the user, or other power modules. It operates on a millisecond scale. In this function, you can write the user interface you will need.
+
+6 - Application task: Deploys the application to which you wish to associate your module. In practice, this translates into a state machine. This layer operates on the scale of a hundred microseconds.
+In this task, ou will define the behaviour you need your converter to apply. ?? pourquoi le votlatge mode change en fonction du compteur ? pourquoi on définit la vitesse d'execution ici ?
+
+7 - Control task : Follows up commands and retrieves analog data from the converter. This layer operates to the nearest ten microseconds. 
+* The 'meas_data' variable is used to verify that the 
+?? est-ce qu'on devrait as faire ça de manière cacher pour pas rajouter de la gestion d'erreur aux yeux de l'utilisateur (qui n'en a pas l'utilité?)
+* Here will be defined our power usage. The power conversion defined above will be started here with power.startAll() function, depending on the mode choosen (buck and power). 
+* In the buck mode, our duty cycle is calculated by one our librairies. The duty cycle is calculated regarding the input voltage and the willen output voltage with the 'opalib_control_interleaved_pid_calculation()' function.
+* The control task then send the PWM message to all the switeches with the 'power.setAllDutyCycle()' function.
+
+Convert your power
+--------
+
