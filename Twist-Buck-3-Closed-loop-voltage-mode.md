@@ -2,18 +2,18 @@ The goal of this tutorial is to use the TWIST in order to lower the output volta
 
 Required Hardware
 --------------
-TWIST v_1_1_2 or later
-STLinkV3
-PC 64-bits (windows or linux)
-DC power supply (48 V, 2 A)
-Resistive load
-Oscilloscope or multimeter
+* TWIST v_1_1_2 or later
+* STLinkV3
+* PC 64-bits (windows or linux)
+* DC power supply (48 V, 2 A)
+* Resistive load
+* Oscilloscope or multimeter
 
 Required Software
 ------
-Git
-Visual code studio
-Ownplot
+* Git
+* Visual code studio
+* Ownplot
 
 Step-by-step implementation
 --------
