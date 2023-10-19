@@ -18,7 +18,7 @@ Ownplot
 Step-by-step implementation
 --------
 1- You can copy the following code :
-'''c
+''' c
 //-------------OWNTECH DRIVERS-------------------
 #include "HardwareConfiguration.h"
 #include "DataAcquisition.h"
