@@ -84,11 +84,7 @@ static float32_t kp = 0.000215;
 static float32_t ki = 2.86;
 static float32_t kd = 0.0;
 
-//---------------------------------------------------------------
-
-
 //---------------SETUP FUNCTIONS----------------------------------
-
 void setup_hardware()
 {
     hwConfig.setBoardVersion(TWIST_v_1_1_2);
