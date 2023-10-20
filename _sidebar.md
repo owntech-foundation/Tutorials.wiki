@@ -8,8 +8,10 @@
 # Owntech boards tutorials
 
 ## [Spin - Microcontroller Tutorials](Twist-tutorials)
+## [Spin - Microcontroller Tutorials](Spin-tutorials)
 
 - [Your first code](Twist-tutorials-SPIN-2-Serial-Monitor)
+- [Your first code](Spin-tutorials-blinky)
 - [OwnPlot - Visualize your data](Twist-tutorials-SPIN-3-OwnPlot)
 - [Create your first PWM](Spin-pwm-tutorial)
 - [Convert your analog to digital data](Spin-ADC-tutorial)
@@ -30,7 +32,7 @@
 - [DC/AC 1 - Open-loop PWM control](AC-1-open-loop)
 - [DC/AC 1b - Open-loop PWM control](AC-1b-open-loop)
 
-#### [Twist on Independant mode](Twist-independent-mode)
+#### [Twist on Independent mode](Twist-independent-mode)
 
 ####[2 Twists communicating](Twist-communication-mode)
 
