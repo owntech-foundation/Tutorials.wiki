@@ -7,7 +7,6 @@
 
 # Owntech boards tutorials
 
-## [Spin - Microcontroller Tutorials](Twist-tutorials)
 ## [Spin - Microcontroller Tutorials](Spin-tutorials)
 
 - [Your first code](Twist-tutorials-SPIN-2-Serial-Monitor)
