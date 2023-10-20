@@ -3,7 +3,7 @@
 - [OwnTech Base Concepts](OwnTech-Base-Concepts)
 - [Owntech environment](owntech-environment)
 
-# [Owntech boards tutorials](board-tutorials)
+# Owntech boards tutorials
 
 ## [Microcontroller Tutorials](Twist-tutorials)
 
