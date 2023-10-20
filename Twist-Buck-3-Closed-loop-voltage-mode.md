@@ -264,7 +264,8 @@ To setup hardware, software, functions and different power mode we will use.
 * The measurement data are used to vizualise your voltage and current data.  The 'high' postfix refers to your input voltage or current. The 'high' postfix refers to your output voltage or current. ?? pk deux sorties alors qu'on a les bras en interleaved?
 
 4 - Setup functions
-*`hwConfig.setBoardVersion()'  to setup your converter and version. ?? que faire si un autre convertisseur que twist et 02 ?
+
+* 'hwConfig.setBoardVersion()'  to setup your converter and version. ?? que faire si un autre convertisseur que twist et 02 ?
 * 'power.initAllBuck()' to setup that your power legs will be used in an interleaved mode to lower your output voltage. If you are willing to use other power functions, or use your legs separetely, please refer to the [Power API](Modules/Power-API).
 * dataAcquisition.enableTwistDefaultChannels ??
 * 'console_init()'
