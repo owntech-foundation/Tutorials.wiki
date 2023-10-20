@@ -11,7 +11,7 @@
 - [Your first code](Twist-tutorials-SPIN-2-Serial-Monitor)
 - [OwnPlot - Visualize your data](Twist-tutorials-SPIN-3-OwnPlot)
 
-## [Power Tutorials](Twist-tutorials)
+## [Power Tutorials](Power-tutorials)
 
 #### [Buck your power with Twist](Twist-buck-mode)
 
