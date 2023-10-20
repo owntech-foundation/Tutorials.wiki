@@ -32,7 +32,7 @@
 
 #### [Twist on Independent mode](Twist-independent-mode)
 
-####[2 Twists communicating](Twist-communication-mode)
+#### [2 Twists communicating](Twist-communication-mode)
 
 <!--
 # Project tutorials
