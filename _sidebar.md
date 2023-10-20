@@ -7,8 +7,6 @@
 
 ## [Microcontroller Tutorials](Twist-tutorials)
 
-#### [Getting started](Twist-getting-started)
-
 - [Setting up your environment](Twist-tutorial-Setting-up-your-environment)
 - [Your first code](Twist-tutorials-SPIN-2-Serial-Monitor)
 - [OwnPlot - Visualize your data](Twist-tutorials-SPIN-3-OwnPlot)
