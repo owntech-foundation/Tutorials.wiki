@@ -9,7 +9,6 @@
 
 ## [Spin - Microcontroller Tutorials](Spin-tutorials)
 
-- [Your first code](Twist-tutorials-SPIN-2-Serial-Monitor)
 - [Your first code](Spin-tutorials-blinky)
 - [OwnPlot - Visualize your data](Twist-tutorials-SPIN-3-OwnPlot)
 - [Create your first PWM](Spin-pwm-tutorial)
