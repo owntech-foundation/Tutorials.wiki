@@ -297,5 +297,5 @@ Now we will connect your TWIST board to the power supply and to the PC via the S
 * Switch ON the DC power supply. Choose a voltage between 0 and 48 V.
 
 ![branchement](uploads/0cbe51673c411ef52c5709f929bb134b/branchement.png)
-Build and Upload
+Build ![build](uploads/6088c020765b0a05ddbe01eafe3d4c23/build.png) and Upload ![upload](uploads/d95702364bbef691c300feb71865268d/upload.png)
 ??est ce qu'on enleve la partie power ?
