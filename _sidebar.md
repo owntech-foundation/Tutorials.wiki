@@ -2,9 +2,6 @@
 
 - [OwnTech Base Concepts](OwnTech-Base-Concepts)
 - [Owntech environment](owntech-environment)
-<!--
-- [OwnTech Hardware](OwnTech-Hardware-Description)
--->
 
 # [Owntech boards tutorials](board-tutorials)
 
@@ -56,6 +53,9 @@
 - [DC motor 1 - Current control](DC-motor-1-current-control)
 - [DC motor 2 - Speed control](DC-motor-2-speed-control)
 
+<!--
+- [OwnTech Hardware](OwnTech-Hardware-Description)
+-->
 <!---
   - [PWM 2 - PV emulator](PV-2-emulator) 
 ## [Battery charge/discharge tutorials](Battery-tutorials)
