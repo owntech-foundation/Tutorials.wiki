@@ -72,7 +72,7 @@ The entirety of this documentation is provided under **CreativeCommons SA-BY 4.0
 
 ## Start here
 
-To start, [follow the while rabbit](Getting-started-tutorials)!
+Start by looking up the [basic concepts](OwnTech-Base-Concepts)! 
 
 ## Version
 
