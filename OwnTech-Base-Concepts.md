@@ -16,7 +16,6 @@ A power converter consists of a hardware and software structure. From a hardware
 - Feeder block: captures part of the energy and adapts it to power the entire system;
 - Digital block: contains the peripherals required for real-time power flow control, communication, and a software stack.
 
-![twist_with_spin.svgz](uploads/b9a4c1bb7832e0f8de9a62ca422e9a04/twist_with_spin.svgz.png)
 ![boardContainer](uploads/336b079993c810c17e4c41c2a85d2a67/boardContainer.png)
 
 What's new with the Owntech converter? You can understand and code the converter for any of your electrical projects!
