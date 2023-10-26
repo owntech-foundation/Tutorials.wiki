@@ -5,9 +5,7 @@
 - [Setting up your VSCode environment](Twist-tutorial-Setting-up-your-environment)
 - [Setting up your Matlab environment](Setting-up-your-matlab-environment)
 
-# Owntech boards tutorials
-
-## [Spin - Microcontroller Tutorials](Spin-tutorials)
+# [Spin - Microcontroller Tutorials](Spin-tutorials)
 
 - [Your first code](Spin-tutorials-blinky)
 - [OwnPlot - Visualize your data](Twist-tutorials-SPIN-3-OwnPlot)
@@ -15,7 +13,7 @@
 - [Convert your analog to digital data](Spin-ADC-tutorial)
 - [Manage your GPIO signals](Spin-GPIO-tutorial)
 
-## [Twist - Power Tutorials](Power-Tutorials)
+# [Twist - Power Tutorials](Power-Tutorials)
 
 #### [Twist on Buck mode](Twist-buck-mode)
 
