@@ -15,22 +15,22 @@
 
 # [Twist - Power Tutorials](Power-Tutorials)
 
-#### [Twist on Buck mode](Twist-buck-mode)
+## [Twist on Buck mode](Twist-buck-mode)
 
 - [Control your power with PWM](Twist-Buck-1-Open-loop-PWM)
 - [Activate measurements](Twist-Buck-2-Measurements)
 - [Control your output voltage](Twist-Buck-3-Closed-loop-voltage-mode)
 
-#### [Twist on Inverter Mode](Twist-inverter-mode)
+## [Twist on Inverter Mode](Twist-inverter-mode)
 
 - [Twist on inverter Mode 1 - Open-loop PWM control](Twist-Inverter-1-open-loop)
 - [DC/AC tutorials](AC-tutorials)
 - [DC/AC 1 - Open-loop PWM control](AC-1-open-loop)
 - [DC/AC 1b - Open-loop PWM control](AC-1b-open-loop)
 
-#### [Twist on Independent mode](Twist-independent-mode)
+## [Twist on Independent mode](Twist-independent-mode)
 
-#### [2 Twists communicating](Twist-communication-mode)
+### [2 Twists communicating](Twist-communication-mode)
 
 <!--
 # Project tutorials
