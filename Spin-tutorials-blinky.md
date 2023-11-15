@@ -20,15 +20,15 @@ Required software
 Setup the work environment
 -------------
 
-### 1. We will create the project by copying the previous tutorial in a new branch, that will be called `serial_monitor`. 
-### 2. In the bottom menu, left click on the empty_canvas ![empty_canvas_press](uploads/2fe86759530c035b56bf96b51da0d8f3/empty_canvas_press.png). 
-### 3. This will open a menu which will prompt you to create a new branch. Click on `+ Create new branch...`. 
+1. We will create the project by copying the previous tutorial in a new branch, that will be called `serial_monitor`. 
+2. In the bottom menu, left click on the empty_canvas ![empty_canvas_press](uploads/2fe86759530c035b56bf96b51da0d8f3/empty_canvas_press.png). 
+3. This will open a menu which will prompt you to create a new branch. Click on `+ Create new branch...`. 
 ![select_branch_to_checkout_menu](uploads/4c09672a7bcfa88003092af66e191a2c/select_branch_to_checkout_menu.png)
-### 4. You will be prompted to provide a branch name. Call it `my-branch`. 
+4. You will be prompted to provide a branch name. Call it `my-branch`. 
 ![[my-branch-new-branch]](uploads/29ca3e34ed48684131fe86fd40270270/image.png)
-### 5. You will automatically change branches and see that now you are on branch `my-branch`
+5. You will automatically change branches and see that now you are on branch `my-branch`
 ![my-branch-branch-bottom](uploads/242bda09a604c1fbdb5b83bd0b3ac2a6/image.png)
-### 6. You are now ready to continue with this tutorial
+6. You are now ready to continue with this tutorial
 
 
 
@@ -54,11 +54,11 @@ For this section, **we won't use the control loop,** as we won't use the power f
 Modify the code 
 ---------------
 
-### 7. Define the variables
+7. Define the variables
 
 In `src/main.cpp`, in the section `USER VARIABLE DECLARATIONS`, do not modify anything.
 
-### 8. Configure the hardware peripherals
+8. Configure the hardware peripherals
 
 In `src/main.cpp`, in the function `setup_hardware()`, check that we load the version `TWIST_v_1_1_2` of the TWIST using the `setBoardVersion()` function and that the console is activated for exchanging messages via serial with the `console_init()` function.
 If you don't set up either of these, the microcontroller OS - called Zephyr - will crash.
@@ -70,7 +70,7 @@ void setup_hardware(){
 }
 ```
 
-### 9. Configure the software scheduling
+9. Configure the software scheduling
 
 In `src/main.cpp`, in the function `setup_software()`, check that the communication and application tasks are initialized.
 
@@ -84,7 +84,7 @@ void setup_software()
 }
 ```
 
-### 10. Loop communication task
+10. Loop communication task
 
 To define the communication task, we implement a communication loop function that will treat the characters it receives via the serial port. Each character will be associated with a different mode.
 
@@ -128,7 +128,7 @@ void loop_communication_task()
 }
 ```
 
-### 11. Loop application task
+11. Loop application task
 
 Let's create an application task that turns the LED1 ON or OFF depending on the mode. In `src/main.cpp`, in the function `loop_application_task()`, add the following code.
 
@@ -145,11 +145,11 @@ void loop_application_task()
 }
 ```
 
-### 12. Loop control task
+12. Loop control task
 
 In `src/main.cpp`, in the `loop_control_task()` function, do not modify anything. This control task will remain empty for this tutorial.
 
-### 13. Connect hardware (see environment tutorial)
+13. Connect hardware (see environment tutorial)
 
 * Connect the USB power supply cable. The LED2 of the SPIN should be ON.
 * Connect the micro-JTAG connector of the SPIN to the PC through to the STLinkV3.
@@ -157,8 +157,8 @@ In `src/main.cpp`, in the `loop_control_task()` function, do not modify anything
 ![connection_twist_board](uploads/4ee3e1c3b03b83e403f1693ae22ae63e/connection_twist_board.jpg)
 
 
-### 14. Build and Upload (![build_icon](uploads/8c9d5f546a08d18e6adbd74b14201e85/image.png)+ ![flash_icon](uploads/70f715c948a6c97571532026e5e4be5d/image.png)).
-### 15. In the bottom toolbar, click on the Serial Monitor icon ![serial_icon](uploads/69891c89ab7339ebfe09d1d94cfca49e/image.png). Select it and press the `h` key.
+14. Build and Upload (![build_icon](uploads/8c9d5f546a08d18e6adbd74b14201e85/image.png)+ ![flash_icon](uploads/70f715c948a6c97571532026e5e4be5d/image.png)).
+15. In the bottom toolbar, click on the Serial Monitor icon ![serial_icon](uploads/69891c89ab7339ebfe09d1d94cfca49e/image.png). Select it and press the `h` key.
 
 Expected outputs
 ---------------
