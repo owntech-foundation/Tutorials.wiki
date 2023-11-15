@@ -74,16 +74,15 @@ You can change the blinking frequency by modifying the input of the `scheduling.
 <img src="uploads/dff15216a4a746874ebb74c770000ede/folder.png" width="200" height="300" />
 
 
+
+
+
 ![serial_icon](uploads/dff15216a4a746874ebb74c770000ede/folder.png)
 
 13. In the bottom toolbar, click on the Serial Monitor icon ![serial_icon](uploads/69891c89ab7339ebfe09d1d94cfca49e/image.png). The SPIN is printing “Hello world!” in the terminal.
 
 That’s it!
 
-To go a little further
----------------------
-
-* :hot_pepper: How would you change the pattern of the blink?
 
 **Contributors**
 
