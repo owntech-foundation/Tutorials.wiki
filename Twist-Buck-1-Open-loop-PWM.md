@@ -13,8 +13,23 @@ In our case, PWM is used to control the converter voltage. The principle is to c
 The cyclic time is the ratio between the active state and the period the system is closed or open. It is the mathematical tool of PWM. The average of its duty cycle gives the voltage value.![duty-cycle](uploads/99ac05f73a27f962878443f713dc6658/duty-cycle.png)
 In many fields, like electrical engineering, duty cycles are important to provide power efficiently and effectively for a specific situation. Many applications of motors, physical electronics, and even music use something called pulse width modulation or PWM to control the duty cycle and the necessary applied power (which can be referred to as input voltage or current). The duty factor plays a key role in representing the ratio of on time and off time for a given power supply.
 
-* We will start from the [OwnPlot](Twist-tutorials-SPIN-3-OwnPlot) tutorial.
+* **Deadtime**
+It corresponds to the inactive time between the activation or deactivation of a switch or PWM cycle change.
+In the figure below, the PWM is generated using a left-aligned counter. It is also possible to see a deadtime which can be different from the rising and falling edges.
 
+![image](uploads/03b5660a8d6c9a90cf1812f20c686a29/image.png)
+
+The deadtime can be of multiple formats, as shown in the image below [[1]](https://microchipdeveloper.com/pwr3101:pwm-edge-center-aligned-modes). The length of the deadtime in either the rising or falling edges depends on the application.   
+
+![image](uploads/0450433db7e60e47a9f8b361fb29cd7e/image.png)
+
+The PWM can also be generated using a center-aligned counter, as shown in the figure below [[1]](https://microchipdeveloper.com/pwr3101:pwm-edge-center-aligned-modes).
+
+![image](uploads/7aa98870a9db102eefa8715e0574bd2c/image.png)
+
+Signals can also be phase shifted. The image below shows three signals, where the first and second have different duty cycles while the third also has a phase shift. All signals are center-aligned.
+ 
+![image](uploads/9fbe3ccb79e68de32ea4a4e4da7ca31f/image.png) 
 
 
 Required hardware
