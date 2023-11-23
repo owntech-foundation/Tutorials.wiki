@@ -12,26 +12,9 @@ At its very basic, a PWM signal is composed of a TimeON, TimeOFF and period [[1]
 
 Generally speaking, the TimeON and TimeOFF are created from a threshold that is compared to a counter. Once the threshold value is reached, the PWM is brought to zero. 
 
-In the figure below, the PWM is generated using a left-aligned counter. It is also possible to see a deadtime which can be different from the rising and falling edges.
-
-![image](uploads/03b5660a8d6c9a90cf1812f20c686a29/image.png)
-
-The deadtime can be of multiple formats, as shown in the image below [[1]](https://microchipdeveloper.com/pwr3101:pwm-edge-center-aligned-modes). The length of the deadtime in either the rising or falling edges depends on the application.   
-
-![image](uploads/0450433db7e60e47a9f8b361fb29cd7e/image.png)
-
-The PWM can also be generated using a center-aligned counter, as shown in the figure below [[1]](https://microchipdeveloper.com/pwr3101:pwm-edge-center-aligned-modes).
-
-![image](uploads/7aa98870a9db102eefa8715e0574bd2c/image.png)
-
-Signals can also be phase shifted. The image below shows three signals, where the first and second have different duty cycles while the third also has a phase shift. All signals are center-aligned.
- 
-![image](uploads/9fbe3ccb79e68de32ea4a4e4da7ca31f/image.png) 
 
 In this tutorial, you will generate different types of PWM signals and play around with their characteristics.
 
-
-We will start from the Serial Plot tutorial.
 
 ## Required hardware
 
@@ -44,7 +27,7 @@ We will start from the Serial Plot tutorial.
 
 * Git
 * Visual Studio Code with PlatformIO (see Blinky tutorial)
-* SerialPlot (see SerialPlot tutorial)
+
 
 ## Create the project
 
