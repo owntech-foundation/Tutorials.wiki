@@ -9,7 +9,7 @@
 
 - [Your first code](Spin-tutorials-blinky)
 - [OwnPlot - Visualize your data](Twist-tutorials-SPIN-3-OwnPlot)
-- [Create your first PWM](Spin-pwm-tutorial)
+- [Create your first PWM](PWM-1-generation)
 - [Convert your analog to digital data](Spin-ADC-tutorial)
 - [Manage your GPIO signals](Spin-GPIO-tutorial)
 
