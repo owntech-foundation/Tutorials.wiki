@@ -16,17 +16,9 @@ In many fields, like electrical engineering, duty cycles are important to provid
 * **Deadtime**
 It corresponds to the inactive time between the activation or deactivation of a switch or PWM cycle change.
 
-The deadtime can be of multiple formats, as shown in the image below [[1]](https://microchipdeveloper.com/pwr3101:pwm-edge-center-aligned-modes). The length of the deadtime in either the rising or falling edges depends on the application.   
+The deadtime can be of multiple formats, as shown in the image below.(https://microchipdeveloper.com/pwr3101:pwm-edge-center-aligned-modes). The length of the deadtime in either the rising or falling edges depends on the application.   
 
 ![image](uploads/0450433db7e60e47a9f8b361fb29cd7e/image.png)
-
-The PWM can also be generated using a center-aligned counter, as shown in the figure below [[1]](https://microchipdeveloper.com/pwr3101:pwm-edge-center-aligned-modes).
-
-![image](uploads/7aa98870a9db102eefa8715e0574bd2c/image.png)
-
-Signals can also be phase shifted. The image below shows three signals, where the first and second have different duty cycles while the third also has a phase shift. All signals are center-aligned.
- 
-![image](uploads/9fbe3ccb79e68de32ea4a4e4da7ca31f/image.png) 
 
 
 Required hardware
