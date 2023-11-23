@@ -10,8 +10,7 @@ Background
 In our case, PWM is used to control the converter voltage. The principle is to create a logic signal (0 or 1), raising or lowering the voltage. The average value of this signal corresponds to the voltage we want to obtain.
 
 * **What is a duty cycle ?** 
-The cyclic time is the ratio between the active state and the period the system is closed or open. It is the mathematical tool of PWM. The average of its duty cycle gives the voltage value.
-![rapport-cyclique](uploads/fbbe2bfb55cc0972d8406ac4c62cbd1f/rapport-cyclique.png)
+The cyclic time is the ratio between the active state and the period the system is closed or open. It is the mathematical tool of PWM. The average of its duty cycle gives the voltage value.![duty-cycle](uploads/99ac05f73a27f962878443f713dc6658/duty-cycle.png)
 In many fields, like electrical engineering, duty cycles are important to provide power efficiently and effectively for a specific situation. Many applications of motors, physical electronics, and even music use something called pulse width modulation or PWM to control the duty cycle and the necessary applied power (which can be referred to as input voltage or current). The duty factor plays a key role in representing the ratio of on time and off time for a given power supply.
 
 * We will start from the [OwnPlot](Twist-tutorials-SPIN-3-OwnPlot) tutorial.
