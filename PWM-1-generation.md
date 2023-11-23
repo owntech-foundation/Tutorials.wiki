@@ -6,17 +6,17 @@ The goal of this tutorial is to use the SPIN to generate a PWM signal and tweak 
 
 The PWM signal is at the core of the control of power electronics systems. Generating and modulating the PWM is highly dependent on the application, which may require specific tweaks to the signal's properties. 
 
-At its very basic, a PWM signal is composed of a TON, TOFF and period [[1]](https://microchipdeveloper.com/pwr3101:pwm-edge-center-aligned-modes). 
+At its very basic, a PWM signal is composed of a TimeON, TimeOFF and period [[1]](https://microchipdeveloper.com/pwr3101:pwm-edge-center-aligned-modes). 
 
 ![image](uploads/ce437c94e70d873ac5c3de470c32cc5f/image.png)  
 
-Generally speaking, the TON and TOFF are created from a threshold that is compared to a counter. Once the threshold value is reached, the PWM is brought to zero. 
+Generally speaking, the TimeON and TimeOFF are created from a threshold that is compared to a counter. Once the threshold value is reached, the PWM is brought to zero. 
 
 In the figure below, the PWM is generated using a left-aligned counter. It is also possible to see a deadtime which can be different from the rising and falling edges.
 
 ![image](uploads/03b5660a8d6c9a90cf1812f20c686a29/image.png)
 
-The deadtime can be of multiple formats, as shown in the image below [[1]](https://microchipdeveloper.com/pwr3101:pwm-edge-center-aligned-modes). The lenght of the deadtime in either the rising or falling edges depends on the application.   
+The deadtime can be of multiple formats, as shown in the image below [[1]](https://microchipdeveloper.com/pwr3101:pwm-edge-center-aligned-modes). The length of the deadtime in either the rising or falling edges depends on the application.   
 
 ![image](uploads/0450433db7e60e47a9f8b361fb29cd7e/image.png)
 
