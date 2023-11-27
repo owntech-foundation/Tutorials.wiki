@@ -45,9 +45,11 @@ This digital stack is divided into several blocks. Each block has its own differ
 You will find a communication, an application and a control loop in your 'main.cpp' file.
 What are they used for ?
 
-- **Communication loop:** handles data exchanges with the outside world, be it you, the user, or other power modules. It operates on a millisecond scale;
-- **Application loop:** Deploys the application to which you wish to associate your module. In practice, this translates into a state machine. This layer operates on the scale of a hundred microseconds;
-- **Control loop:** Follows up commands and retrieves analog data from the converter. This layer operates to the nearest ten microseconds.
+- **Control loop:** This is the main task of the on-board software. It is synchronized with the clock frequency at 200 kHz, for a periodicity of 50 μs (modifiable). It follows up commands and retrieves analog data from the converter. It is in this task that the input setpoint is sent, the data is acquired, the acquired values are saved and the control is calculated.
+- - **Application loop:** Deploys the application to which you wish to associate your module. In practice, this translates into a state machine. This layer operates on the scale of a hundred microseconds and is an asynchronous task. It displays the values read by the board on the Visual Studio Code IDE console.
+- **Communication loop:** It handles data exchanges with the outside world, be it you, the user, or other power modules. It operates on a millisecond scale. is also an asynchronous task, but with no defined periodicity. It waits for the user to press a key in order to call up methods depending on the key. It is used to modify the operating status of the TWIST board or other functions such as modifying the duty cycle and resetting stored values.
+
+Don't worry if everything isn't clear at the moment - we'll come back to it as we go along.
 
 For this section, **we won't use the control loop,** as we won't use the power features yet.
 
@@ -184,4 +186,4 @@ That’s it!
 - 2023.07.10: Luiz Villa
 - 2023.10.01: Mathilde Longuet
 - 2023.10.18: Luiz Villa
- 
+- 2023.11.27: Mathilde Longuet
