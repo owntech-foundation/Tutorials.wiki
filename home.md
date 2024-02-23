@@ -3,7 +3,6 @@ Welcome to the Home page of OwnTech Tutorials Wiki!
 * Owntech Boards tutorials:
   * Twist board : learn how to set up your power converter
   * Spin board : learn how to send signals with your power controller
-  * Feeder board : 
   * Ownverter board : learn how to use your three-phase inverter
 
 
