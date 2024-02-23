@@ -7,7 +7,7 @@ The previous tutorial need to be completed.
 Required hardware
 ------------------
 
-    * TWIST `v_1_1_2` and/or SPIN 'v_0_9'
+    * TWIST and/or SPIN
     * STLinkV3
     * PC 64-bits (windows or linux)
 
@@ -48,29 +48,30 @@ In `src/main.cpp`, in the section `USER VARIABLE DECLARATIONS`, do not modify an
 
 2. Configure the hardware peripherals
 
-In `src/main.cpp`, in the function `setup_hardware()`, check that we load the version `TWIST_v_1_1_2` of the TWIST using the `setBoardVersion()` function and that the console is activated for exchanging messages via serial with the `console_init()` function.
-If you don't set up either of these, the microcontroller OS - called Zephyr - will crash.
+In `src/main.cpp`, in the function `setup_routine()`, check that : 
+- We load the version of the TWIST using the `setBoardVersion()` function, use `TWIST_v_1_1_2` by default
+- The console is activated for exchanging messages via serial with the `console_init()` function.
+- That the communication and application task are initialized 
 
-```c
-void setup_hardware(){
-    hwConfig.setBoardVersion(TWIST_v_1_1_2);
-    console_init();
-}
-```
-
-3. Configure the software scheduling
-
-In `src/main.cpp`, in the function `setup_software()`, check that the communication and application tasks are initialized.
-
-```c
-void setup_software()
+```cpp
+void setup_routine()
 {
-    application_task_number = scheduling.defineAsynchronousTask(loop_application_task);
-    communication_task_number = scheduling.defineAsynchronousTask(loop_communication_task);
-    scheduling.startAsynchronousTask(application_task_number);
-    scheduling.startAsynchronousTask(communication_task_number);
+    console_init();
+
+    // Setup the hardware first
+    spin.version.setBoardVersion(TWIST_v_1_1_2);
+
+    // Then declare tasks
+    uint32_t app_task_number = task.createBackground(loop_application_task);
+    uint32_t comm_task_number = task.createBackground(loop_communication_task);
+    //task.createCritical(loop_critical_task, 500); // Uncomment if you use the critical task
+
+    // Finally, start tasks
+    task.startBackground(app_task_number);
+    task.startBackground(comm_task_number);
+    //task.startCritical(); // Uncomment if you use the critical task
 }
-```
+``` 
 
 4. Loop communication task
 
@@ -121,21 +122,21 @@ void loop_communication_task()
 Let's create an application task that turns the LED1 ON or OFF depending on the mode. In `src/main.cpp`, in the function `loop_application_task()`, add the following code.
 
 ```c
-void loop_application_task()
+void loop_background_task()
 {
     if(mode==IDLEMODE) {
-        hwConfig.setLedOff();
+        spin.led.turnOff();
 
     }else if(mode==SERIALMODE) {
-        hwConfig.setLedOn();
+        spin.led.turnOn();
     }        
-    scheduling.suspendCurrentTaskMs(100); 
+    task.suspendBackgroundMs(100); 
 }
 ```
 
-6. Loop control task
+6. Loop critical task
 
-In `src/main.cpp`, in the `loop_control_task()` function, do not modify anything. This control task will remain empty for this tutorial.
+In `src/main.cpp`, in the `loop_critical_task()` function, do not modify anything. This control task will remain empty for this tutorial.
 
 7. Connect hardware (see environment tutorial)
 
