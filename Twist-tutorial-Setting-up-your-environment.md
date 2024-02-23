@@ -38,16 +38,17 @@ Here is how to setup the work environment:
 **If you are on linux and PlatformIO do not find the python path, you can launch the following command :**
 **'''sudo apt install python3-venv'''**
 
-5. In Platform.io, select "Clone Git Project ". PlatformIO will automatically open a field in which you can type `https://gitlab.laas.fr/owntech/power-api/core.git` and press enter. PlatformIO will ask you in which folder to clone the project. Choose the folder you have created previously. A pop up will appear asking if you trust the authors. You can trust us. :smile:\
+5. In Platform.io, select "Clone Git Project ". PlatformIO will automatically open a field in which you can type `https://gitlab.laas.fr/owntech/tutorials.git` and press enter. PlatformIO will ask you in which folder to clone the project. Choose the folder you have created previously. A pop up will appear asking if you trust the authors. You can trust us. :smile:\
    :warning: Make sure that the name of the cloned project has no space in its path as it would create issues.
 
 ![Blinky step4 - clone the git repository](https://github.com/owntech-foundation/Tutorials/wiki/uploads/0c45b57436ef6436232d8d7372bde24a/image.png)
 
 
 
-6. Make sure you are on the `main` branch of the Git project. You should see the following file tree.
+6. Make sure you are on the `empty_canvas_V2` branch of the Git project. You should see the following file tree.
 
-![Blinky step 5 - File tree and empty_canvas branch](https://github.com/owntech-foundation/Tutorials/assets/158479138/6219c804-fcd8-4838-a6bf-fde8d99cee0e)
+![Blinky step 5 - File tree and empty_canvas branch](https://github.com/owntech-foundation/Tutorials/assets/158479138/452e73b9-ddb4-44c0-9e5a-ea373c806be7)
+
 
 Setup the hardware
 -------------
