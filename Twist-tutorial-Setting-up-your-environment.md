@@ -5,7 +5,7 @@ The goal of this tutorial is to setup your environment, learn how to compile a c
 
 Required hardware
 ------------------
-- Twist `v_1_1_2` or SPIN 'v_0_9'
+- Twist or SPIN
 - STLinkV3
 - PC 64-bits (windows or linux)
 
@@ -35,18 +35,19 @@ Here is how to setup the work environment:
 
 
 4. In Visual Studio code, on the left side menu, click on PlatformIO icon ![platformio_icon](uploads/36e8f436ff07d405604188cfe2fef4d6/image.png)! Pro tip: if the alien icon does not show up spontaneously, wait for a few more seconds, then press F1 key and type platformio home.
-If you are on linux and PlatformIO do not find the python path, you can launch the following command :
-'''sudo apt install python3-venv'''
+**If you are on linux and PlatformIO do not find the python path, you can launch the following command :**
+**'''sudo apt install python3-venv'''**
 
-5. In Platform.io, select "Clone Git Project ". PlatformIO will automatically open a field in which you can type `https://gitlab.laas.fr/owntech/tutorials.git` and press enter. PlatformIO will ask you in which folder to clone the project. Choose the folder you have created previously. A pop up will appear asking if you trust the authors. You can trust us. :smile:\
+5. In Platform.io, select "Clone Git Project ". PlatformIO will automatically open a field in which you can type `https://gitlab.laas.fr/owntech/power-api/core.git` and press enter. PlatformIO will ask you in which folder to clone the project. Choose the folder you have created previously. A pop up will appear asking if you trust the authors. You can trust us. :smile:\
    :warning: Make sure that the name of the cloned project has no space in its path as it would create issues.
 
-![Blinky step4 - clone the git repository](uploads/0c45b57436ef6436232d8d7372bde24a/image.png)
+![Blinky step4 - clone the git repository](https://github.com/owntech-foundation/Tutorials/wiki/uploads/0c45b57436ef6436232d8d7372bde24a/image.png)
 
-6. Make sure you are on the `empty_canvas` branch of the Git project. You should see the following file tree.
 
-![Blinky step 5 - File tree and empty_canvas branch](uploads/5e19869f0c10679c246455d55f785739/image.png)
 
+6. Make sure you are on the `main` branch of the Git project. You should see the following file tree.
+
+![Blinky step 5 - File tree and empty_canvas branch](https://github.com/owntech-foundation/Tutorials/assets/158479138/6219c804-fcd8-4838-a6bf-fde8d99cee0e)
 
 Setup the hardware
 -------------
@@ -58,6 +59,8 @@ Now we will connect your TWIST board to the PC.
 9. Connect the micro-JTAG connector of the SPIN to the PC through to the STLinkV3. Connect the STLinkV3 to USB to power it. The leds PWR and COM of the STLinkV3 should be ON.
 
 ![connection_twist_board](uploads/4ee3e1c3b03b83e403f1693ae22ae63e/connection_twist_board.jpg)
+
+**Remarks** : You don't need to use the stlinkV3 if the SPIN has a bootloader installed. To check this, press on the button reset first then boot. If the LED turns on this means that the SPIN has a bootloader allowing you to flash code with only a usb-c cable.
 
 Build and Upload
 ------------
