@@ -73,7 +73,7 @@ Build and Upload
 :warning: For Linux users, you may have the LIBUSB_ERROR_ACCESS error when uploading to the board, check your udev permissions: <https://community.platformio.org/t/stm32-vs-code-mbed-upload-issue-error-libusb-open-failed-with-libusb-error-access-error-open-failed/10650>
 
 12. The LED1 of the SPIN should blink as in the image below. 
-You can change the blinking frequency by modifying the input of the `scheduling.suspendCurrentTaskMs(100)` function in the file src/main.cpp.
+You can change the blinking frequency by modifying the input of the `task.suspendBackgroundMs(1000)` function in the file src/main.cpp.
 
 <img src="uploads/dff15216a4a746874ebb74c770000ede/folder.png" width="200" height="300" />
 
