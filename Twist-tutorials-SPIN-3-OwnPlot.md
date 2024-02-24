@@ -5,7 +5,7 @@ This tutorial aims to learn to use Ownplot, our graphical interface. This will a
 
 Required hardware
 -----------------
-* TWIST `v_1_1_2`
+* TWIST
 * STLinkV3 
 * PC 64-bits (windows or linux)
 
@@ -62,15 +62,11 @@ static uint32_t counter = 0; //counter variable
 
 ```
 
-4. Configure the hardware peripherals
+4. Configure the hardware peripherals and the software scheduling
 
-In `src/main.cpp`, in the `setup_hardware()`, do not modify anything.
+In `src/main.cpp`, in the `setup_routine()`, do not modify anything.
 
-5. Configure the software scheduling
-
-In `src/main.cpp`, in the `setup_software()`, do not modify anything.
-
-6. Loop communication task
+5. Loop communication task
 
 In the communication task, you will create the possibility of increasing or decreasing the `counter` dummy variable via the Serial Interface.
 
@@ -113,7 +109,7 @@ void loop_communication_task()
 }
 ```  
 
-7. Loop application task
+6. Loop application task
 
 The application task will print the value in the `counter` dummy variable whenever the `SERIALMODE` is ON.
 
@@ -134,9 +130,9 @@ void loop_application_task()
 }
 ```
 
-8. Loop control task
+8. Loop critical task
 
-In `src/main.cpp`, in the `loop_control_task()` function, do not modify anything. This control task will remain empty for this tutorial.
+In `src/main.cpp`, in the `loop_critical_task()` function, do not modify anything. This control task will remain empty for this tutorial.
 
 9. Connect hardware
 
