@@ -182,14 +182,14 @@ void loop_application_task()
 }
 ```
 
-7. Loop control task
+7. Loop critical task
 
 The control task will turn on/off the power conversion and send the duty cycle to the power converter.
 
 In `src/main.cpp`, in the function `loop_control_task()`, paste the following code. It states that if either the `IDLEMODE` or `SERIALMODE` are on, the power conversion stops. If `POWERMODE` is on, then the power conversion resumes and the duty cycle is sent to the drivers and to the power hardware.
 
 ```c
-void loop_control_task()
+void loop_critical_task()
 {
     if(mode==IDLEMODE || mode==SERIALMODE) 
     {
