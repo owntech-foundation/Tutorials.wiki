@@ -170,15 +170,14 @@ In `src/main.cpp`, in the function `loop_application_task()`, paste the followin
 ```c
 void loop_application_task()
 {
-    while(1){
-        if(mode==IDLEMODE) {
-            hwConfig.setLedOff();
-        }else if(mode==SERIALMODE || mode==POWERMODE) {
-            hwConfig.setLedOn();
-            printk("%f \n", duty_cycle);
-        }        
-        k_msleep(100);    
-    }
+    if(mode==IDLEMODE) {
+        spin.led.turnOff();
+
+    }else if(mode==SERIALMODE || mode==POWERMODE) {
+        spin.led.turnOn();
+        printk("%f \n", duty_cycle);
+    }        
+    task.suspendBackgroundMs(100); 
 }
 ```
 
