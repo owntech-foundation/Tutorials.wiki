@@ -122,7 +122,7 @@ void loop_communication_task()
 Let's create an application task that turns the LED1 ON or OFF depending on the mode. In `src/main.cpp`, in the function `loop_application_task()`, add the following code.
 
 ```c
-void loop_background_task()
+void loop_application_task()
 {
     if(mode==IDLEMODE) {
         spin.led.turnOff();
