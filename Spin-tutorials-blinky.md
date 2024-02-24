@@ -73,7 +73,7 @@ void setup_routine()
 }
 ``` 
 
-4. Loop communication task
+3. Loop communication task
 
 To define the communication task, we implement a communication loop function that will treat the characters it receives via the serial port. Each character will be associated with a different mode.
 
