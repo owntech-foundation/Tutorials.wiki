@@ -71,32 +71,30 @@ static bool pwm_enable = false; //[bool] state of the PWM (ctrl task)
 static uint32_t control_task_period = 50; //[us] period of the control task
 ```
 
-5. Configure the hardware peripherals
+5. Configure the hardware peripherals and the software scheduling
 
-In `src/main.cpp`, in the `setup_hardware()` function, paste the code below. It initializes the buck mode. The Twist converter has two legs which can be operated independently or interleaved. In this example, the legs will be interleaved, which means both will share the total current flowing through the power converter. Both legs are set to work on buck mode. This is done with the function `power.initAllBuck()`.
+In `src/main.cpp`, in the `setup_routine()` function, paste the code below. It initializes the buck mode. The Twist converter has two legs which can be operated independently or interleaved. In this example, the legs will be interleaved, which means both will share the total current flowing through the power converter. Both legs are set to work on buck mode. This is done with the function `initAllBuck()`. It also starts the control task, the communication task and the application task. Due to its time criticality, the control task has a precise period and not a priority as the others.
+
 
 ```c
-void setup_hardware(){
-    hwConfig.setBoardVersion(TWIST_v_1_1_2); 
-    power.initAllBuck(VOLTAGE_MODE);
+void setup_routine(){
     console_init();
-}
-```
 
-5. Configure the software scheduling
+    // Setup the hardware first
+    spin.version.setBoardVersion(SPIN_v_1_0);
 
-In `src/main.cpp`, in the function `setup_software()`, paste the code below. It starts the control task, the communication task and the application task. Due to its time criticity, the control task has a precise period and not a priority as the others.
+    // Buck mode initialization
+    twist.initAllBuck();
 
-```c
-void setup_software()
-{
-    application_task_number =  scheduling.defineAsynchronousTask(loop_application_task);
-    communication_task_number = scheduling.defineAsynchronousTask(loop_communication_task);
-    scheduling.defineUninterruptibleSynchronousTask(&loop_control_task, control_task_period);
+    // Then declare tasks
+    uint32_t app_task_number = task.createBackground(loop_application_task);
+    uint32_t comm_task_number = task.createBackground(loop_communication_task);
+    task.createCritical(loop_critical_task, 500); // Uncomment if you use the critical task
 
-    scheduling.startAsynchronousTask(application_task_number);
-    scheduling.startAsynchronousTask(communication_task_number);
-    scheduling.startUninterruptibleSynchronousTask();
+    // Finally, start tasks
+    task.startBackground(app_task_number);
+    task.startBackground(comm_task_number);
+    task.startCritical(); // Uncomment if you use the critical task
 
 }
 ```
@@ -174,39 +172,39 @@ In `src/main.cpp`, in the function `loop_application_task()`, paste the followin
 void loop_application_task()
 {
     if(mode==IDLEMODE) {
-        hwConfig.setLedOff();
+        spin.led.turnOff();
+
     }else if(mode==SERIALMODE || mode==POWERMODE) {
-        hwConfig.setLedOn();
+        spin.led.turnOn();
         printk("%f \n", duty_cycle);
     }        
-    scheduling.suspendCurrentTaskMs(100);    
+    task.suspendBackgroundMs(100); 
 }
 ```
 
-8. Loop control task
+8. Loop critical task
 
-The control task will turn on/off the power conversion and send the duty cycle to the TWIST power block.
+The critical task will turn on/off the power conversion and send the duty cycle to the TWIST power block.
 
 In `src/main.cpp`, in the function `loop_control_task()`, paste the following code. It states that if either the `IDLEMODE` or `SERIALMODE` are on, the power conversion stops. If `POWERMODE` is on, then the power conversion resumes and the duty cycle is sent to the drivers and to the power hardware.
 
 ```c
-void loop_control_task()
+void loop_critical_task()
 {
-    //loop control task code goes here
     if(mode==IDLEMODE || mode==SERIALMODE) 
     {
         pwm_enable = false;
-        power.stopAll(); // stop all legs
+        twist.stopAll()
     }
     else if(mode==POWERMODE) 
     {
-        if(!pwm_enable) {//if not the power are not already started
+        if(!pwm_enable) {
             pwm_enable = true;
-            power.startAll(); // start all legs
+            twist.startAll();
         }
 
         //Sends the PWM to the switches
-        power.setAllDutyCycle(duty_cycle); // set duty cycle for all legs
+        twist.setAllDutyCycle(duty_cycle);
     }
 }
 ```
