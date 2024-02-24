@@ -18,7 +18,7 @@ In this tutorial, you will generate different types of PWM signals and play arou
 
 ## Required hardware
 
-* SPIN `v_0_9`
+* SPIN
 * STLinkV3
 * PC 64-bits (windows or linux)
 * Oscilloscope 
@@ -61,36 +61,41 @@ static bool pwm_enable = false; //[bool] state of the PWM (ctrl task)
 static uint32_t control_task_period = 50; //[us] period of the control task
 ```
 
-4. Configure the hardware peripherals
+4. Configure the hardware peripherals and the software scheduling
 
-In `src/main.cpp`, in the `setup_hardware()` function, paste the code below. It initializes the pwm for TIMA and TIMC. Their pinout will be shown below. Both timers will be in the buck convention, where the upper pwm is the reference duty cycle. This is done by calling the `hwConfig.initIndependentMode(buck, buck);`.
+In `src/main.cpp`, in the `setup_routine()` function, paste the code below. It initializes the pwm for PWMA and PWMC. Their pinout will be shown below. It also starts the critical task, the communication task and the application task. Due to its time criticity, the control task has a precise period and not a priority as the others.
 
 ```c
-void setup_hardware(){
-    hwConfig.setBoardVersion(SPIN_v_0_9);
-    hwConfig.initIndependentMode(buck, buck);
-    hwConfig.setLeg1DeadTime(50, 25); // sets the dead time of leg 1 as 50 and 25 ns respectively
-    hwConfig.setLeg2DeadTime(25, 50); // sets the dead time of leg 2 as 50 and 25 ns respectively
-    hwConfig.setLeg2PhaseShift(90); // sets the phase shift of leg 2 in relation to leg 1 in degrees
-  
+void setup_routine(){
     console_init();
+
+    // Setup the hardware first
+    spin.version.setBoardVersion(SPIN_v_1_0);
+
+    // PWM initialization 
+    spin.pwm.setFrequency(200000); // frequency initializiation
+    
+    spin.pwm.initUnit(PWMA); // PWMA init
+    spin.pwm.initUnit(PWMB); // PWMA init
+
+    spin.pwm.setDeadTime(PWMA, 50, 25); // sets the dead time of leg 1 as 50 and 25 ns respectively
+    spin.pwm.setDeadTime(PWMB, 25, 50); // sets the dead time of leg 2 as 50 and 25 ns respectively
+
+    spin.pwm.setPhaseShift(PWMB, 90); // sets the phase shift of leg 2 in relation to leg 1 in degrees
+
+    // Then declare tasks
+    uint32_t app_task_number = task.createBackground(loop_application_task);
+    uint32_t comm_task_number = task.createBackground(loop_communication_task);
+    task.createCritical(loop_critical_task, 500); // Uncomment if you use the critical task
+
+    // Finally, start tasks
+    task.startBackground(app_task_number);
+    task.startBackground(comm_task_number);
+    task.startCritical(); // Uncomment if you use the critical task
 }
 ```
 
-5. Configure the software scheduling
-
-In `src/main.cpp`, in the function `setup_software()`, paste the code below. It starts the control task, the communication task and the application task. Due to its time criticity, the control task has a precise period and not a priority as the others.
-
-```c
-void setup_software()
-{
-    scheduling.startControlTask(loop_control_task, control_task_period);
-    scheduling.startCommunicationTask(loop_communication_task,COMMUNICATION_THREAD_PRIORITY);
-    scheduling.startApplicationTask(loop_application_task,APPLICATION_THREAD_PRIORITY);
-}
-```
-
-6. Loop communication task
+5. Loop communication task
 
 In the communication task, in comparison to the SerialPlot tutorial, we change the commands to update the `duty cycle` instead of the `counter` variable. We also add a new mode, called `POWERMODE`.
 
@@ -156,7 +161,7 @@ void loop_communication_task()
 }
 ```
 
-7. Loop application task
+6. Loop application task
 
 The application task will print the value of `duty cycle`.
 
@@ -177,7 +182,7 @@ void loop_application_task()
 }
 ```
 
-8. Loop control task
+7. Loop control task
 
 The control task will turn on/off the power conversion and send the duty cycle to the power converter.
 
@@ -189,25 +194,25 @@ void loop_control_task()
     if(mode==IDLEMODE || mode==SERIALMODE) 
     {
         pwm_enable = false;
-        hwConfig.setLeg1Off();
-        hwConfig.setLeg2Off();
+        spin.pwm.stopDualOutput(PWMA);
+        spin.pwm.stopDualOutput(PWMB);
     }
     else if(mode==POWERMODE) 
     {
         if(!pwm_enable) {
             pwm_enable = true;
-            hwConfig.setLeg1On();
-            hwConfig.setLeg2On();
+        spin.pwm.startDualOutput(PWMA);
+        spin.pwm.startDualOutput(PWMB);
         }
 
         //Sends the PWM to the switches
-	hwConfig.setLeg1DutyCycle(duty_cycle);
-        hwConfig.setLeg2DutyCycle(duty_cycle);
+        spin.pwm.setDutyCycle(PWMA, duty_cycle);
+        spin.pwm.setDutyCycle(PWMB, duty_cycle);
     }
 }
 ```
 
-9. Connect hardware
+8. Connect hardware
 
 Now we will connect the SPIN board to the PC.
 
@@ -216,7 +221,7 @@ Now we will connect the SPIN board to the PC.
 
 ![set_up](uploads/02d71737538d80950c63ea5c4d85a7cd/set_up.jpg)
 
-10. Build and Upload (![build_icon](uploads/8c9d5f546a08d18e6adbd74b14201e85/image.png)+ ![flash_icon](uploads/70f715c948a6c97571532026e5e4be5d/image.png)).
+9. Build and Upload (![build_icon](uploads/8c9d5f546a08d18e6adbd74b14201e85/image.png)+ ![flash_icon](uploads/70f715c948a6c97571532026e5e4be5d/image.png)).
 11. In the bottom toolbar, click on the Serial Monitor icon ![serial_icon](uploads/69891c89ab7339ebfe09d1d94cfca49e/image.png). Select it and press the `h` key. Press the `p` key, you should see the current value of `duty cycle` on the Serial Monitor. Remember to click on the `open` button in SerialPlot to liberate the serial interface.
 
 ### Expected outputs
