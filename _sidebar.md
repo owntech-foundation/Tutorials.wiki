@@ -31,10 +31,8 @@
 - [DC/AC 1 - Open-loop PWM control](AC-1-open-loop)
 - [DC/AC 1b - Open-loop PWM control](AC-1b-open-loop)
 -->
-
-## [Twist on Independent mode](Twist-independent-mode)
-
 <!--
+## [Twist on Independent mode](Twist-independent-mode)
 ## [2 Twists communicating](Twist-communication-mode)
 -->
 
