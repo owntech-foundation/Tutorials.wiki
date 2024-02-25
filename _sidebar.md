@@ -15,8 +15,11 @@
 - [Manage your GPIO signals](Spin-GPIO-tutorial)
 -->
 
+<!--  OLD VERSION 
 # [Twist - Power Tutorials](Power-Tutorials)
+-->
 
+# Twist - Power Tutorials
 ## [Twist on Buck mode](Twist-buck-mode)
 
 - [Control your power with PWM](Twist-Buck-1-Open-loop-PWM)
