@@ -8,7 +8,6 @@ Required hardware
 ------------------
 
     * TWIST and/or SPIN
-    * STLinkV3
     * PC 64-bits (windows or linux)
 
 
