@@ -3,9 +3,15 @@
 - [OwnTech Base Concepts](OwnTech-Base-Concepts)
 ## [Owntech environment](owntech-environment)
 - [Setting up your VSCode environment](Twist-tutorial-Setting-up-your-environment)
+<!--
 - [Setting up your Matlab environment](Setting-up-your-matlab-environment)
+-->
 
+<!--
 # [Spin - Microcontroller Tutorials](Spin-tutorials)
+-->
+# Spin - Microcontroller Tutorials
+## Basic SPIN Tutorials
 
 - [Your first code](Spin-tutorials-blinky)
 - [OwnPlot - Visualize your data](Twist-tutorials-SPIN-3-OwnPlot)
