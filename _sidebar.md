@@ -18,7 +18,7 @@
 ## Basic SPIN Tutorials
 
 - [Your first code](Spin-tutorials-blinky)
-- [OwnPlot - Visualize your data](Twist-tutorials-SPIN-3-OwnPlot)
+- [OwnPlot - Visualize your data](OwnPlot)
 - [Using the Power API](PWM-1-generation)
 <!--
 - [Convert your analog to digital data](Spin-ADC-tutorial)
