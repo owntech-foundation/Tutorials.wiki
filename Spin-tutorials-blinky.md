@@ -20,11 +20,10 @@ Required software
 Understand the code architecture
 --------------------
 Let's have a bit of an explanation before going further.
-Inside the micro-controller you are using, there is a digital stack.
+Inside the SPIN board that you are using, there is a digital stack.
 This digital stack is divided into several blocks. Each block has its own different execution time as represented in the figure below.
 
-
-![SPIN-digital-stack](uploads/c2fbbcc69348b1ac09ff862bd77761e7/digital-bloc.png)
+![SPIN-digital-stack](https://github.com/owntech-foundation/Tutorials/assets/25325731/48b998d9-6c44-4a13-9f31-46e06f4f9541)
 
 
 You will find a communication, an application and a control loop in your 'main.cpp' file.
