@@ -19,7 +19,9 @@
 
 - [Your first code](Blinkylinky)
 - [OwnPlot - Visualize your data](OwnPlot)
+<!--
 - [Using the Power API](PWM-1-generation)
+-->
 <!--
 - [Convert your analog to digital data](Spin-ADC-tutorial)
 - [Manage your GPIO signals](Spin-GPIO-tutorial)
