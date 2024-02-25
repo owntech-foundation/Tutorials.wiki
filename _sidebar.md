@@ -17,7 +17,7 @@
 # Spin - Microcontroller Tutorials
 ## Basic SPIN Tutorials
 
-- [Your first code](Spin-tutorials-blinky)
+- [Your first code](Blinkylinky)
 - [OwnPlot - Visualize your data](OwnPlot)
 - [Using the Power API](PWM-1-generation)
 <!--
