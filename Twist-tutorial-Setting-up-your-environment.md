@@ -6,7 +6,6 @@ The goal of this tutorial is to setup your environment, learn how to compile a c
 Required hardware
 ------------------
 - Twist or SPIN
-- STLinkV3
 - PC 64-bits (windows or linux)
 
 Required software
@@ -57,27 +56,19 @@ Now we will connect your TWIST board to the PC.
 
 8. Connect the USB-C cable to the SPIN as shown in the picture below to supply it with power. The LED2 of the SPIN should be ON.
 
-9. Connect the micro-JTAG connector of the SPIN to the PC through to the STLinkV3. Connect the STLinkV3 to USB to power it. The leds PWR and COM of the STLinkV3 should be ON.
-
 ![twist_board_USB_connexion](https://github.com/owntech-foundation/Tutorials/assets/25325731/fb6f6d26-d9a2-495b-9d68-4319d05cbc94)
-
-**Remarks** : You don't need to use the stlinkV3 if the SPIN has a bootloader installed. To check this, press on the button reset first then boot. If the LED turns on this means that the SPIN has a bootloader allowing you to flash code with only a usb-c cable.
 
 Build and Upload
 ------------
 
-10. In the bottom menu, click on the Build icon ![build_icon](uploads/8c9d5f546a08d18e6adbd74b14201e85/image.png). This will launch the compilation of the code. If this is the first time that you compile, Visual Studio Code will download several extensions that are required to write the code onto OwnTech’s microprocessor. When the compilation is completed, you should see \[SUCCESS\] in the terminal.
+9. In the bottom menu, click on the Build icon ![build_icon](uploads/8c9d5f546a08d18e6adbd74b14201e85/image.png). This will launch the compilation of the code. If this is the first time that you compile, Visual Studio Code will download several extensions that are required to write the code onto OwnTech’s microprocessor. When the compilation is completed, you should see \[SUCCESS\] in the terminal.
 
-11. In the bottom menu, click on the Upload icon ![flash_icon](uploads/70f715c948a6c97571532026e5e4be5d/image.png). This will flash the compiled code on the microcontroller. When the process is completed, you should see \[SUCCESS\] in the terminal.
+10. In the bottom menu, click on the Upload icon ![flash_icon](uploads/70f715c948a6c97571532026e5e4be5d/image.png). This will flash the compiled code on the microcontroller. When the process is completed, you should see \[SUCCESS\] in the terminal.
 
 :warning: For Linux users, you may have the LIBUSB_ERROR_ACCESS error when uploading to the board, check your udev permissions: <https://community.platformio.org/t/stm32-vs-code-mbed-upload-issue-error-libusb-open-failed-with-libusb-error-access-error-open-failed/10650>
 
-12. The LED1 of the SPIN should blink as in the image below. 
+11. The LED1 of the SPIN should blink. 
 You can change the blinking frequency by modifying the input of the `task.suspendBackgroundMs(1000)` function in the file src/main.cpp.
-
-
-
-![serial_icon](uploads/dff15216a4a746874ebb74c770000ede/folder.png)
 
 13. In the bottom toolbar, click on the Serial Monitor icon ![serial_icon](uploads/69891c89ab7339ebfe09d1d94cfca49e/image.png). The SPIN is printing “Hello world!” in the terminal.
 
@@ -86,7 +77,7 @@ That’s it!
 
 **Contributors**
 
-
+- 2024.02.24: Ayoub Farah, Luiz Villa
 - 2021.11.04: Loïc Quéval, Romain Delpoux, Adrien Prévost
 - 2021.11.07: Luiz Villa, Antoine Boche
 - 2022.01.24: Luiz Villa, Adrien Prevost, Loïc Quéval
