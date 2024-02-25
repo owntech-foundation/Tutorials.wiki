@@ -24,8 +24,7 @@ The deadtime can be of multiple formats, as shown in the image below.(https://mi
 Required hardware
 -----------
 
-* TWIST `v_1_1_2` or higher
-* STLinkV3
+* TWIST `v_1_3` or higher
 * PC 64-bits (windows or linux)
 * DC power supply (48 V, 2 A)
 * Resistive load
@@ -35,8 +34,8 @@ Required software
 -------------
 
 * Git
-* Visual Studio Code with PlatformIO (see [first](Twist-tutorial-Setting-up-your-environment) tutorial)
-* OwnPlot (see [OwnPlot](Twist-tutorials-SPIN-3-OwnPlot) tutorial)
+* Visual Studio Code with PlatformIO (see [first](Setting-up-your-environment) tutorial)
+* OwnPlot (see [OwnPlot](OwnPlot) tutorial)
 
 
 Create the project
