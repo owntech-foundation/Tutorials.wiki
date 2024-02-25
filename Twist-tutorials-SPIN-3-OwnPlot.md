@@ -13,7 +13,7 @@ Required software
 * Git
 * Visual Studio Code with PlatformIO (see Blinky tutorial)
 
-We will use OwnPlot to monitor variables. Download OwnPlot by going to https://github.com/owntech-foundation/OwnPlot/releases. Scroll down a bit and you will arrive at the page below.
+We will use OwnPlot to monitor variables. Download OwnPlot by going to https://github.com/owntech-foundation/OwnPlot/releases. Scroll down a bit and you will arrive at the page below. (You will download V0.6.0)
 
 ![ownplot_page](uploads/f624d00a10b742a34f338da012d5aca7/ownplot_page.png)
 
@@ -33,7 +33,7 @@ Launch OwnPlot. Here is how it looks like when open.
 Create the project
 -----------------
 
-1. Let's go back to VSCode for a while. In the side menu, click on the Source Control button, Which will open a new menu.
+1. Let's go back to VSCode. In the side menu, click on the Source Control button, Which will open a new menu.
 
 ![source_control_button](uploads/c2be0f2d4dcd3a5d7171e8f2b75777ec/source_control_button.png)
 You can see that the only changes on your code are located at the main.cpp file. We are going to commit these changes as to keep track of our progress.
@@ -75,7 +75,7 @@ void loop_communication_task()
     switch (received_serial_char) {
         case 'h':
             //----------SERIAL INTERFACE MENU-----------------------
-        printk(" _____________________________________\n");
+            printk(" _____________________________________\n");
             printk("|     ------- MENU ---------          |\n");
             printk("|     press i : idle mode             |\n");
             printk("|     press s : serial mode           |\n");
@@ -115,14 +115,14 @@ In `src/main.cpp`, in the function `loop_application_task()`, add the following 
 void loop_application_task()
 {
     if(mode==IDLEMODE) {
-        hwConfig.setLedOff();
+        spin.led.turnOff();
 
     }else if(mode==SERIALMODE) {
-        hwConfig.setLedOn();
+        spin.led.turnOn();
         printk("%d\n", counter);
     }
     
-    scheduling.suspendCurrentTaskMs(100); 
+    task.suspendBackgroundMs(100); 
 }
 ```
 
