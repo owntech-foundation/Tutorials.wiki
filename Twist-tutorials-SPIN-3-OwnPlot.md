@@ -12,9 +12,6 @@ Required software
 ----------------
 * Git
 * Visual Studio Code with PlatformIO (see Blinky tutorial)
-* Source control extension from VSCode:
-
-![source_control_extension](uploads/859b839ea49d379e262ab6a90d3086b3/source_control_extension.png)
 
 We will use OwnPlot to monitor variables. Download OwnPlot by going to https://github.com/owntech-foundation/OwnPlot/releases. Scroll down a bit and you will arrive at the page below.
 
