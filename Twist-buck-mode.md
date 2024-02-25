@@ -6,12 +6,14 @@ In this tutorial part, you will learn how to use the TWIST as a buck converter v
 Electrical information
 -------------
 The TWIST will be configured in a buck configuration. Its NGND switch will be ON and its legs will be interleaved, as shown below.
-![twist-buck-elec](uploads/c83212053743a69fe44d483ccdd83e6d/twist-buck-elec.png)
+![twist_circuit_diagram](https://github.com/owntech-foundation/Tutorials/assets/25325731/a5980de9-5351-437f-a925-fa126dd42e57)
 > The connections and circuit of the TWIST board together with its duty cycle.
 
 Connections
 --------------
 For that purpose, you will need a laboratory power supplies to feed your TWIST.
+![twist_connection_diagram](https://github.com/owntech-foundation/Tutorials/assets/25325731/1a526682-daf1-42fe-9851-c004d7ca351b)
+> The electrical connections of the TWIST board with a power supply and a load.
 
 ![branchement](uploads/1ccc13bfb8f0560c554b8f21289e6942/branchement.png)
 The power source has to be connected with one cable to the Power connectors (in red) and one to the ground (in blue).
