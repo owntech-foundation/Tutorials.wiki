@@ -29,13 +29,10 @@ This digital stack is divided into several blocks. Each block has its own differ
 You will find a communication, an application and a control loop in your 'main.cpp' file.
 What are they used for ?
 
-- **Control loop:** This is the main task of the on-board software. It is synchronized with the clock frequency at 200 kHz, for a periodicity of 50 μs (modifiable). It follows up commands and retrieves analog data from the converter. It is in this task that the input setpoint is sent, the data is acquired, the acquired values are saved and the control is calculated.
-- **Application loop:** Deploys the application to which you wish to associate your module. In practice, this translates into a state machine. This layer operates on the scale of a hundred microseconds and is an asynchronous task. It displays the values read by the board on the Visual Studio Code IDE console.
-- **Communication loop:** It handles data exchanges with the outside world, be it you, the user, or other power modules. It operates on a millisecond scale. is also an asynchronous task, but with no defined periodicity. It waits for the user to press a key in order to call up methods depending on the key. It is used to modify the operating status of the TWIST board or other functions such as modifying the duty cycle and resetting stored values.
+- **Critital task:** This is the critical task of the on-board software. It is synchronized with the clock frequency at 200 kHz, for a periodicity of 50 μs (modifiable). It follows up commands and retrieves analog data from the converter. It is in this task that the input setpoint is sent, the data is acquired, the acquired values are saved and the control is calculated.
+- **Background tasks:** Deploys non-critical code you wish to run in your Twist board. In practice, you can have multiple tasks handling anything from state machines to communication tasks with the outside. In our example we will have an application task operating on the scale of a hundred miliseconds. It will display values on the Serial Monitor of Visual Studio Code IDE console.
 
-Don't worry if everything isn't clear at the moment - we'll come back to it as we go along.
-
-For this section, **we won't use the control loop,** as we won't use the power features yet.
+For this example, **we won't use the critical task,** as we won't use the power features yet.
 
 Modify the code 
 ---------------
@@ -47,9 +44,9 @@ In `src/main.cpp`, in the section `USER VARIABLE DECLARATIONS`, do not modify an
 2. Configure the hardware peripherals
 
 In `src/main.cpp`, in the function `setup_routine()`, check that : 
-- We load the version of the TWIST using the `setBoardVersion()` function, use `TWIST_v_1_1_2` by default
+- We load the version of the TWIST using the `spin.version.setBoardVersion(TWIST_v_1_3)` function, use `TWIST_v_1_3` by default
 - The console is activated for exchanging messages via serial with the `console_init()` function.
-- That the communication and application task are initialized 
+- That there the two background tasks communication and application are initialized 
 
 ```cpp
 void setup_routine()
@@ -57,7 +54,7 @@ void setup_routine()
     console_init();
 
     // Setup the hardware first
-    spin.version.setBoardVersion(TWIST_v_1_1_2);
+    spin.version.setBoardVersion(TWIST_v_1_3);
 
     // Then declare tasks
     uint32_t app_task_number = task.createBackground(loop_application_task);
@@ -139,10 +136,8 @@ In `src/main.cpp`, in the `loop_critical_task()` function, do not modify anythin
 7. Connect hardware (see environment tutorial)
 
 * Connect the USB power supply cable. The LED2 of the SPIN should be ON.
-* Connect the micro-JTAG connector of the SPIN to the PC through to the STLinkV3.
 
-![connection_twist_board](uploads/4ee3e1c3b03b83e403f1693ae22ae63e/connection_twist_board.jpg)
-
+![twist_board_USB_connexion](https://github.com/owntech-foundation/Tutorials/assets/25325731/fb6f6d26-d9a2-495b-9d68-4319d05cbc94)
 
 8. Build and Upload (![build_icon](uploads/8c9d5f546a08d18e6adbd74b14201e85/image.png)+ ![flash_icon](uploads/70f715c948a6c97571532026e5e4be5d/image.png)).
 15. In the bottom toolbar, click on the Serial Monitor icon ![serial_icon](uploads/69891c89ab7339ebfe09d1d94cfca49e/image.png). Select it and press the `h` key.
@@ -160,6 +155,7 @@ That’s it!
 
 **Contributors**
 
+- 2024.02.25: Luiz Villa, Ayoub Farah
 - 2021.11.04: Romain Delpoux, Loïc Quéval, Adrien Prévost
 - 2021.11.07: Luiz Villa, Antoine Boche
 - 2022.01.24: Luiz Villa, Adrien Prevost, Loïc Quéval
