@@ -36,21 +36,9 @@ You can see that the only changes on your code are located at the 'main.cpp' fil
 
 3. Click on the `+` button on the right side of the `main.cpp` file to "stage" the changes. You can add a comment to explain what these changes are useful for. It is good practice to describe your changes when you commit them in git. Click on the `+ Commit` button. Your work has now been committed. We can come back to it later if necessary.
 
-![staged_changes_buck_1_tutorial](uploads/977c670292f82bb8657fba12542b3a34/staged_changes_buck_1_tutorial.png)
+![staged_changes_ownplot_tutorial](uploads/69ae9b5a0f6491fc0ff4cef789ac2477/staged_changes_ownplot_tutorial.png)
 
-> Staged changes for the buck 1 tutorial
-
-4. Click on the `buck-1` branch on the bottom left of the screen and create a new branch called "buck-2".
-
-![buck-2_new_branch](uploads/4d989a2f67e560474e0c845732041dce/buck-2_new_branch.png)
-
-> Enter the name of your new branch `buck-2`
-
-5. In the bottom menu, check that you are now in the `buck-2` branch.
-
-![buck-2_new_branch_bottom](uploads/23e2b7029a74cef3b06d0bcc298b874a/buck-2_new_branch_bottom.png)
-
-> Check the bottom of your screen to verify in which branch you are
+> Staged changes for the previous tutorial
 
 Step-by-step implementation
 -----------
