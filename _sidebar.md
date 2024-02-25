@@ -1,7 +1,11 @@
 # [Tutorial Home](home)
 
 - [OwnTech Base Concepts](OwnTech-Base-Concepts)
+
+<!--
 ## [Owntech environment](owntech-environment)
+-->
+## Owntech environment
 - [Setting up your VSCode environment](Twist-tutorial-Setting-up-your-environment)
 <!--
 - [Setting up your Matlab environment](Setting-up-your-matlab-environment)
