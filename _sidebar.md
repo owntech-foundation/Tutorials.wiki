@@ -17,7 +17,7 @@
 # Spin - Microcontroller Tutorials
 ## Basic SPIN Tutorials
 
-- [Your first code](Blinkylinky)
+- [Your first code](Blinky)
 - [OwnPlot - Visualize your data](OwnPlot)
 <!--
 - [Using the Power API](PWM-1-generation)
@@ -34,7 +34,7 @@
 # Twist - Power Tutorials
 ## [Twist on Buck mode](Twist-buck-mode)
 
-- [Control your power with PWM](Twist-Buck-1-Open-loop-PWM)
+- [Control your power with PWM](Open-loop-PWM)
 - [Activate measurements](Twist-Buck-2-Measurements)
 - [Control your output voltage](Twist-Buck-3-Closed-loop-voltage-mode)
 
