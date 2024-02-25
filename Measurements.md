@@ -5,14 +5,13 @@ The goal of this tutorial is to activate the measurements on the TWIST board, ac
 
 We will measure the low-side voltage 1 and 2, the low-side currents 1 and 2, the high-side voltage and the high-side current. All will be observed using the OwnPlot application.
 
-![buck-elec-diag](uploads/68d952a9358cd16f9f86d2a240634d36/buck-elec-diag.png)
-> Converter on Buck mode: in red are the currents and the black arrows are the voltages
+![image](https://github.com/owntech-foundation/Tutorials/assets/25325731/d135676e-008d-4fd8-9ea3-feefcc8bee57)
+> Converter on Buck mode: in red are the currents and the voltages are measured by the capacitors
 
 Required hardware
 -------
 
-* TWIST `v_1_1_2`
-* STLinkV3
+* TWIST `v_1_3`
 * PC 64-bits (windows or linux)
 * DC power supply (40 V, 2 A)
 * Resistive load
@@ -25,10 +24,17 @@ Required software
 * OwnPlot
 
 Create the project
---------
-1. We will create the project by copying the `buck-1` tutorial in a new branch, that will be called `buck_2`.
-2. In the side menu, click on the Source Control button, Which will open a new menu ![source_control_button](uploads/c2be0f2d4dcd3a5d7171e8f2b75777ec/source_control_button.png). You can see that the only changes on your code are located at the main.cpp file. We are going to commit these changes to keep track of our progress.
-3. Click on the `+` button on the right side of the `main.cpp` file to "stage" the changes. You can add a comment to explain what these changes are useful for. It is good practice to describe your changes when you commit them in git. Click on the `+ Commit` button.
+--------------
+
+1. We save our progress by committing our work. 
+
+2. In the side menu, click on the Source Control button, which will open a new menu.
+
+![source_control_button](uploads/c2be0f2d4dcd3a5d7171e8f2b75777ec/source_control_button.png)
+
+You can see that the only changes on your code are located at the 'main.cpp' file. We are going to commit these changes as to keep track of our progress.
+
+3. Click on the `+` button on the right side of the `main.cpp` file to "stage" the changes. You can add a comment to explain what these changes are useful for. It is good practice to describe your changes when you commit them in git. Click on the `+ Commit` button. Your work has now been committed. We can come back to it later if necessary.
 
 ![staged_changes_buck_1_tutorial](uploads/977c670292f82bb8657fba12542b3a34/staged_changes_buck_1_tutorial.png)
 
