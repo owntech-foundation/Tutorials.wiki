@@ -2,8 +2,7 @@ The goal of this tutorial is to use the TWIST in order to lower the output volta
 
 Required Hardware
 --------------
-* TWIST v_1_1_2 or later
-* STLinkV3
+* TWIST v_1_3 or later
 * PC 64-bits (windows or linux)
 * DC power supply (48 V, 2 A)
 * Resistive load
@@ -20,33 +19,29 @@ Step-by-step implementation
 
 0 - Owntech.ini
 
-First, go to the owntech.ini file under the main.cpp file and decomment line 18. As shown in the image below. It will automatically download the pid library that will be used in this tutorial.
-![owntechini](uploads/70e2b750334b690f56bd2095752d0454/owntechini.png)
+First, go to the `platformio.ini` file on the root, near the LICENSE file and uncomment line 45. As shown in the image below. It will automatically download the pid library that will be used in this tutorial.
+![platformio.ini manipulation](https://github.com/owntech-foundation/Tutorials/assets/25325731/988c5517-737a-4eb5-b654-ec3e90b340be)
+
 
 1- You can copy the following code :
 ```c
 //-------------OWNTECH DRIVERS-------------------
-#include "HardwareConfiguration.h"
-#include "DataAcquisition.h"
-#include "Scheduling.h"
-#include "power.h"
+#include "SpinAPI.h"
+#include "TaskAPI.h"
+#include "TwistAPI.h"
+#include "DataAPI.h"
 #include "opalib_control_pid.h"
 
 //------------ZEPHYR DRIVERS----------------------
 #include "console/console.h"
 
 //--------------SETUP FUNCTIONS DECLARATION-------------------
-void setup_hardware(); //setups the hardware peripherals of the system
-void setup_software(); //setups the scheduling of the software and the control method
+void setup_routine(); // Setups the hardware and software of the system
 
-//-------------LOOP FUNCTIONS DECLARATION----------------------
-void loop_communication_task(); //code to be executed in the slow communication task
-void loop_application_task();   //code to be executed in the fast application task
-void loop_control_task();       //code to be executed in real-time at 20kHz
-
-int8_t communication_task_number; //holds the number of the communication task
-int8_t application_task_number; //holds the number of the application task
-
+//--------------LOOP FUNCTIONS DECLARATION--------------------
+void loop_application_task();   // Code to be executed in the background task
+void loop_communication_task();   // Code to be executed in the background task
+void loop_control_task();     // Code to be executed in real time in the critical task
 
 enum serial_interface_menu_mode //LIST OF POSSIBLE MODES FOR THE OWNTECH CONVERTER
 {
@@ -69,11 +64,11 @@ static uint32_t control_task_period = 50; //[us] period of the control task
 //Measurement data
 static float32_t V1_low_value; //store value of V1_low (app task)
 static float32_t V2_low_value; //store value of V2_low (app task)
-static float32_t Vhigh_value; //store value of Vhigh (app task)
+static float32_t V_high_value; //store value of Vhigh (app task)
 
-static float32_t i1_low_value; //store value of i1_low (app task)
-static float32_t i2_low_value; //store value of i2_low (app task)
-static float32_t ihigh_value; //store value of ihigh (app task)
+static float32_t I1_low_value; //store value of i1_low (app task)
+static float32_t I2_low_value; //store value of i2_low (app task)
+static float32_t I_high_value; //store value of ihigh (app task)
 
 static float32_t meas_data; //temp storage meas value (ctrl task)
 //
@@ -85,32 +80,49 @@ static float32_t ki = 2.86;
 static float32_t kd = 0.0;
 
 //---------------SETUP FUNCTIONS----------------------------------
-void setup_hardware()
+void setup_routine()
 {
-    hwConfig.setBoardVersion(TWIST_v_1_1_2);
-    power.initAllBuck();
-    dataAcquisition.enableTwistDefaultChannels();
-    console_init();
-    //setup your hardware here
-}
+    data.enableTwistDefaultChannels();
+    spin.version.setBoardVersion(SPIN_v_0_9);
+    twist.setVersion(shield_TWIST_V1_3);
+    twist.initLegBuck(LEG1);
+    twist.initLegBuck(LEG2);
 
-void setup_software()
-{
-    //opalib_control_init_interleaved_pid(kp, ki, kd, control_task_period);
-    dataAcquisition.setParameters(V1_LOW,0.045022,-91.679);
-    dataAcquisition.setParameters(V2_LOW,0.044907,-91.430);
-    dataAcquisition.setParameters(V_HIGH,0.066457,-0.279);
-    dataAcquisition.setParameters(I1_LOW,0.004563,-9.367);
-    dataAcquisition.setParameters(I2_LOW,0.005507,-11.351);
-    dataAcquisition.setParameters(I_HIGH,0.005171,-10.597);
+    float32_t GV1 = 0.044301359147286994;
+    float32_t OV1 = -89.8291125470221;
+    float32_t GV2 = 0.043891466731813246;
+    float32_t OV2 = -89.01321095039089;
+    float32_t GVH = 0.029777494874229947;
+    float32_t OVH = 0.12805533844297656;
 
-    application_task_number = scheduling.defineAsynchronousTask(loop_application_task);
-    communication_task_number = scheduling.defineAsynchronousTask(loop_communication_task);
-    scheduling.defineUninterruptibleSynchronousTask(&loop_control_task,control_task_period);
+    float32_t GI1 = 0.005510045850270965;
+    float32_t OI1 = -11.298753103344417;
+    float32_t GI2 = 0.005569903739753797;
+    float32_t OI2 = -11.47851441455354;
+    float32_t GIH = 0.0052774398156665;
+    float32_t OIH = -10.864400298536168;
 
-    scheduling.startAsynchronousTask(application_task_number);
-    scheduling.startAsynchronousTask(communication_task_number);
-    scheduling.startUninterruptibleSynchronousTask();
+    data.setParameters(V1_LOW, GV1, OV1);
+    data.setParameters(V2_LOW, GV2, OV2);
+    data.setParameters(V_HIGH, GVH, OVH);
+
+    data.setParameters(I1_LOW, GI1, OI1);
+    data.setParameters(I2_LOW, GI2, OI2);
+    data.setParameters(I_HIGH, GIH, OIH);
+
+    spin.gpio.setPin(LEG1_CAPA_DGND);
+    spin.gpio.setPin(LEG2_CAPA_DGND);
+
+    uint8_t AppTask_num = task.createBackground(loop_application_task);
+    uint8_t CommTask_num = task.createBackground(loop_communication_task);
+    task.createCritical(&loop_control_task, control_task_period);
+
+    opalib_control_init_leg1_pid(kp, ki, kd, control_task_period);
+    opalib_control_init_leg2_pid(kp, ki, kd, control_task_period);
+
+    task.startBackground(AppTask_num);
+    task.startBackground(CommTask_num);
+    task.startCritical();
 }
 
 //---------------LOOP FUNCTIONS----------------------------------
@@ -168,13 +180,13 @@ void loop_communication_task()
 void loop_application_task()
 {
     if(mode==IDLEMODE) {
-        hwConfig.setLedOff();
+        spin.led.turnOff();
     }else if(mode==SERIALMODE) {
-        hwConfig.setLedOn();
+        spin.led.turnOn();
     }else if(mode==POWERMODE) {
-        hwConfig.setLedOn();
+        spin.led.toggle();
     }else if(mode==BUCKMODE) {
-        hwConfig.setLedOn();
+        spin.led.turnOn();
         if(cpt_step==10) voltage_reference = 15;
         if(cpt_step==20) {
             voltage_reference = 10;
@@ -187,49 +199,55 @@ void loop_application_task()
     printk("%f:", Vhigh_value);
     printk("%f:", V1_low_value);
     printk("%f:", V2_low_value);
-    printk("%f:", ihigh_value);
-    printk("%f:", i1_low_value);
-    printk("%f\n", i2_low_value);
+    printk("%f:", I_high_value);
+    printk("%f:", I1_low_value);
+    printk("%f\n", I2_low_value);
 
-    scheduling.suspendCurrentTaskMs(100);    
+    task.suspendBackgroundMs(100); 
 }
 
 
 void loop_control_task()
 {
-    meas_data = dataAcquisition.getLatest(V_HIGH);
-    if(meas_data!=NO_VALUE) Vhigh_value = meas_data;
+    meas_data = data.getLatest(V1_LOW);
+    if (meas_data != NO_VALUE)
+        V1_low_value = meas_data;
 
-    meas_data = dataAcquisition.getLatest(V1_LOW);
-    if(meas_data!=NO_VALUE) V1_low_value = meas_data;
+    meas_data = data.getLatest(V2_LOW);
+    if (meas_data != NO_VALUE)
+        V2_low_value = meas_data;
 
-    meas_data = dataAcquisition.getLatest(V2_LOW);
-    if(meas_data!=NO_VALUE) V2_low_value= meas_data;
+    meas_data = data.getLatest(V_HIGH);
+    if (meas_data != NO_VALUE)
+        V_high_value = meas_data;
 
-    meas_data = dataAcquisition.getLatest(I_HIGH);
-    if(meas_data!=NO_VALUE) ihigh_value = meas_data;
+    meas_data = data.getLatest(I1_LOW);
+    if (meas_data != NO_VALUE)
+        I1_low_value = meas_data;
 
-    meas_data = dataAcquisition.getLatest(I1_LOW);
-    if(meas_data!=NO_VALUE) i1_low_value = meas_data;
+    meas_data = data.getLatest(I2_LOW);
+    if (meas_data != NO_VALUE)
+        I2_low_value = meas_data;
 
-    meas_data = dataAcquisition.getLatest(I2_LOW);
-    if(meas_data!=NO_VALUE) i2_low_value = meas_data;
+    meas_data = data.getLatest(I_HIGH);
+    if (meas_data != NO_VALUE)
+        I_high_value = meas_data;
 
     if(mode==IDLEMODE || mode==SERIALMODE) {
          pwm_enable = false;
-         power.stopAll();
+         twist.stopAll();
 
     }else if(mode==POWERMODE || mode==BUCKMODE) {
 
         if(!pwm_enable) {
             pwm_enable = true;
-            power.startAll();
+            twist.startAll();
         }
     if(mode==BUCKMODE){
         duty_cycle = opalib_control_interleaved_pid_calculation(voltage_reference, V1_low_value);
     }
     //Sends the PWM to the switches
-    power.setAllDutyCycle(duty_cycle);
+    twist.setAllDutyCycle(duty_cycle);
     }
 }
 
@@ -240,8 +258,7 @@ void loop_control_task()
 
 void main(void)
 {
-    setup_hardware();
-    setup_software();
+    setup_routine();
 }
 ```
 Code explanation
@@ -256,33 +273,21 @@ To setup hardware, software, functions and different power mode we will use.
 
 4- User variable description
 * The 'voltage_reference' is the output voltage you are willing
-* The 'cpt-step' is a counter used for ???
-* duty_cyle & duty-cycle_step :  a-t-on besoin de ces params en boucle fermé ??
-* 'kp'
-* 'ki'
-* 'kd'
-* The measurement data are used to vizualise your voltage and current data.  The 'high' postfix refers to your input voltage or current. The 'high' postfix refers to your output voltage or current. ?? pk deux sorties alors qu'on a les bras en interleaved?
+* The 'cpt-step' is a counter used for creating a step on the voltage reference
+* duty_cycle & duty-cycle_step :  they define the parameters for the closed loop control of the power converter.
+* The measurement data are used to visualize your voltage and current data.  The 'high' postfix refers to your input voltage or current. The 'high' postfix refers to your output voltage or current. 
 
 4 - Setup functions
 
-* 'hwConfig.setBoardVersion()'  to setup your converter and version. ?? que faire si un autre convertisseur que twist et 02 ?
-* 'power.initAllBuck()' to setup that your power legs will be used in an interleaved mode to lower your output voltage. If you are willing to use other power functions, or use your legs separetely, please refer to the [Power API](Modules/Power-API).
-* dataAcquisition.enableTwistDefaultChannels ??
-* 'console_init()'
-* 'dataAcquisition.setParameters()' to setup measurement tools. 
-* Communication, application and control task : we will describe their role below. For the setup section you have ton notice that the control task is a synchronous task, while the communication and application task have their own timeline to work.
-
-5 - Communication lopp: handles data exchanges with the outside world, be it you, the user, or other power modules. It operates on a millisecond scale. In this function, you can write the user interface you will need.
-
-6 - Application task: Deploys the application to which you wish to associate your module. In practice, this translates into a state machine. This layer operates on the scale of a hundred microseconds.
-In this task, ou will define the behaviour you need your converter to apply. ?? pourquoi le votlatge mode change en fonction du compteur ? pourquoi on définit la vitesse d'execution ici ?
-
-7 - Control task : Follows up commands and retrieves analog data from the converter. This layer operates to the nearest ten microseconds. 
-* The 'meas_data' variable is used to verify that the 
-?? est-ce qu'on devrait as faire ça de manière cacher pour pas rajouter de la gestion d'erreur aux yeux de l'utilisateur (qui n'en a pas l'utilité?)
-* Here will be defined our power usage. The power conversion defined above will be started here with power.startAll() function, depending on the mode choosen (buck and power). 
-* In the buck mode, our duty cycle is calculated by one our librairies. The duty cycle is calculated regarding the input voltage and the willen output voltage with the 'opalib_control_interleaved_pid_calculation()' function.
-* The control task then send the PWM message to all the switeches with the 'power.setAllDutyCycle()' function.
+* 'spin.version.setBoardVersion(SPIN_v_0_9);'  to setup your spin version. `twist.setVersion(shield_TWIST_V1_3);` does the same for the twist board. 
+* 'twist.initAllBuck()' to setup that your power legs will be used in an interleaved mode to lower your output voltage. 
+* data.enableTwistDefaultChannels will enable the default channel configuration of the twist board as covered in the [Measurements](Measurements) tutorial
+* 'console_init()' initializes serial communication
+* 'data.setParameters(V1_LOW, GV1, OV1);' to setup gain and offset for each measurement of the board. 
+* The 'meas_data' variable is used to verify that the measurement has succeeded. 
+* Here will be defined our power usage. The power conversion defined above will be started here with `twist.startAll()` function, depending on the mode choosen (`BUCKMODE` or `POWERMODE`). 
+* In the buck mode, our duty cycle is calculated by one our librairies. The duty cycle is calculated regarding the input voltage and the reference output voltage with the 'opalib_control_interleaved_pid_calculation()' function.
+* The control task then send the duty cycle value to all the switches with the 'set.setAllDutyCycle(duty_cycle)' function.
 
 Convert your power
 --------
