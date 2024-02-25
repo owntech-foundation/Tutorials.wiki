@@ -43,7 +43,7 @@
 -->
 ## Twist on Inverter Mode
 
-- [Twist on inverter Mode - Open-loop PWM control](Inverter-Mode-open-loop)
+- [Twist on inverter Mode - Open-loop PWM control](Inverter-mode-open-loop)
 <!--
 - [DC/AC tutorials](AC-tutorials)
 - [DC/AC 1 - Open-loop PWM control](AC-1-open-loop)
