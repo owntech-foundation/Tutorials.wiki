@@ -36,7 +36,10 @@
 - [Activate measurements](Twist-Buck-2-Measurements)
 - [Control your output voltage](Twist-Buck-3-Closed-loop-voltage-mode)
 
+<!--
 ## [Twist on Inverter Mode](Twist-inverter-mode)
+-->
+## Twist on Inverter Mode
 
 - [Twist on inverter Mode 1 - Open-loop PWM control](Twist-Inverter-1-open-loop)
 <!--
