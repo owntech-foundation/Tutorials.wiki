@@ -130,9 +130,9 @@ void loop_application_task()
 }
 ```
 
-11. Define the control task
+11. Define the critical task
 
-In `src/main.cpp`, in the function `loop_control_task()`, add the following code. We want to retrieve all measurements by calling the `dataAcquisition.getLatest(XXXX);` where XXXX is replaced by the name of the variable of interest. There are six possible names : 
+In `src/main.cpp`, in the function `loop_critical_task()`, add the following code. We want to retrieve all measurements by calling the `dataAcquisition.getLatest(XXXX);` where XXXX is replaced by the name of the variable of interest. There are six possible names : 
 * V_HIGH - For the high-side voltage
 * V1_LOW - For the low-side 1 voltage
 * V2_LOW - For the low-side 2 voltage
