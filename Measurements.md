@@ -36,14 +36,10 @@ You can see that the only changes on your code are located at the 'main.cpp' fil
 
 3. Click on the `+` button on the right side of the `main.cpp` file to "stage" the changes. You can add a comment to explain what these changes are useful for. It is good practice to describe your changes when you commit them in git. Click on the `+ Commit` button. Your work has now been committed. We can come back to it later if necessary.
 
-![staged_changes_ownplot_tutorial](uploads/69ae9b5a0f6491fc0ff4cef789ac2477/staged_changes_ownplot_tutorial.png)
-
-> Staged changes for the previous tutorial
-
 Step-by-step implementation
 -----------
 
-6. Define the variables
+4. Define the variables
 
 In `src/main.cpp`, in the section `USER VARIABLE DECLARATIONS`, add the variables that will hold the values of the measurements. Keep all the previous variables as well.
 
@@ -66,9 +62,11 @@ static float32_t ihigh_value; //store value of ihigh (app task)
 static float32_t meas_data; //temp storage meas value (ctrl task)
 ```
 
-7. Configure the hardware peripherals
+5. Configure the setup routine
 
-In `src/main.cpp`, in the `setup_hardware()` function, paste the code below. It sets the version of the board, initializes all the measurements channels in default mode, initializes the buck interleaved mode and activates a trigger between the two. The TWIST converter has a total of six measurements, which are here activated on the setup shown in table 1.
+In `src/main.cpp`, in the `setup_routine()` function, paste the code below. It sets the version of the board, initializes all the measurements channels in default mode, initializes the buck interleaved mode and activates a trigger between the two. It also creates and starts all the tasks.
+
+The TWIST converter has a total of six measurements, which are here activated on the setup shown in table 1.
 
 | ADC1 | ADC2 |
 |------|------|
@@ -78,57 +76,47 @@ In `src/main.cpp`, in the `setup_hardware()` function, paste the code below. It 
 > Table 1: Measurements default setup
 
 ```c
-void setup_hardware(){
-    hwConfig.setBoardVersion(TWIST_v_1_1_2);
-    hwConfig.initInterleavedBuckModeCenterAligned();
-    hwConfig.setHrtimAdcTrigInterleaved(0.06);
-    dataAcquisition.enableTwistDefaultChannels();
+void setup_routine(){
     console_init();
+
+    // Setup the hardware first
+    spin.version.setBoardVersion(SPIN_v_1_0);
+
+    //Enable all twist default channels
+    data.enableTwistDefaultChannels();
+
+    // Buck mode initialization
+    twist.initAllBuck();
+
+    // Then declare tasks
+    uint32_t app_task_number = task.createBackground(loop_application_task);
+    uint32_t comm_task_number = task.createBackground(loop_communication_task);
+    task.createCritical(loop_critical_task, 500); // Uncomment if you use the critical task
+
+    // Finally, start tasks
+    task.startBackground(app_task_number);
+    task.startBackground(comm_task_number);
+    task.startCritical(); // Uncomment if you use the critical task
+
 }
 ```
-
-8. Configure the software scheduling
-
-In `src/main.cpp`, in the function `setup_software()`, add this code to setup the right parameters to the board. 
-```c
-void setup_software()
-{
-    dataAcquisition.setParameters(V1_LOW,0.045022,-91.679);
-    dataAcquisition.setParameters(V2_LOW,0.044907,-91.430);
-    dataAcquisition.setParameters(V_HIGH,0.066457,-0.279);
-    dataAcquisition.setParameters(I1_LOW,0.004563,-9.367);
-    dataAcquisition.setParameters(I2_LOW,0.005507,-11.351);
-    dataAcquisition.setParameters(I_HIGH,0.005171,-10.597);
-
-    application_task_number = scheduling.defineAsynchronousTask(loop_application_task);
-    communication_task_number = scheduling.defineAsynchronousTask(loop_communication_task);
-    scheduling.defineUninterruptibleSynchronousTask(&loop_control_task,control_task_period);
-
-    scheduling.startAsynchronousTask(application_task_number);
-    scheduling.startAsynchronousTask(communication_task_number);
-    scheduling.startUninterruptibleSynchronousTask();
-}
-```
-
-
-
-9. Define the communication task
+6. Define the communication task
 
 In `src/main.cpp`, in the function `loop_communication_task()`, do not modify anything.
 
-10. Define the application task
+7. Define the application task
 
-In `src/main.cpp`, in the function `loop_application_task()`, paste the following code. The `IDLEMODE` stops the power flow and turns the LED1 off. The `SERIALMODE` only turns on the LED1. The `POWERMODE` turns the LED1 is ON and the power. The values of all the variables and the `duty_cycle` are constantly printed on the Serial Interface.
+In `src/main.cpp`, in the function `loop_application_task()`, paste the following code. The `IDLEMODE` stops the power flow and turns the LED1 off. The `SERIALMODE` only turns on the LED1. The `POWERMODE` turns the LED1 to toggle mode and the power on. The values of all the variables and the `duty_cycle` are constantly printed on the Serial Interface.
 
 ```c
 void loop_application_task()
 {
     if(mode==IDLEMODE) {
-        hwConfig.setLedOff();
+        spin.led.turnOff();
     }else if(mode==SERIALMODE) {
-        hwConfig.setLedOn();
+        spin.led.turnOn();
     }else if(mode==POWERMODE) {
-        hwConfig.setLedOn();
+        spin.led.toggle();
     }        
     printk("%f:", duty_cycle);
     printk("%f:", Vhigh_value);
@@ -137,7 +125,8 @@ void loop_application_task()
     printk("%f:", ihigh_value);
     printk("%f:", i1_low_value);
     printk("%f\n", i2_low_value);
-    scheduling.suspendCurrentTaskMs(100);     
+
+    task.suspendBackgroundMs(100);     
 }
 ```
 
@@ -158,37 +147,44 @@ Since this is an open-loop mode, the data is not used to control the duty cycle.
 ```c
 void loop_control_task()
 {
-    meas_data = dataAcquisition.getLatest(V_HIGH);
-    if(meas_data!=NO_VALUE) Vhigh_value = meas_data;
+    meas_data = data.getLatest(V1_LOW);
+    if (meas_data != NO_VALUE)
+        V1_low_value = meas_data;
 
-    meas_data = dataAcquisition.getLatest(V1_LOW);
-    if(meas_data!=NO_VALUE) V1_low_value = meas_data;
+    meas_data = data.getLatest(V2_LOW);
+    if (meas_data != NO_VALUE)
+        V2_low_value = meas_data;
 
-    meas_data = dataAcquisition.getLatest(V2_LOW);
-    if(meas_data!=NO_VALUE) V2_low_value= meas_data;
+    meas_data = data.getLatest(V_HIGH);
+    if (meas_data != NO_VALUE)
+        V_high_value = meas_data;
 
-    meas_data = dataAcquisition.getLatest(I_HIGH);
-    if(meas_data!=NO_VALUE) ihigh_value = meas_data;
+    meas_data = data.getLatest(I1_LOW);
+    if (meas_data != NO_VALUE)
+        I1_low_value = meas_data;
 
-    meas_data = dataAcquisition.getLatest(I1_LOW);
-    if(meas_data!=NO_VALUE) i1_low_value = meas_data;
+    meas_data = data.getLatest(I2_LOW);
+    if (meas_data != NO_VALUE)
+        I2_low_value = meas_data;
 
-    meas_data = dataAcquisition.getLatest(I2_LOW);
-    if(meas_data!=NO_VALUE) i2_low_value = meas_data;
+    meas_data = data.getLatest(I_HIGH);
+    if (meas_data != NO_VALUE)
+        I_high_value = meas_data;
+
 
     if(mode==IDLEMODE || mode==SERIALMODE) {
          pwm_enable = false;
-         hwConfig.setInterleavedOff();
+         twist.stopAll();
 
     }else if(mode==POWERMODE) {
 
         if(!pwm_enable) {
             pwm_enable = true;
-            hwConfig.setInterleavedOn();
+            twist.startAll();
         }
 
         //Sends the PWM to the switches
-	hwConfig.setInterleavedDutyCycle(duty_cycle);
+	twist.setAllDutyCycle(duty_cycle);
     }
 }
 
