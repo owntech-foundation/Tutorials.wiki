@@ -20,6 +20,7 @@ Step-by-step implementation
 0 - Owntech.ini
 
 First, go to the `platformio.ini` file on the root, near the LICENSE file and uncomment line 45. As shown in the image below. It will automatically download the pid library that will be used in this tutorial.
+
 ![platformio.ini manipulation](https://github.com/owntech-foundation/Tutorials/assets/25325731/988c5517-737a-4eb5-b654-ec3e90b340be)
 
 
@@ -298,6 +299,7 @@ Now we will connect your TWIST board to the power supply and to the PC via the S
 * Connect the micro-JTAG connector of the SPIN to the PC thanks to the STLinkV3.
 * Switch ON the DC power supply. Choose a voltage between 0 and 48 V.
 
-![branchement](uploads/0cbe51673c411ef52c5709f929bb134b/branchement.png)
+![Twist_setup_buck_mode](uploads/20697cabbddfc02fe3b19fa3facb40da/Twist_setup_buck_mode.png)
+
 Build ![build](uploads/6088c020765b0a05ddbe01eafe3d4c23/build.png) and Upload ![upload](uploads/d95702364bbef691c300feb71865268d/upload.png)
 ??est ce qu'on enleve la partie power ?
