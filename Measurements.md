@@ -5,7 +5,7 @@ The goal of this tutorial is to activate the measurements on the TWIST board, ac
 
 We will measure the low-side voltage 1 and 2, the low-side currents 1 and 2, the high-side voltage and the high-side current. All will be observed using the OwnPlot application.
 
-![image](https://github.com/owntech-foundation/Tutorials/assets/25325731/d135676e-008d-4fd8-9ea3-feefcc8bee57)
+![Converter measurements](https://github.com/owntech-foundation/Tutorials/assets/25325731/3901d850-7cd9-40e1-a55f-619f7a123e27)
 > Converter on Buck mode: in red are the currents and the voltages are measured by the capacitors
 
 Required hardware
