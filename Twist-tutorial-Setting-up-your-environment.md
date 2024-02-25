@@ -75,9 +75,7 @@ Build and Upload
 12. The LED1 of the SPIN should blink as in the image below. 
 You can change the blinking frequency by modifying the input of the `task.suspendBackgroundMs(1000)` function in the file src/main.cpp.
 
-<img src="uploads/dff15216a4a746874ebb74c770000ede/folder.png" width="200" height="300" />
-
-
+![twist_board_USB_connexion](https://github.com/owntech-foundation/Tutorials/assets/25325731/fb6f6d26-d9a2-495b-9d68-4319d05cbc94)
 
 
 
