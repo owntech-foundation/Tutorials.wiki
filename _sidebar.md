@@ -35,15 +35,15 @@
 ## [Twist on Buck mode](Twist-buck-mode)
 
 - [Control your power with PWM](Open-loop-PWM)
-- [Activate measurements](Twist-Buck-2-Measurements)
-- [Control your output voltage](Twist-Buck-3-Closed-loop-voltage-mode)
+- [Activate measurements](Measurements)
+- [Control your output voltage](Closed-loop-voltage-mode)
 
 <!--
 ## [Twist on Inverter Mode](Twist-inverter-mode)
 -->
 ## Twist on Inverter Mode
 
-- [Twist on inverter Mode 1 - Open-loop PWM control](Twist-Inverter-1-open-loop)
+- [Twist on inverter Mode - Open-loop PWM control](Inverter-Mode-open-loop)
 <!--
 - [DC/AC tutorials](AC-tutorials)
 - [DC/AC 1 - Open-loop PWM control](AC-1-open-loop)
