@@ -210,7 +210,7 @@ void loop_critical_task()
 
 9. Connect hardware
 
-Now we will connect your TWIST board to the power supply and to the PC via the STLink.
+Now we will connect your TWIST board to the power supply and to the PC via the USBC cable.
 
 * Connect the pins Vhigh and GND of the TWIST to the DC power supply (set its current limitation at 1A).
 * Connect the pins VLow1, Vlow2 and GND of the TWIST to a resistive load.
@@ -240,6 +240,7 @@ That’s it!
 
 **Contributors**
 
+- 2024.02.25: Luiz Villa, Ayoub Farah
 - 2021.11.04: Romain Delpoux, Loïc Quéval, Adrien Prévost
 - 2021.11.07: Luiz Villa, Antoine Boche
 - 2022.01.24: Luiz Villa, Loïc Quéval
