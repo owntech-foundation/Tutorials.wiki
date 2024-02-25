@@ -59,7 +59,7 @@ Now we will connect your TWIST board to the PC.
 
 9. Connect the micro-JTAG connector of the SPIN to the PC through to the STLinkV3. Connect the STLinkV3 to USB to power it. The leds PWR and COM of the STLinkV3 should be ON.
 
-![connection_twist_board](uploads/4ee3e1c3b03b83e403f1693ae22ae63e/connection_twist_board.jpg)
+![twist_board_USB_connexion](https://github.com/owntech-foundation/Tutorials/assets/25325731/fb6f6d26-d9a2-495b-9d68-4319d05cbc94)
 
 **Remarks** : You don't need to use the stlinkV3 if the SPIN has a bootloader installed. To check this, press on the button reset first then boot. If the LED turns on this means that the SPIN has a bootloader allowing you to flash code with only a usb-c cable.
 
@@ -74,8 +74,6 @@ Build and Upload
 
 12. The LED1 of the SPIN should blink as in the image below. 
 You can change the blinking frequency by modifying the input of the `task.suspendBackgroundMs(1000)` function in the file src/main.cpp.
-
-![twist_board_USB_connexion](https://github.com/owntech-foundation/Tutorials/assets/25325731/fb6f6d26-d9a2-495b-9d68-4319d05cbc94)
 
 
 
