@@ -6,7 +6,6 @@ This tutorial aims to learn to use Ownplot, our graphical interface. This will a
 Required hardware
 -----------------
 * TWIST
-* STLinkV3 
 * PC 64-bits (windows or linux)
 
 Required software
