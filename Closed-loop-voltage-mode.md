@@ -24,8 +24,9 @@ First, go to the `platformio.ini` file on the root, near the LICENSE file and un
 ![platformio.ini manipulation](https://github.com/owntech-foundation/Tutorials/assets/25325731/988c5517-737a-4eb5-b654-ec3e90b340be)
 
 
-1- You can copy the following code :
-```c
+1. Use the following main.cpp code to deploy your closed loop voltage source. 
+
+```cpp
 //-------------OWNTECH DRIVERS-------------------
 #include "SpinAPI.h"
 #include "TaskAPI.h"
@@ -265,20 +266,20 @@ void main(void)
 Code explanation
 ----
 
-2 - Drivers
+2. Drivers
 * The Owntech drivers allows you to use our power API and all-made up libraries.
 * The Zephyr libraries use the API from the Real-Time OS (RTOS) we are using to manage tasks on the microcontroller
 
-3- Declaration
+3. Declaration
 To setup hardware, software, functions and different power mode we will use.
 
-4- User variable description
+4. User variable description
 * The 'voltage_reference' is the output voltage you are willing
 * The 'cpt-step' is a counter used for creating a step on the voltage reference
 * duty_cycle & duty-cycle_step :  they define the parameters for the closed loop control of the power converter.
 * The measurement data are used to visualize your voltage and current data.  The 'high' postfix refers to your input voltage or current. The 'high' postfix refers to your output voltage or current. 
 
-4 - Setup functions
+5. Setup functions
 
 * 'spin.version.setBoardVersion(SPIN_v_0_9);'  to setup your spin version. `twist.setVersion(shield_TWIST_V1_3);` does the same for the twist board. 
 * 'twist.initAllBuck()' to setup that your power legs will be used in an interleaved mode to lower your output voltage. 
@@ -292,7 +293,7 @@ To setup hardware, software, functions and different power mode we will use.
 
 Convert your power
 --------
-Now we will connect your TWIST board to the power supply and to the PC via the STLink.
+6. Now we will connect your TWIST board to the power supply and to the PC via the STLink.
 
 * Connect the pins Vhigh and GND of the TWIST to the DC power supply (set its current limitation at 1 A).
 * Connect the pins VLow1, Vlow2 and GND of the TWIST to a resistive load.
@@ -301,5 +302,6 @@ Now we will connect your TWIST board to the power supply and to the PC via the S
 
 ![Twist_setup_buck_mode](uploads/20697cabbddfc02fe3b19fa3facb40da/Twist_setup_buck_mode.png)
 
-Build ![build](uploads/6088c020765b0a05ddbe01eafe3d4c23/build.png) and Upload ![upload](uploads/d95702364bbef691c300feb71865268d/upload.png)
-??est ce qu'on enleve la partie power ?
+7. Build ![build](uploads/6088c020765b0a05ddbe01eafe3d4c23/build.png) and Upload ![upload](uploads/d95702364bbef691c300feb71865268d/upload.png)
+
+8. Use OwnPlot or Serial Monitor to visualize the data and control your power. 
