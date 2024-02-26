@@ -193,7 +193,7 @@ void loop_critical_task()
     if(mode==IDLEMODE || mode==SERIALMODE) 
     {
         pwm_enable = false;
-        twist.stopAll()
+        twist.stopAll();
     }
     else if(mode==POWERMODE) 
     {
