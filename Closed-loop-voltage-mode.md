@@ -293,11 +293,11 @@ To setup hardware, software, functions and different power mode we will use.
 
 Convert your power
 --------
-6. Now we will connect your TWIST board to the power supply and to the PC via the STLink.
+6. Now we will connect your TWIST board to the power supply and to the PC via the USBC.
 
 * Connect the pins Vhigh and GND of the TWIST to the DC power supply (set its current limitation at 1 A).
 * Connect the pins VLow1, Vlow2 and GND of the TWIST to a resistive load.
-* Connect the micro-JTAG connector of the SPIN to the PC thanks to the STLinkV3.
+* Connect the USB-C connector of the SPIN to the PC thanks via an USB cable.
 * Switch ON the DC power supply. Choose a voltage between 0 and 48 V.
 
 ![Twist_setup_buck_mode](uploads/20697cabbddfc02fe3b19fa3facb40da/Twist_setup_buck_mode.png)
