@@ -44,7 +44,7 @@ In `src/main.cpp`, in the section `USER VARIABLE DECLARATIONS`, do not modify an
 2. Configure the hardware peripherals
 
 In `src/main.cpp`, in the function `setup_routine()`, check that : 
-- We load the version of the TWIST using the `spin.version.setBoardVersion(TWIST_v_1_3)` function, use `TWIST_v_1_3` by default
+- We load the version of the TWIST using the `spin.version.setBoardVersion(TWIST_v_1_1_2)` function, use `TWIST_v_1_1_2` by default
 - The console is activated for exchanging messages via serial with the `console_init()` function.
 - That there the two background tasks communication and application are initialized 
 
@@ -54,7 +54,7 @@ void setup_routine()
     console_init();
 
     // Setup the hardware first
-    spin.version.setBoardVersion(TWIST_v_1_3);
+    spin.version.setBoardVersion(TWIST_v_1_1_2);
 
     // Then declare tasks
     uint32_t app_task_number = task.createBackground(loop_application_task);
