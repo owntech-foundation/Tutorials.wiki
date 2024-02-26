@@ -81,8 +81,8 @@ void setup_routine(){
 
     // Setup the hardware first
     spin.version.setBoardVersion(SPIN_v_1_0);
-
     // Buck mode initialization
+    twist.setVersion(shield_TWIST_V1_3);
     twist.initAllBuck();
 
     // Then declare tasks
