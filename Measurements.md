@@ -55,9 +55,9 @@ static float32_t V1_low_value; //store value of V1_low (app task)
 static float32_t V2_low_value; //store value of V2_low (app task)
 static float32_t Vhigh_value; //store value of Vhigh (app task)
 
-static float32_t i1_low_value; //store value of i1_low (app task)
-static float32_t i2_low_value; //store value of i2_low (app task)
-static float32_t ihigh_value; //store value of ihigh (app task)
+static float32_t I1_low_value; //store value of i1_low (app task)
+static float32_t I2_low_value; //store value of i2_low (app task)
+static float32_t Ihigh_value; //store value of ihigh (app task)
 
 static float32_t meas_data; //temp storage meas value (ctrl task)
 ```
@@ -145,7 +145,7 @@ When making a measurement, it may happen that the value is incorrect. In this ca
 Since this is an open-loop mode, the data is not used to control the duty cycle.
 
 ```c
-void loop_control_task()
+void loop_critical_task()
 {
     meas_data = data.getLatest(V1_LOW);
     if (meas_data != NO_VALUE)
@@ -157,7 +157,7 @@ void loop_control_task()
 
     meas_data = data.getLatest(V_HIGH);
     if (meas_data != NO_VALUE)
-        V_high_value = meas_data;
+        Vhigh_value = meas_data;
 
     meas_data = data.getLatest(I1_LOW);
     if (meas_data != NO_VALUE)
@@ -169,7 +169,7 @@ void loop_control_task()
 
     meas_data = data.getLatest(I_HIGH);
     if (meas_data != NO_VALUE)
-        I_high_value = meas_data;
+        Ihigh_value = meas_data;
 
 
     if(mode==IDLEMODE || mode==SERIALMODE) {
