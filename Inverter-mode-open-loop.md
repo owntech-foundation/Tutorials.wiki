@@ -1,11 +1,9 @@
 # Objective
 
-NOTE: THIS IS AN OLD VERSION (for backup). For this tutorial group, we want to use directly half bridge topology for the DC/AC converter. See tutorial DC/AC 1b.
+The goal of this tutorial is to build the base open-loop block of an DC-AC conversion. 
 
-The goal of this tutorial is to build the base open-loop block of an DC-AC conversion. In practice, you will deactivate the NGND and control the switches such that a bi-polar modulation can take place.The O² converter will be in open-loop.
-
-![circuit_inverter_v1](uploads/e12004c074e108c890d277404c504587/circuit_inverter_v1.png)
-> This figure shows how the inverter is set from the TWIST board. It shows the NGND switch is off.
+![Twist on inverter mode](https://github.com/owntech-foundation/Tutorials/assets/25325731/8d188e5b-812f-4aba-82a1-4e29d02bd730)
+> This figure shows how the inverter is set from the TWIST board. 
 
 ![image](uploads/1bf40350b62cb93291f5599ab43f4e73/image.png)
 > This figure shows the bi-polar modulation used in this example
@@ -13,7 +11,6 @@ The goal of this tutorial is to build the base open-loop block of an DC-AC conve
 ## Required hardware
 
 * TWIST `v_1_1_2` or later
-* STLinkV3
 * PC 64-bits (windows or linux)
 * DC power supply (48 V, 2 A)
 * Resistive load
@@ -23,34 +20,28 @@ The goal of this tutorial is to build the base open-loop block of an DC-AC conve
 
 * Git
 * Visual Studio Code with PlatformIO (see Blinky tutorial)
-* Visual Studio Code with Source Control extension (see OwnPlot tutorial)
 * OwnPlot (see SerialPlot tutorial)
 
 
-## Create the project
+Create the project
+--------------
 
-1. We will create the project by copying the `buck-3` tutorial in a new branch, that will be called `inverter-1`.
+1. We save our progress by committing our work. 
 
-2. In the side menu, click on the Source Control button, Which will open a new menu ![source_control_button](uploads/c2be0f2d4dcd3a5d7171e8f2b75777ec/source_control_button.png). You can see that this time changes have been made to both the `main.cpp` and `owntech.ini` files. We are going to commit these changes as to keep track of our progress.
+2. In the side menu, click on the Source Control button, which will open a new menu.
 
-3. Click on the `+` button on the right side of the `main.cpp` and `owntech.ini` files to "stage" their changes. You can add a comment to explain what these changes are useful for. It is good practice to describe your changes when you commit them in git. Click on the `+ Commit` button.
+![source_control_button](uploads/c2be0f2d4dcd3a5d7171e8f2b75777ec/source_control_button.png)
+
+You can see that the only changes on your code are located at the 'main.cpp' file. We are going to commit these changes as to keep track of our progress.
+
+3. Click on the `+` button on the right side of the `main.cpp` file to "stage" the changes. You can add a comment to explain what these changes are useful for. It is good practice to describe your changes when you commit them in git. Click on the `+ Commit` button. Your work has now been committed. We can come back to it later if necessary.
 
 ![staged_changes_buck_3_tutorial](uploads/3260eeca9b37a7ed0cfcc84cc49f902a/staged_changes_buck_3_tutorial.png)
 > Staged changes for the `buck-3` tutorial
 
-4. Click on the `buck-3` branch on the bottom left of the screen and create a new branch called "inverter-1".
-
-![inverter-1_new_branch](uploads/c4165b0eaba1d13922d2785a982d832c/inverter-1_new_branch.png)
-> Enter the name of your new branch `inverter-1`
-
-5. In the bottom menu, check that you are now in the `inverter-1` branch.
-
-![inverter-1_new_branch_bottom](uploads/81901520e1ad6940b37ed2af6ce9ff2f/inverter-1_new_branch_bottom.png)
-> Check the bottom of your screen to verify in which branch you are
-
 ## Step-by-step implementation
 
-6. Define the variables
+4. Define the variables
 
 In `src/main.cpp`, in the section `USER VARIABLE DECLARATIONS`, add the direction variable below. It will be used to create the sine wave.
 
@@ -61,7 +52,7 @@ static int8_t direction=1; //stores the direction of the waveform
 
 ```
 
-7. Configure the hardware peripherals
+5. Configure the hardware peripherals
 
 In `src/main.cpp`, in the `setup_hardware()` function, paste the code below. It initializes the inverter mode by setting a full bridge buck. In this example, the legs will be complementary, to set the bipolar modulation. This is done with the function `hwConfig.initFullBridgeBuckMode()`.
 
