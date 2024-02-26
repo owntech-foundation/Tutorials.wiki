@@ -6,7 +6,7 @@ The goal of this tutorial is to setup your environment, learn how to compile a c
 Required hardware
 ------------------
 - Twist or SPIN
-- PC 64-bits (windows or linux)
+- PC 64-bits (windows, mac or linux)
 
 Required software
 ----------------
