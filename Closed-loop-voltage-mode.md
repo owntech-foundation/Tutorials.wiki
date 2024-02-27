@@ -112,9 +112,6 @@ void setup_routine()
     data.setParameters(I2_LOW, GI2, OI2);
     data.setParameters(I_HIGH, GIH, OIH);
 
-    spin.gpio.setPin(LEG1_CAPA_DGND);
-    spin.gpio.setPin(LEG2_CAPA_DGND);
-
     uint8_t AppTask_num = task.createBackground(loop_application_task);
     uint8_t CommTask_num = task.createBackground(loop_communication_task);
     task.createCritical(&loop_control_task, control_task_period);
@@ -198,7 +195,7 @@ void loop_application_task()
     }
        
     printk("%f:", duty_cycle);
-    printk("%f:", Vhigh_value);
+    printk("%f:", V_high_value);
     printk("%f:", V1_low_value);
     printk("%f:", V2_low_value);
     printk("%f:", I_high_value);
@@ -246,7 +243,7 @@ void loop_control_task()
             twist.startAll();
         }
     if(mode==BUCKMODE){
-        duty_cycle = opalib_control_interleaved_pid_calculation(voltage_reference, V1_low_value);
+        duty_cycle_1 = opalib_control_leg1_pid_calculation(voltage_reference, V1_low_value);
     }
     //Sends the PWM to the switches
     twist.setAllDutyCycle(duty_cycle);
