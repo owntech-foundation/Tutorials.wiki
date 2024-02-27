@@ -243,7 +243,7 @@ void loop_control_task()
             twist.startAll();
         }
     if(mode==BUCKMODE){
-        duty_cycle_1 = opalib_control_leg1_pid_calculation(voltage_reference, V1_low_value);
+        duty_cycle = opalib_control_leg1_pid_calculation(voltage_reference, V1_low_value);
     }
     //Sends the PWM to the switches
     twist.setAllDutyCycle(duty_cycle);
