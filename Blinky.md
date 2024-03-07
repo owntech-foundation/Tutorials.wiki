@@ -37,7 +37,11 @@ For this example, **we won't use the critical task,** as we won't use the power 
 Modify the code 
 ---------------
 
-1. Define the variables
+1. Define the variables and add definitions
+
+In the beginning of the code, add support for the console
+
+`#include "zephyr/console/console.h` 
 
 In `src/main.cpp`, in the section `USER VARIABLE DECLARATIONS`, do not modify anything.
 
