@@ -52,8 +52,19 @@ enum serial_interface_menu_mode //LIST OF POSSIBLE MODES FOR THE OWNTECH CONVERT
     SERIALMODE
 };
 
-serial_interface_menu_mode mode = IDLE; 
+serial_interface_menu_mode mode = IDLEMODE; 
+uint8_t received_char;
 ```
+
+In the `LOOP FUNCTIONS DECLARATION` add the application task 
+
+```c
+//--------------LOOP FUNCTIONS DECLARATION--------------------
+void loop_application_task();   // Code to be executed in the background task
+void loop_communication_task();   // Code to be executed in the background task
+```
+
+
 
 2. Configure the hardware peripherals
 
