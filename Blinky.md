@@ -53,7 +53,7 @@ enum serial_interface_menu_mode //LIST OF POSSIBLE MODES FOR THE OWNTECH CONVERT
 };
 
 serial_interface_menu_mode mode = IDLE; 
-```.
+```
 
 2. Configure the hardware peripherals
 
