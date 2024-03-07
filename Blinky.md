@@ -43,7 +43,17 @@ In the beginning of the code, add support for the console
 
 `#include "zephyr/console/console.h` 
 
-In `src/main.cpp`, in the section `USER VARIABLE DECLARATIONS`, do not modify anything.
+In `src/main.cpp`, in the section `USER VARIABLE DECLARATIONS` declare a new enum for the operation modes.
+
+```c
+enum serial_interface_menu_mode //LIST OF POSSIBLE MODES FOR THE OWNTECH CONVERTER
+{
+    IDLEMODE =0,
+    SERIALMODE
+};
+
+serial_interface_menu_mode mode = IDLE; 
+```.
 
 2. Configure the hardware peripherals
 
@@ -75,16 +85,6 @@ void setup_routine()
 3. Loop communication task
 
 To define the communication task, we implement a communication loop function that will treat the characters it receives via the serial port. Each character will be associated with a different mode.
-
-In `src/main.cpp`, in the list `enum serial_interface_menu_mode`, declare a new mode called SERIALMODE.
-
-```c
-enum serial_interface_menu_mode //LIST OF POSSIBLE MODES FOR THE OWNTECH CONVERTER
-{
-    IDLEMODE =0,
-    SERIALMODE
-};
-```
 
 In `src/main.cpp`, in the function `loop_communication_task()`, add the following code. This code listens to the serial port and performs an action depending on the character it has received. The character `h` displays the help menu. The character `i` switches to IDLEMODE. The character `s` switches to SERIALMODE. It will allow you to change the duty cycle manually.
 
