@@ -44,6 +44,10 @@
 ## Twist on Inverter Mode
 
 - Twist on inverter Mode - Open-loop PWM control
+
+## Twist temperature
+- [Twist temperature measurement chain](Temperature-Measurement)
+
 <!--
 - [Twist on inverter Mode - Open-loop PWM control](Inverter-mode-open-loop)
 - [DC/AC tutorials](AC-tutorials)
