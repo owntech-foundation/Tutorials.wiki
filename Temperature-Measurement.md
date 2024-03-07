@@ -328,33 +328,6 @@ int main(void)
 }
 
 ```
-Code explanation
-----
-
-2. Drivers
-* The Owntech drivers allows you to use our power API and all-made up libraries.
-* The Zephyr libraries use the API from the Real-Time OS (RTOS) we are using to manage tasks on the microcontroller
-
-3. Declaration
-To setup hardware, software, functions and different power mode we will use.
-
-4. User variable description
-* The 'voltage_reference' is the output voltage you are willing
-* The 'cpt-step' is a counter used for creating a step on the voltage reference
-* duty_cycle & duty-cycle_step :  they define the parameters for the closed loop control of the power converter.
-* The measurement data are used to visualize your voltage and current data.  The 'high' postfix refers to your input voltage or current. The 'high' postfix refers to your output voltage or current. 
-
-5. Setup functions
-
-* 'spin.version.setBoardVersion(SPIN_v_0_9);'  to setup your spin version. `twist.setVersion(shield_TWIST_V1_3);` does the same for the twist board. 
-* 'twist.initAllBuck()' to setup that your power legs will be used in an interleaved mode to lower your output voltage. 
-* data.enableTwistDefaultChannels will enable the default channel configuration of the twist board as covered in the [Measurements](Measurements) tutorial
-* 'console_init()' initializes serial communication
-* 'data.setParameters(V1_LOW, GV1, OV1);' to setup gain and offset for each measurement of the board. 
-* The 'meas_data' variable is used to verify that the measurement has succeeded. 
-* Here will be defined our power usage. The power conversion defined above will be started here with `twist.startAll()` function, depending on the mode choosen (`BUCKMODE` or `POWERMODE`). 
-* In the buck mode, our duty cycle is calculated by one our librairies. The duty cycle is calculated regarding the input voltage and the reference output voltage with the 'opalib_control_interleaved_pid_calculation()' function.
-* The control task then send the duty cycle value to all the switches with the 'set.setAllDutyCycle(duty_cycle)' function.
 
 Convert your power
 --------
