@@ -41,7 +41,9 @@ Modify the code
 
 In the beginning of the code, add support for the console
 
-`#include "zephyr/console/console.h` 
+```c
+#include "zephyr/console/console.h"
+``` 
 
 In `src/main.cpp`, in the section `USER VARIABLE DECLARATIONS` declare a new enum for the operation modes.
 
