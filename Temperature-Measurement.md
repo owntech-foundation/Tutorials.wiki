@@ -21,7 +21,14 @@ Step-by-step implementation
 
 First, go to the `platformio.ini` file on the root, near the LICENSE file and uncomment line 45. As shown in the image below. It will automatically download the pid library that will be used in this tutorial.
 
-![platformio.ini manipulation](https://github.com/owntech-foundation/Tutorials/assets/25325731/988c5517-737a-4eb5-b654-ec3e90b340be)
+```c
+lib_deps=
+    control_pid = https://gitlab.laas.fr/owntech/power-api/opalib-control-pid.git
+    control_library = https://github.com/owntech-foundation/control_library.git
+    owntech_examples = https://github.com/owntech-foundation/examples.git#0.0.8
+```
+
+![Library dependencies](https://github.com/owntech-foundation/Tutorials/assets/25325731/ce744137-9bab-4aa6-94a8-6b0979ea2f24)
 
 
 1. Use the following main.cpp code to deploy your closed loop voltage source. 
