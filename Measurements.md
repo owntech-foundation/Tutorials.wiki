@@ -81,9 +81,11 @@ void setup_routine(){
 
     // Setup the hardware first
     spin.version.setBoardVersion(SPIN_v_1_0);
+     twist.setVersion(shield_TWIST_V1_3);
 
     //Enable all twist default channels
     data.enableTwistDefaultChannels();
+
 
     // Buck mode initialization
     twist.initAllBuck();
