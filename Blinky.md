@@ -53,7 +53,7 @@ enum serial_interface_menu_mode //LIST OF POSSIBLE MODES FOR THE OWNTECH CONVERT
 };
 
 serial_interface_menu_mode mode = IDLEMODE; 
-uint8_t received_char;
+uint8_t received_serial_char;
 ```
 
 In the `LOOP FUNCTIONS DECLARATION` add the application task 
