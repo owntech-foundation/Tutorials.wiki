@@ -37,7 +37,13 @@ Here is how to setup the work environment:
 **If you are on linux and PlatformIO do not find the python path, you can launch the following command :**
 **'''sudo apt install python3-venv'''**
 
-5. In Platform.io, select "Clone Git Project ". PlatformIO will automatically open a field in which you can type `https://github.com/owntech-foundation/Core` and press enter. PlatformIO will ask you in which folder to clone the project. Choose the folder you have created previously. A pop up will appear asking if you trust the authors. You can trust us. :smile:\
+5. In Platform.io, select "Clone Git Project ". PlatformIO will automatically open a field in which you can copy and paste the path below : 
+
+```
+https://github.com/owntech-foundation/Core
+``` 
+
+PlatformIO will ask you in which folder to clone the project. Choose the folder you have created previously. A pop up will appear asking if you trust the authors. You can trust us. :smile:\
    :warning: Make sure that the name of the cloned project has no space in its path as it would create issues.
 
 ![Blinky step4 - clone the git repository](https://github.com/owntech-foundation/Tutorials/wiki/uploads/0c45b57436ef6436232d8d7372bde24a/image.png)
