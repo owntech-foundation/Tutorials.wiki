@@ -13,6 +13,7 @@ Required software
 
 * Git :warning: Make sure that you have Git installed on your machine.
 You can follow one of these links to install it. [GitInstallation](https://git-scm.com/book/en/v2/Getting-Started-Installing-Git). If you are on Windows, go directly to this one. [GitForWindows](https://gitforwindows.org/)
+* Python3 : Make sure you have python3 installed in your machine.
 
 Setup the work environment
 ---------------
