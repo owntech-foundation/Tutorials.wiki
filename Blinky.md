@@ -37,11 +37,16 @@ This digital stack is divided into several blocks. Each block has its own differ
 
 ![SPIN-digital-stack](https://github.com/owntech-foundation/Tutorials/assets/25325731/48b998d9-6c44-4a13-9f31-46e06f4f9541)
 
-You will find a communication, an application and a control loop in your 'main.cpp' file.
-What are they used for ?
+On the bottom you have the `power hardware`, that handle the power flows.
 
-- **Critital task:** This is the critical task of the on-board software. It is synchronized with the clock frequency at 200 kHz, for a periodicity of 50 μs (modifiable). It follows up commands and retrieves analog data from the converter. It is in this task that the input setpoint is sent, the data is acquired, the acquired values are saved and the control is calculated.
-- **Background tasks:** Deploys non-critical code you wish to run in your Twist board. In practice, you can have multiple tasks handling anything from state machines to communication tasks with the outside. In our example we will have an application task operating on the scale of a hundred miliseconds. It will display values on the Serial Monitor of Visual Studio Code IDE console.
+The `hardware peripherals` are peripherals of the micro-controller that are set and run on their own. These are simplified to : 
+- `PWM Generator` : A peripheral that generates ON/OFF pulses. In our application they have a frequency of 200kHz and a variable duty cycle. The duty cycle is the time the pulse is on. We will come back to this later, in the [Control your power with PWM](Open-loop-PWM) tutorial.
+- `ADC` : A peripheral that converts the physical sensor signals from the power converter into digital data. They are synchronized with the PWM and allow for very high-precision measurements. We will get more information on them in the [Activate measurements](Measurements) tutorial.
+
+On the top these peripherals runs the `software block`, which is the code executed by the `main.cpp` file. It is composed of two types of tasks:
+
+- **Critital task:** This task is synchronized with the PWM signals. You can have only one critical task. It is in this task that the input setpoint is sent, the data is acquired, the acquired values are saved and the control is calculated.
+- **Background tasks:** This task is asynchronous and happens whenever the micro-controller has enough time to work. In practice, you can have multiple background tasks handling anything from state machines to communication tasks with the outside. In our example we will have one background task operating on the scale of a hundred miliseconds. 
 
 For this example, **we won't use the critical task,** as we won't use the power features yet.
 
