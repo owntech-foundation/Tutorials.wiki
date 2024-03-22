@@ -58,7 +58,11 @@ PlatformIO will ask you in which folder to clone the project. Choose the folder 
 Your first Build 
 ------------
 
-7. In the bottom menu, click on the Build icon ![build_icon](uploads/8c9d5f546a08d18e6adbd74b14201e85/image.png). This will launch the compilation of the code. If this is the first time that you compile, Visual Studio Code will download several extensions that are required to write the code onto OwnTech’s microprocessor. When the compilation is completed, you should see \[SUCCESS\] in the terminal.
+7. In the bottom menu, click on the Build icon ![build_icon](uploads/8c9d5f546a08d18e6adbd74b14201e85/image.png). This will launch the compilation of the code. If this is the first time that you compile, Visual Studio Code will download several extensions that are required to write the code onto OwnTech’s microprocessor. 
+When the compilation is completed, you should see: 
+
+![Compilation Complete](https://github.com/owntech-foundation/Tutorials/assets/25325731/bff8135f-459d-4134-ac04-b1cfbf98c991)
+
 
 Setup the hardware
 -------------
