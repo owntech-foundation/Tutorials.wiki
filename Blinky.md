@@ -78,6 +78,7 @@ In the `LOOP FUNCTIONS DECLARATION` add the application task
 
 ```c
 //--------------LOOP FUNCTIONS DECLARATION--------------------
+// do not erase the previous tasks!!!!
 void loop_application_task();   // Code to be executed in the background task
 void loop_communication_task();   // Code to be executed in the background task
 ```
