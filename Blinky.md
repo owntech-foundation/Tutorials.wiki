@@ -29,14 +29,13 @@ You will interact with two different files:
 - `platformio.ini` : contains all the setup for the platformio project. You will interact with this file only a few times.  
 
 
-Understand the code architecture
+Understand the software architecture
 --------------------
-Let's have a bit of an explanation before going further.
+
 Inside the SPIN board that you are using, there is a digital stack.
 This digital stack is divided into several blocks. Each block has its own different execution time as represented in the figure below.
 
 ![SPIN-digital-stack](https://github.com/owntech-foundation/Tutorials/assets/25325731/48b998d9-6c44-4a13-9f31-46e06f4f9541)
-
 
 You will find a communication, an application and a control loop in your 'main.cpp' file.
 What are they used for ?
