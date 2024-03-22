@@ -55,6 +55,10 @@ PlatformIO will ask you in which folder to clone the project. Choose the folder 
 
 ![Blinky step 6 - File tree and main branch](https://github.com/owntech-foundation/Tutorials/assets/25325731/b00b725b-16a2-4a9d-9752-42f93c0538fe)
 
+Your first Build 
+------------
+
+7. In the bottom menu, click on the Build icon ![build_icon](uploads/8c9d5f546a08d18e6adbd74b14201e85/image.png). This will launch the compilation of the code. If this is the first time that you compile, Visual Studio Code will download several extensions that are required to write the code onto OwnTech’s microprocessor. When the compilation is completed, you should see \[SUCCESS\] in the terminal.
 
 Setup the hardware
 -------------
@@ -65,16 +69,12 @@ Now we will connect your TWIST board to the PC.
 
 ![twist_board_USB_connexion](https://github.com/owntech-foundation/Tutorials/assets/25325731/fb6f6d26-d9a2-495b-9d68-4319d05cbc94)
 
-Build and Upload
-------------
 
-9. In the bottom menu, click on the Build icon ![build_icon](uploads/8c9d5f546a08d18e6adbd74b14201e85/image.png). This will launch the compilation of the code. If this is the first time that you compile, Visual Studio Code will download several extensions that are required to write the code onto OwnTech’s microprocessor. When the compilation is completed, you should see \[SUCCESS\] in the terminal.
-
-10. In the bottom menu, click on the Upload icon ![flash_icon](uploads/70f715c948a6c97571532026e5e4be5d/image.png). This will flash the compiled code on the microcontroller. When the process is completed, you should see \[SUCCESS\] in the terminal.
+9. In the bottom menu, click on the Upload icon ![flash_icon](uploads/70f715c948a6c97571532026e5e4be5d/image.png). This will flash the compiled code on the microcontroller. When the process is completed, you should see \[SUCCESS\] in the terminal.
 
 :warning: For Linux users, you may have the LIBUSB_ERROR_ACCESS error when uploading to the board, check your udev permissions: <https://community.platformio.org/t/stm32-vs-code-mbed-upload-issue-error-libusb-open-failed-with-libusb-error-access-error-open-failed/10650>
 
-11. The LED1 of the SPIN should blink. 
+10. The LED1 of the SPIN should blink. 
 You can change the blinking frequency by modifying the input of the `task.suspendBackgroundMs(1000)` function in the file src/main.cpp.
 
 13. In the bottom toolbar, click on the Serial Monitor icon ![serial_icon](uploads/69891c89ab7339ebfe09d1d94cfca49e/image.png). The SPIN is printing “Hello world!” in the terminal.
