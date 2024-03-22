@@ -53,7 +53,7 @@ PlatformIO will ask you in which folder to clone the project. Choose the folder 
 
 6. Make sure you are on the `main` branch of the Git project. You should see the following file tree.
 
-![Blinky step 5 - File tree and empty_canvas branch](https://github.com/owntech-foundation/Tutorials/assets/158479138/452e73b9-ddb4-44c0-9e5a-ea373c806be7)
+![Blinky step 6 - File tree and main branch](https://github.com/owntech-foundation/Tutorials/assets/25325731/b00b725b-16a2-4a9d-9752-42f93c0538fe)
 
 
 Setup the hardware
