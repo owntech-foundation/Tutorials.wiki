@@ -16,6 +16,18 @@ Required software
     * Git
     * Visual Studio Code with PlatformIO [Check our previous tutorial](Twist-tutorial-Setting-up-your-environment)
 
+Understand your work environment
+--------------------
+
+You will work on a simplified work environment as shown by the image below:
+
+![Work Environment](https://github.com/owntech-foundation/Tutorials/assets/25325731/d6c4179d-37be-40ee-9fb9-d147d873f010)
+
+You will interact with two different files: 
+
+- `main.cpp` : contains all of the executable code. You will update this file throughout the tutorials.
+- `platformio.ini` : contains all the setup for the platformio project. You will interact with this file only a few times.  
+
 
 Understand the code architecture
 --------------------
