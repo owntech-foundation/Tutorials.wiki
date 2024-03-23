@@ -88,7 +88,7 @@ void loop_communication_task();   // Code to be executed in the background task
 2. Configure the hardware peripherals
 
 In `src/main.cpp`, in the function `setup_routine()`, check that : 
-- We load the version of the TWIST using the `spin.version.setBoardVersion(TWIST_v_1_1_2)` function, use `TWIST_v_1_1_2` by default
+- We load the version of the SPIN using the `spin.version.setBoardVersion(SPIN_v_1_0)` function, use `SPIN_v_1_0` by default
 - The console is activated for exchanging messages via serial with the `console_init()` function.
 - That there the two background tasks communication and application are initialized 
 
@@ -98,7 +98,7 @@ void setup_routine()
     console_init();
 
     // Setup the hardware first
-    spin.version.setBoardVersion(TWIST_v_1_1_2);
+    spin.version.setBoardVersion(SPIN_v_1_0);
 
     // Then declare tasks
     uint32_t app_task_number = task.createBackground(loop_application_task);
@@ -114,11 +114,13 @@ void setup_routine()
 
 3. Loop communication task
 
-To define the communication task, we implement a communication loop function that will treat the characters it receives via the serial port. Each character will be associated with a different mode.
+In the communication task, we implement a communication loop function that will treat the characters it receives via the serial port. Each character will be associated with a different mode.
 
-In `src/main.cpp`, in the function `loop_communication_task()`, add the following code. This code listens to the serial port and performs an action depending on the character it has received. The character `h` displays the help menu. The character `i` switches to IDLEMODE. The character `s` switches to SERIALMODE. It will allow you to change the duty cycle manually.
+In `src/main.cpp`, in the `LOOP FUNCTIONS` section, add the following code. This code listens to the serial port and performs an action depending on the character it has received. The character `h` displays the help menu. The character `i` switches to IDLEMODE. The character `s` switches to SERIALMODE. It will allow you to change the duty cycle manually.
 
 ```c
+//--------------LOOP FUNCTIONS--------------------------------
+// Add your communication task just below loop functions
 void loop_communication_task()
 {
     received_serial_char = console_getchar();
